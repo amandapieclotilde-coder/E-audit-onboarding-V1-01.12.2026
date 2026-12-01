@@ -1,0 +1,8 @@
+{
+  "name": "E-Audit – Onboarding",
+  "description": "Assistant conversationnel d'onboarding E-Audit pour structurer et automatiser vos missions d'audit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

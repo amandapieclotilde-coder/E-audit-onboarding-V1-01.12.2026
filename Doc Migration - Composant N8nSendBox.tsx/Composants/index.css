@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --eaudit-primary: #7c1d12;
+  --eaudit-primary-hover: #64150c;
+  --eaudit-bg: #f8f9fb;
+  --eaudit-surface: #ffffff;
+  --eaudit-border: #e5e7eb;
+  --eaudit-text: #111827;
+  --eaudit-muted: #6b7280;
+}
+
+.dark {
+  --eaudit-bg: #0f1117;
+  --eaudit-surface: #181b23;
+  --eaudit-border: #2a2f3a;
+  --eaudit-text: #f3f4f6;
+  --eaudit-muted: #9ca3af;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  background-color: var(--eaudit-bg);
+  color: var(--eaudit-text);
+}
+
+/* Table styling inside markdown chat messages (harmonized with menu.js & E-audit theme) */
+.prose {
+  color: inherit;
+  font-size: 0.925rem;
+  line-height: 1.6;
+  max-width: 100%;
+}
+
+.prose p {
+  margin: 0.45rem 0;
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+  font-weight: 700;
+  margin: 0.9rem 0 0.5rem;
+  color: #7c1d12;
+}
+
+.dark .prose h1,
+.dark .prose h2,
+.dark .prose h3 {
+  color: #f87171;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.85rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dark .prose table {
+  background: #1f2430;
+  border-color: #374151;
+}
+
+.prose thead tr,
+.prose tr:first-child:has(th) {
+  background-color: #7c1d12;
+  color: #ffffff;
+}
+
+.prose th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  white-space: nowrap;
+}
+
+.prose td {
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.dark .prose td {
+  border-color: #374151;
+}
+
+.prose tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.dark .prose tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.prose code {
+  background: rgba(124, 29, 18, 0.08);
+  color: #7c1d12;
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.dark .prose code {
+  background: rgba(248, 113, 113, 0.12);
+  color: #fca5a5;
+}
+
+.prose pre {
+  background: #111827;
+  color: #f9fafb;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0.65rem 0;
+}
+
+.prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}

@@ -1,0 +1,636 @@
+{
+  "name": "E-Audit – Onboarding Conversationnel (scenario_n8n & Drive OAuth2)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "e-audit-onboarding",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "node-webhook-trigger",
+      "name": "Webhook E-Audit Onboarding",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        180,
+        420
+      ],
+      "webhookId": "e-audit-onboarding-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Configuration centrale & normalisation du payload entrant (onglet scenario_n8n)\nlet rawInput = $input.first().json.body ?? $input.first().json;\nif (typeof rawInput === 'string') {\n  try { rawInput = JSON.parse(rawInput); } catch {}\n}\nconst body = rawInput && typeof rawInput === 'object' ? rawInput : {};\nconst spreadsheetId = body.spreadsheet_id || \"1zARvQiB3S-SSwn88FAAxJFrcxM4tGahhS45bImbrHxI\";\nconst sheetTab = body.sheet_tab || \"scenario_n8n\";\nconst driveFolderId = body.drive_folder_id || \"\";\nconst action = body.action || 'step';\nconst sessionId = body.session_id || ('EA-' + Date.now());\nconst client = body.client || { nom: 'Visiteur E-Audit', email: '' };\nconst clientLabel = client.email ? (client.nom + ' (' + client.email + ')') : (client.nom || 'Visiteur E-Audit');\n\nreturn [{\n  json: {\n    action,\n    session_id: sessionId,\n    spreadsheet_id: spreadsheetId,\n    sheet_tab: sheetTab,\n    drive_folder_id: driveFolderId,\n    client_nom: client.nom || 'Visiteur E-Audit',\n    client_email: client.email || '',\n    client_label: clientLabel,\n    timestamp: body.timestamp || new Date().toISOString(),\n    raw: body\n  }\n}];"
+      },
+      "id": "node-code-normalize",
+      "name": "Code - Normaliser Requête & Config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        420,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "start"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "step",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "step"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "complete",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "complete"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-switch-action",
+      "name": "Switch - Action Onboarding (Scene 14)",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        680,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $json.spreadsheet_id }}/values/{{ encodeURIComponent($json.sheet_tab) }}!A:J",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {}
+      },
+      "id": "node-http-1-read-sheet",
+      "name": "HTTP Request 1 - Lire scenario_n8n (Init)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        160
+      ],
+      "credentials": {
+        "oAuth2Api": {
+          "id": "google-drive-custom-oauth",
+          "name": "Google Drive Custom OAuth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Calcule la première ligne disponible (même si la colonne A contient des numéros pré-remplis)\n// Colonnes : no | client | session | Scene 1 | Scene 2 | Scene 3 | Scene 4 | Scene 5 | Scene 6 | Scene 7\nconst ctx = $('Code - Normaliser Requête & Config').first().json;\nconst sheetRes = $input.first().json;\nconst existingValues = Array.isArray(sheetRes.values) ? sheetRes.values : [];\nconst row0 = existingValues[0] || [];\nconst hasHeaders = existingValues.length > 0 && (\n  String(row0[0] ?? '').trim().toLowerCase() === 'no' ||\n  String(row0[2] ?? '').trim().toLowerCase() === 'session' ||\n  String(row0[1] ?? '').trim().length > 0 ||\n  String(row0[2] ?? '').trim().length > 0\n);\n\nlet startRow = hasHeaders ? existingValues.length + 1 : 1;\nif (hasHeaders) {\n  for (let i = 1; i < existingValues.length; i++) {\n    const r = existingValues[i] || [];\n    const hasB = String(r[1] ?? '').trim().length > 0;\n    const hasC = String(r[2] ?? '').trim().length > 0;\n    if (!hasB && !hasC) {\n      startRow = i + 1;\n      break;\n    }\n  }\n}\n\nconst existingNo = hasHeaders ? String((existingValues[startRow - 1] || [])[0] ?? '').trim() : '';\nconst nextNo = existingNo || (hasHeaders ? Math.max(startRow - 1, 1) : 1);\n\nconst scenarioState = ctx.raw.scenario_state_json || { questions: [] };\nconst sceneValues = {};\nfor (const q of (scenarioState.questions || [])) {\n  sceneValues[q.id] = q.reponse\n    ? JSON.stringify({ question_id: q.id, reponse: q.reponse, source: 'memoire', maj: ctx.timestamp })\n    : '';\n}\n\nconst rowsToWrite = [];\nif (!hasHeaders) {\n  rowsToWrite.push([\n    'no', 'client', 'session',\n    'Scene 1', 'Scene 2', 'Scene 3', 'Scene 4', 'Scene 5', 'Scene 6', 'Scene 7'\n  ]);\n}\n\nrowsToWrite.push([\n  nextNo,\n  ctx.client_label,\n  ctx.session_id,\n  sceneValues.fonction || '',\n  sceneValues.secteur || '',\n  sceneValues.pain_points || '',\n  sceneValues.etapes || '',\n  sceneValues.processus || '',\n  sceneValues.documents || '',\n  sceneValues.demo || ''\n]);\n\nconst endRow = startRow + rowsToWrite.length - 1;\nconst dataRowNumber = endRow;\nconst safeTab = \"'\" + String(ctx.sheet_tab || 'scenario_n8n').replace(/'/g, \"''\") + \"'\";\nconst firstUnanswered = (scenarioState.questions || []).find(q => !q.est_repondue);\n\nreturn [{\n  json: {\n    spreadsheet_id: ctx.spreadsheet_id,\n    sheet_tab: ctx.sheet_tab,\n    session_id: ctx.session_id,\n    row_number: dataRowNumber,\n    next_question_id: firstUnanswered ? firstUnanswered.id : 'complete',\n    batch_update_body: {\n      valueInputOption: 'USER_ENTERED',\n      data: [\n        {\n          range: safeTab + '!A' + startRow + ':J' + endRow,\n          values: rowsToWrite\n        }\n      ]\n    }\n  }\n}];"
+      },
+      "id": "node-code-prepare-start",
+      "name": "Code - Préparer Ligne Initiale",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1220,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $json.spreadsheet_id }}/values:batchUpdate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.batch_update_body) }}",
+        "options": {}
+      },
+      "id": "node-http-2-append-start",
+      "name": "HTTP Request 2 - Créer Ligne Session (scenario_n8n)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1480,
+        160
+      ],
+      "credentials": {
+        "oAuth2Api": {
+          "id": "google-drive-custom-oauth",
+          "name": "Google Drive Custom OAuth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({\n  ok: true,\n  action: 'start',\n  session_id: $('Code - Préparer Ligne Initiale').first().json.session_id,\n  spreadsheet_id: $('Code - Préparer Ligne Initiale').first().json.spreadsheet_id,\n  sheet_tab: $('Code - Préparer Ligne Initiale').first().json.sheet_tab,\n  row_number: $('Code - Préparer Ligne Initiale').first().json.row_number,\n  updated_cells: $json.totalUpdatedCells ?? 0,\n  updated_range: $json.responses?.[0]?.updatedRange || '',\n  next_question_id: $('Code - Préparer Ligne Initiale').first().json.next_question_id,\n  message: 'Ligne #' + $('Code - Préparer Ligne Initiale').first().json.row_number + ' initialisée dans ' + $('Code - Préparer Ligne Initiale').first().json.sheet_tab\n}) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "node-respond-start",
+      "name": "Respond to Webhook (Start)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1740,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $json.spreadsheet_id }}/values/{{ encodeURIComponent($json.sheet_tab) }}!A:C",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {}
+      },
+      "id": "node-http-3-find-session",
+      "name": "HTTP Request 3 - Chercher Session (Colonne C)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        420
+      ],
+      "credentials": {
+        "oAuth2Api": {
+          "id": "google-drive-custom-oauth",
+          "name": "Google Drive Custom OAuth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Scene 14: Automatisation intermédiaire (enregistrement Scene X dans D..J + auto-création de la ligne si absente)\nconst ctx = $('Code - Normaliser Requête & Config').first().json;\nconst raw = ctx.raw;\nconst rowsAC = Array.isArray($input.first().json.values) ? $input.first().json.values : [];\n\nlet targetRow = -1;\nfor (let i = 0; i < rowsAC.length; i++) {\n  if (rowsAC[i] && String(rowsAC[i][2] ?? '').trim() === String(ctx.session_id).trim()) {\n    targetRow = i + 1;\n    break;\n  }\n}\n\n// Mapping exact des colonnes Google Sheet scenario_n8n :\n// D: Scene 1 | E: Scene 2 | F: Scene 3 | G: Scene 4 | H: Scene 5 | I: Scene 6 | J: Scene 7\nconst sceneColumnMap = {\n  fonction: 'D',\n  secteur: 'E',\n  pain_points: 'F',\n  etapes: 'G',\n  processus: 'H',\n  documents: 'I',\n  demo: 'J'\n};\n\nconst qId = raw.question_id || 'fonction';\nconst colLetter = sceneColumnMap[qId] || 'D';\nconst answerDisplay = raw.answer_display || '';\nconst scenarioState = raw.scenario_state_json || { questions: [] };\nconst answersMap = raw.answers_map || {};\n\nconst getLabel = (id) => {\n  const a = answersMap[id];\n  if (!a) return '';\n  return [...(a.selectedLabels || []), a.otherText || ''].filter(Boolean).join(', ');\n};\n\nconst fonction = getLabel('fonction');\nconst secteur = getLabel('secteur');\nconst processus = getLabel('processus');\nconst painPoints = getLabel('pain_points');\n\nlet contextualInsight = '';\nlet intermediatePreview = '';\n\nif (qId === 'pain_points' && painPoints) {\n  contextualInsight = 'Priorité détectée (« ' + painPoints + ' ») : E-Audit injectera les contrôles CRIPP 13.6 & 14.3 ciblés.';\n} else if (qId === 'processus' && processus) {\n  contextualInsight = 'Processus « ' + processus + ' » enregistré : les risques clés et pièces probantes seront contextualisés' + (secteur ? ' pour le secteur ' + secteur : '') + '.';\n  intermediatePreview = '[Command] = /Cartographie des risques\\n[Processus] = ' + processus;\n} else if (qId === 'documents' && answerDisplay) {\n  contextualInsight = 'Sources documentaires (' + answerDisplay + ') prêtes à être injectées dans [Source] du Programme de travail.';\n} else if (qId === 'fonction' && fonction) {\n  contextualInsight = 'Profil « ' + fonction + ' » calibré dans la mémoire de session.';\n}\n\nconst nextUnanswered = (scenarioState.questions || []).find(q => !q.est_repondue);\n\nconst sceneCellPayload = JSON.stringify({\n  scene: raw.scene_number || null,\n  question_id: qId,\n  reponse: answerDisplay,\n  contexte_cumule: {\n    fonction,\n    secteur,\n    processus\n  },\n  maj: ctx.timestamp\n});\n\nconst safeTab = \"'\" + String(ctx.sheet_tab || 'scenario_n8n').replace(/'/g, \"''\") + \"'\";\nconst updateData = [];\nlet rowCreated = false;\n\nif (targetRow > 0) {\n  updateData.push({\n    range: safeTab + '!' + colLetter + targetRow,\n    values: [[sceneCellPayload]]\n  });\n} else {\n  rowCreated = true;\n  const row0 = rowsAC[0] || [];\n  const hasHeaders = rowsAC.length > 0 && (\n    String(row0[0] ?? '').trim().toLowerCase() === 'no' ||\n    String(row0[2] ?? '').trim().toLowerCase() === 'session' ||\n    String(row0[1] ?? '').trim().length > 0 ||\n    String(row0[2] ?? '').trim().length > 0\n  );\n  let startRow = hasHeaders ? rowsAC.length + 1 : 1;\n  if (hasHeaders) {\n    for (let i = 1; i < rowsAC.length; i++) {\n      const r = rowsAC[i] || [];\n      if (String(r[1] ?? '').trim().length === 0 && String(r[2] ?? '').trim().length === 0) {\n        startRow = i + 1;\n        break;\n      }\n    }\n  }\n  const existingNo = hasHeaders ? String((rowsAC[startRow - 1] || [])[0] ?? '').trim() : '';\n  const nextNo = existingNo || (hasHeaders ? Math.max(startRow - 1, 1) : 1);\n  const sceneCells = {};\n  for (const q of (scenarioState.questions || [])) {\n    if (q.id === qId) {\n      sceneCells[q.id] = sceneCellPayload;\n    } else if (q.reponse) {\n      sceneCells[q.id] = JSON.stringify({\n        scene: q.scene || null,\n        question_id: q.id,\n        reponse: q.reponse,\n        source: q.memoire_cle ? 'memoire' : 'session',\n        maj: ctx.timestamp\n      });\n    } else {\n      sceneCells[q.id] = '';\n    }\n  }\n  const rowsToInsert = [];\n  if (!hasHeaders) {\n    rowsToInsert.push([\n      'no', 'client', 'session',\n      'Scene 1', 'Scene 2', 'Scene 3', 'Scene 4', 'Scene 5', 'Scene 6', 'Scene 7'\n    ]);\n  }\n  rowsToInsert.push([\n    nextNo,\n    ctx.client_label,\n    ctx.session_id,\n    sceneCells.fonction || '',\n    sceneCells.secteur || '',\n    sceneCells.pain_points || '',\n    sceneCells.etapes || '',\n    sceneCells.processus || '',\n    sceneCells.documents || '',\n    sceneCells.demo || ''\n  ]);\n  const endRow = startRow + rowsToInsert.length - 1;\n  targetRow = endRow;\n  updateData.push({\n    range: safeTab + '!A' + startRow + ':J' + endRow,\n    values: rowsToInsert\n  });\n}\n\nreturn [{\n  json: {\n    spreadsheet_id: ctx.spreadsheet_id,\n    sheet_tab: ctx.sheet_tab,\n    session_id: ctx.session_id,\n    target_row: targetRow,\n    row_created: rowCreated,\n    saved_column: colLetter,\n    question_id: qId,\n    next_question_id: nextUnanswered ? nextUnanswered.id : 'complete',\n    contextual_insight: contextualInsight,\n    intermediate_command_preview: intermediatePreview,\n    batch_update_body: {\n      valueInputOption: 'USER_ENTERED',\n      data: updateData\n    }\n  }\n}];"
+      },
+      "id": "node-code-build-step",
+      "name": "Code - Automatisation Intermédiaire (Scene 14)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1220,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $json.spreadsheet_id }}/values:batchUpdate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.batch_update_body) }}",
+        "options": {}
+      },
+      "id": "node-http-4-update-step",
+      "name": "HTTP Request 4 - Enregistrer Scene X (scenario_n8n)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1480,
+        420
+      ],
+      "credentials": {
+        "oAuth2Api": {
+          "id": "google-drive-custom-oauth",
+          "name": "Google Drive Custom OAuth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({\n  ok: true,\n  action: 'step',\n  session_id: $('Code - Automatisation Intermédiaire (Scene 14)').first().json.session_id,\n  spreadsheet_id: $('Code - Automatisation Intermédiaire (Scene 14)').first().json.spreadsheet_id,\n  sheet_tab: $('Code - Automatisation Intermédiaire (Scene 14)').first().json.sheet_tab,\n  question_id: $('Code - Automatisation Intermédiaire (Scene 14)').first().json.question_id,\n  saved_column: $('Code - Automatisation Intermédiaire (Scene 14)').first().json.saved_column,\n  target_row: $('Code - Automatisation Intermédiaire (Scene 14)').first().json.target_row,\n  row_created: $('Code - Automatisation Intermédiaire (Scene 14)').first().json.row_created,\n  updated_cells: $json.totalUpdatedCells ?? 0,\n  updated_range: $json.responses?.[0]?.updatedRange || '',\n  next_question_id: $('Code - Automatisation Intermédiaire (Scene 14)').first().json.next_question_id,\n  contextual_insight: $('Code - Automatisation Intermédiaire (Scene 14)').first().json.contextual_insight,\n  intermediate_command_preview: $('Code - Automatisation Intermédiaire (Scene 14)').first().json.intermediate_command_preview\n}) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "node-respond-step",
+      "name": "Respond to Webhook (Step)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1740,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $json.spreadsheet_id }}/values/{{ encodeURIComponent($json.sheet_tab) }}!A:J",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {}
+      },
+      "id": "node-http-3b-find-complete",
+      "name": "HTTP Request 3b - Trouver Session Finale (Col C)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        680
+      ],
+      "credentials": {
+        "oAuth2Api": {
+          "id": "google-drive-custom-oauth",
+          "name": "Google Drive Custom OAuth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Scene 14: Assemble le JSON intégral de toutes les scènes précédentes et prépare le prompt Gemini Flash Lite\nconst ctx = $('Code - Normaliser Requête & Config').first().json;\nconst raw = ctx.raw;\nconst rowsAJ = Array.isArray($input.first().json.values) ? $input.first().json.values : [];\n\nlet targetRow = -1;\nfor (let i = 0; i < rowsAJ.length; i++) {\n  if (rowsAJ[i] && String(rowsAJ[i][2] ?? '').trim() === String(ctx.session_id).trim()) {\n    targetRow = i + 1;\n    break;\n  }\n}\n\nconst sheetRow = targetRow > 0 ? (rowsAJ[targetRow - 1] || []) : [];\nconst parseCell = (val) => {\n  if (!val) return null;\n  try { return JSON.parse(val); } catch { return val; }\n};\n\nconst scenarioState = raw.scenario_state_json || { questions: [] };\nconst answersMap = raw.answers_map || {};\nconst fallbackCommands = Array.isArray(raw.command_chain) ? raw.command_chain : [];\nconst demoAnswer = answersMap.demo ? [...(answersMap.demo.selectedLabels || [])].join(', ') : '';\n\nconst jsonIntegral = {\n  application: 'E-Audit Onboarding',\n  session_id: ctx.session_id,\n  onglet_google_sheet: ctx.sheet_tab,\n  timestamp: ctx.timestamp,\n  client: {\n    nom: ctx.client_nom,\n    email: ctx.client_email\n  },\n  donnees_google_sheet_precedentes: {\n    no: sheetRow[0] ?? null,\n    client: sheetRow[1] ?? null,\n    session: sheetRow[2] ?? null,\n    scene_1_fonction: parseCell(sheetRow[3]),\n    scene_2_secteur: parseCell(sheetRow[4]),\n    scene_3_pain_points: parseCell(sheetRow[5]),\n    scene_4_etapes: parseCell(sheetRow[6]),\n    scene_5_processus: parseCell(sheetRow[7]),\n    scene_6_documents: parseCell(sheetRow[8])\n  },\n  scenario_etat: scenarioState,\n  reponses_detaillees: answersMap,\n  commandes_base: fallbackCommands\n};\n\nconst llmPrompt = [\n  \"Tu es Directeur de l'audit interne, expert IFACI / CRIPP et méthodologie E-Audit.\",\n  \"À partir du JSON intégral ci-dessous (regroupant toutes les scènes 1 à 7 collectées), modélise les commandes E-Audit finales prêtes à être exécutées dans le chat.\",\n  \"\",\n  \"Règles strictes :\",\n  \"1. Retourne UNIQUEMENT un JSON valide respectant exactement le schéma :\",\n  '{ \"resume_intro\": \"...\", \"directives_audit\": \"...\", \"commands\": [ { \"stepId\": \"...\", \"title\": \"...\", \"commandText\": \"...\", \"rationale\": \"...\" } ] }',\n  \"2. Chaque commandText utilise la syntaxe clé/valeur E-Audit ([Command] = ..., [Processus] = ..., [Source] = ..., [Directive] = ..., [Nb de lignes] = ..., [CTR X] = 5, [Assertion] = ...).\",\n  \"3. Si demo contient Oui, ajoute [Demo] = Activate en dernière ligne de chaque commande.\",\n  \"4. Adapte [Directive], [Assertion] et rationale aux pain_points, au secteur, à la fonction et aux documents disponibles.\",\n  \"\",\n  \"JSON intégral des données précédentes :\",\n  JSON.stringify(jsonIntegral, null, 2)\n].join('\\n');\n\nconst safeName = (ctx.client_nom || 'Client').replace(/[^a-zA-Z0-9_-]/g, '_');\nconst fileName = 'E-Audit_Onboarding_' + safeName + '_' + ctx.session_id + '.json';\n\nreturn [{\n  json: {\n    spreadsheet_id: ctx.spreadsheet_id,\n    sheet_tab: ctx.sheet_tab,\n    drive_folder_id: ctx.drive_folder_id,\n    session_id: ctx.session_id,\n    client_nom: ctx.client_nom,\n    client_email: ctx.client_email,\n    client_label: ctx.client_label,\n    timestamp: ctx.timestamp,\n    target_row: targetRow,\n    rows_aj: rowsAJ,\n    demo_answer: demoAnswer,\n    file_name: fileName,\n    json_integral: jsonIntegral,\n    fallback_commands: fallbackCommands,\n    fallback_commands_text: raw.commands_text || '',\n    llm_prompt: llmPrompt\n  }\n}];"
+      },
+      "id": "node-code-prepare-llm",
+      "name": "Code - Préparer Prompt LLM (Scène Finale)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.1-flash-lite",
+          "mode": "id"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $json.llm_prompt }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "id": "node-gemini-flash-lite",
+      "name": "Google Gemini (Flash Lite) - Modéliser Commandes",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        680
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "google-gemini-api",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Scene 14: Parse la réponse Gemini Flash Lite + prépare Scene 7 (Col J) & Google Drive\nconst prep = $('Code - Préparer Prompt LLM (Scène Finale)').first().json;\nconst llmRaw = $input.first().json || {};\n\nlet parsedLlm = null;\nconst candidates = [\n  llmRaw,\n  llmRaw.content?.parts?.[0]?.text,\n  llmRaw.candidates?.[0]?.content?.parts?.[0]?.text,\n  llmRaw.text,\n  llmRaw.output,\n  llmRaw.response\n];\n\nfor (const cand of candidates) {\n  if (!cand) continue;\n  if (typeof cand === 'object' && Array.isArray(cand.commands)) {\n    parsedLlm = cand;\n    break;\n  }\n  if (typeof cand === 'string') {\n    const cleaned = cand.replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/i, '').trim();\n    try {\n      const obj = JSON.parse(cleaned);\n      if (obj && Array.isArray(obj.commands)) {\n        parsedLlm = obj;\n        break;\n      }\n    } catch {}\n  }\n}\n\nconst llmModeled = Boolean(parsedLlm && Array.isArray(parsedLlm.commands) && parsedLlm.commands.length > 0);\nconst finalCommands = llmModeled ? parsedLlm.commands : (prep.fallback_commands || []);\nconst commandsText = finalCommands.map(c => c.commandText).filter(Boolean).join('\\n\\n') || prep.fallback_commands_text || '';\nconst llmResumeIntro = llmModeled ? (parsedLlm.resume_intro || '') : '';\nconst llmDirectives = llmModeled ? (parsedLlm.directives_audit || '') : '';\n\nconst dossierComplet = {\n  application: 'E-Audit Onboarding',\n  onglet_google_sheet: prep.sheet_tab,\n  session_id: prep.session_id,\n  date_generation: prep.timestamp,\n  client: {\n    nom: prep.client_nom,\n    email: prep.client_email\n  },\n  modelisation_llm: {\n    modele: 'gemini-3.1-flash-lite',\n    statut: llmModeled ? 'genere_par_llm' : 'fallback_regles',\n    resume_intro: llmResumeIntro,\n    directives_audit: llmDirectives\n  },\n  json_integral_entree: prep.json_integral,\n  chaine_commandes: finalCommands,\n  commandes_chat: commandsText\n};\n\nconst driveMetadata = {\n  name: prep.file_name,\n  mimeType: 'application/json'\n};\nif (prep.drive_folder_id) {\n  driveMetadata.parents = [prep.drive_folder_id];\n}\n\nconst boundary = 'eaudit_boundary_' + Date.now();\nconst multipartBody =\n  '--' + boundary + '\\r\\n' +\n  'Content-Type: application/json; charset=UTF-8\\r\\n\\r\\n' +\n  JSON.stringify(driveMetadata) + '\\r\\n' +\n  '--' + boundary + '\\r\\n' +\n  'Content-Type: application/json; charset=UTF-8\\r\\n\\r\\n' +\n  JSON.stringify(dossierComplet, null, 2) + '\\r\\n' +\n  '--' + boundary + '--';\n\nconst scene7FinalPayload = JSON.stringify({\n  scene: 7,\n  question_id: 'demo',\n  reponse: prep.demo_answer || 'Non précisé',\n  statut: 'Terminé',\n  modele_llm: llmModeled ? 'gemini-3.1-flash-lite' : 'fallback',\n  resume_llm: llmResumeIntro,\n  directives_audit: llmDirectives,\n  commandes_generees: finalCommands.map(c => c.title),\n  commandes_chat: commandsText,\n  fichier_drive: prep.file_name,\n  maj: prep.timestamp\n});\n\nconst safeTab = \"'\" + String(prep.sheet_tab || 'scenario_n8n').replace(/'/g, \"''\") + \"'\";\nconst rowsAJ = Array.isArray(prep.rows_aj) ? prep.rows_aj : [];\nlet targetRow = prep.target_row || -1;\nconst batchData = [];\n\nif (targetRow > 0) {\n  batchData.push({\n    range: safeTab + '!J' + targetRow,\n    values: [[scene7FinalPayload]]\n  });\n} else {\n  const row0 = rowsAJ[0] || [];\n  const hasHeaders = rowsAJ.length > 0 && (\n    String(row0[0] ?? '').trim().toLowerCase() === 'no' ||\n    String(row0[2] ?? '').trim().toLowerCase() === 'session' ||\n    String(row0[1] ?? '').trim().length > 0 ||\n    String(row0[2] ?? '').trim().length > 0\n  );\n  let startRow = hasHeaders ? rowsAJ.length + 1 : 1;\n  if (hasHeaders) {\n    for (let i = 1; i < rowsAJ.length; i++) {\n      const r = rowsAJ[i] || [];\n      if (String(r[1] ?? '').trim().length === 0 && String(r[2] ?? '').trim().length === 0) {\n        startRow = i + 1;\n        break;\n      }\n    }\n  }\n  const existingNo = hasHeaders ? String((rowsAJ[startRow - 1] || [])[0] ?? '').trim() : '';\n  const nextNo = existingNo || (hasHeaders ? Math.max(startRow - 1, 1) : 1);\n  const scenarioState = prep.json_integral?.scenario_etat || {};\n  const sceneCells = {};\n  for (const q of (scenarioState.questions || [])) {\n    if (q.id === 'demo') {\n      sceneCells.demo = scene7FinalPayload;\n    } else if (q.reponse) {\n      sceneCells[q.id] = JSON.stringify({\n        scene: q.scene || null,\n        question_id: q.id,\n        reponse: q.reponse,\n        maj: prep.timestamp\n      });\n    } else {\n      sceneCells[q.id] = '';\n    }\n  }\n  const rowsToInsert = [];\n  if (!hasHeaders) {\n    rowsToInsert.push([\n      'no', 'client', 'session',\n      'Scene 1', 'Scene 2', 'Scene 3', 'Scene 4', 'Scene 5', 'Scene 6', 'Scene 7'\n    ]);\n  }\n  rowsToInsert.push([\n    nextNo,\n    prep.client_label,\n    prep.session_id,\n    sceneCells.fonction || '',\n    sceneCells.secteur || '',\n    sceneCells.pain_points || '',\n    sceneCells.etapes || '',\n    sceneCells.processus || '',\n    sceneCells.documents || '',\n    sceneCells.demo || scene7FinalPayload\n  ]);\n  const endRow = startRow + rowsToInsert.length - 1;\n  targetRow = endRow;\n  batchData.push({\n    range: safeTab + '!A' + startRow + ':J' + endRow,\n    values: rowsToInsert\n  });\n}\n\nreturn [{\n  json: {\n    spreadsheet_id: prep.spreadsheet_id,\n    sheet_tab: prep.sheet_tab,\n    session_id: prep.session_id,\n    target_row: targetRow,\n    file_name: prep.file_name,\n    commands_count: finalCommands.length,\n    llm_modeled: llmModeled,\n    llm_resume_intro: llmResumeIntro,\n    llm_directives: llmDirectives,\n    llm_command_chain: finalCommands,\n    boundary,\n    multipart_body: multipartBody,\n    batch_update_body: {\n      valueInputOption: 'USER_ENTERED',\n      data: batchData\n    }\n  }\n}];"
+      },
+      "id": "node-code-build-complete",
+      "name": "Code - Préparer Finalisation Scene 7 & Drive",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $json.spreadsheet_id }}/values:batchUpdate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.batch_update_body) }}",
+        "options": {}
+      },
+      "id": "node-http-5-finalize-sheet",
+      "name": "HTTP Request 5 - Finaliser Scene 7 (scenario_n8n)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1920,
+        680
+      ],
+      "credentials": {
+        "oAuth2Api": {
+          "id": "google-drive-custom-oauth",
+          "name": "Google Drive Custom OAuth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "=multipart/related; boundary={{ $(\"Code - Préparer Finalisation Scene 7 & Drive\").first().json.boundary }}",
+        "body": "={{ $(\"Code - Préparer Finalisation Scene 7 & Drive\").first().json.multipart_body }}",
+        "options": {}
+      },
+      "id": "node-http-6-upload-drive",
+      "name": "HTTP Request 6 - Sauvegarder JSON (Google Drive)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2160,
+        680
+      ],
+      "credentials": {
+        "oAuth2Api": {
+          "id": "google-drive-custom-oauth",
+          "name": "Google Drive Custom OAuth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({\n  ok: true,\n  action: 'complete',\n  session_id: $('Code - Préparer Finalisation Scene 7 & Drive').first().json.session_id,\n  target_row: $('Code - Préparer Finalisation Scene 7 & Drive').first().json.target_row,\n  updated_cells: $('HTTP Request 5 - Finaliser Scene 7 (scenario_n8n)').first().json.totalUpdatedCells ?? 0,\n  commands_count: $('Code - Préparer Finalisation Scene 7 & Drive').first().json.commands_count,\n  llm_modeled: $('Code - Préparer Finalisation Scene 7 & Drive').first().json.llm_modeled,\n  llm_model: 'gemini-3.1-flash-lite',\n  llm_resume_intro: $('Code - Préparer Finalisation Scene 7 & Drive').first().json.llm_resume_intro,\n  llm_directives: $('Code - Préparer Finalisation Scene 7 & Drive').first().json.llm_directives,\n  llm_command_chain: $('Code - Préparer Finalisation Scene 7 & Drive').first().json.llm_command_chain,\n  drive_file_id: $json.id || '',\n  drive_file_name: $json.name || $('Code - Préparer Finalisation Scene 7 & Drive').first().json.file_name,\n  drive_web_link: $json.webViewLink || '',\n  message: 'Données modélisées et enregistrées dans scenario_n8n et Google Drive'\n}) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "node-respond-complete",
+      "name": "Respond to Webhook (Complete)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2400,
+        680
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook E-Audit Onboarding": {
+      "main": [
+        [
+          {
+            "node": "Code - Normaliser Requête & Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Normaliser Requête & Config": {
+      "main": [
+        [
+          {
+            "node": "Switch - Action Onboarding (Scene 14)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch - Action Onboarding (Scene 14)": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request 1 - Lire scenario_n8n (Init)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request 3 - Chercher Session (Colonne C)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request 3b - Trouver Session Finale (Col C)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request 1 - Lire scenario_n8n (Init)": {
+      "main": [
+        [
+          {
+            "node": "Code - Préparer Ligne Initiale",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Préparer Ligne Initiale": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request 2 - Créer Ligne Session (scenario_n8n)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request 2 - Créer Ligne Session (scenario_n8n)": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook (Start)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request 3 - Chercher Session (Colonne C)": {
+      "main": [
+        [
+          {
+            "node": "Code - Automatisation Intermédiaire (Scene 14)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Automatisation Intermédiaire (Scene 14)": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request 4 - Enregistrer Scene X (scenario_n8n)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request 4 - Enregistrer Scene X (scenario_n8n)": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook (Step)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request 3b - Trouver Session Finale (Col C)": {
+      "main": [
+        [
+          {
+            "node": "Code - Préparer Prompt LLM (Scène Finale)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Préparer Prompt LLM (Scène Finale)": {
+      "main": [
+        [
+          {
+            "node": "Google Gemini (Flash Lite) - Modéliser Commandes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini (Flash Lite) - Modéliser Commandes": {
+      "main": [
+        [
+          {
+            "node": "Code - Préparer Finalisation Scene 7 & Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Préparer Finalisation Scene 7 & Drive": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request 5 - Finaliser Scene 7 (scenario_n8n)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request 5 - Finaliser Scene 7 (scenario_n8n)": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request 6 - Sauvegarder JSON (Google Drive)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request 6 - Sauvegarder JSON (Google Drive)": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook (Complete)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
