@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="demarrer-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6b1102" />
+      <stop offset="100%" stop-color="#8b2112" />
+    </linearGradient>
+    <filter id="panel-shadow-03" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#000000" flood-opacity="0.07" />
+    </filter>
+  </defs>
+
+  <g id="layer-background">
+    <rect width="1920" height="1080" fill="#fafafa" />
+  </g>
+
+  <!-- HEADER + WORKSPACE SWITCH -->
+  <g id="layer-topbar">
+    <rect width="1920" height="68" fill="#ffffff" />
+    <path id="stroke-header-line" d="M 0 68 L 1920 68" stroke="#e4e4e7" stroke-width="1.5" fill="none" />
+    <circle cx="84" cy="34" r="15" fill="#facc15" stroke="#7B1E3A" stroke-width="2" />
+    <text x="112" y="40" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="700" fill="#18181b">E-audit · Atelier Pratique</text>
+
+    <g transform="translate(64, 86)">
+      <rect width="740" height="44" rx="10" fill="#e4e4e7" fill-opacity="0.7" />
+      <text x="90" y="27" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#52525b">Parcours Onboarding</text>
+      <rect x="184" y="4" width="220" height="36" rx="7" fill="#ffffff" />
+      <text x="294" y="27" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#18181b">▶ Exécution de la commande</text>
+      <text x="515" y="27" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#52525b">Workflow n8n &amp; HTML</text>
+      <text x="675" y="27" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#52525b">Paramètres</text>
+    </g>
+    <text x="1856" y="114" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="#71717a">Scénario E-Audit v1.0 · 2dl3ntnj.rpcld.co</text>
+  </g>
+
+  <!-- PARTIE 1 : PANNEAU GAUCHE COMMANDES (1/4) -->
+  <g id="layer-part1-commands" transform="translate(64, 148)">
+    <rect width="420" height="888" rx="18" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" filter="url(#panel-shadow-03)" />
+    <text x="24" y="38" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#18181b">Commandes à exécuter</text>
+    <text x="24" y="58" font-family="DM Sans, sans-serif" font-size="12" fill="#71717a">Copiez ou collez dans la zone de chat</text>
+    <path d="M 0 76 L 420 76" stroke="#e4e4e7" stroke-width="1" />
+
+    <!-- Carte Commande 1 -->
+    <g id="cmd-card-step1" transform="translate(18, 96)">
+      <rect width="384" height="162" rx="12" fill="#ffffff" stroke="#7B1E3A" stroke-width="1.5" />
+      <rect width="384" height="40" rx="12" fill="#fafafa" />
+      <text x="14" y="25" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#18181b">Étape 1 · Programme de t...</text>
+      <rect x="236" y="7" width="60" height="26" rx="6" fill="#ffffff" stroke="#e4e4e7" />
+      <text x="266" y="24" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#52525b">Copier</text>
+      <rect id="btn-coller" x="304" y="7" width="66" height="26" rx="6" fill="#7B1E3A" />
+      <text x="337" y="24" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="600" fill="#ffffff">↓ Coller</text>
+      <text x="14" y="70" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">[Command] = Programme de travail</text>
+      <text x="14" y="94" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">[Processus] = inventaire de caisse</text>
+      <text x="14" y="118" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">[Nb de lignes] = 25</text>
+    </g>
+
+    <!-- Carte Commande 2 -->
+    <g id="cmd-card-step2" transform="translate(18, 278)">
+      <rect width="384" height="148" rx="12" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" />
+      <rect width="384" height="40" rx="12" fill="#fafafa" />
+      <text x="14" y="25" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#18181b">Étape 2 · Feuille couverture</text>
+      <text x="14" y="70" font-family="JetBrains Mono, monospace" font-size="12" fill="#52525b">[Command] = Feuille couverture</text>
+      <text x="14" y="94" font-family="JetBrains Mono, monospace" font-size="12" fill="#52525b">[Test] = Caisse Plateau</text>
+    </g>
+  </g>
+
+  <!-- PARTIE 2 : CHAT & TABLES GENEREES (2/4) -->
+  <g id="layer-part2-chat" transform="translate(508, 148)">
+    <rect width="1348" height="696" rx="18" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" filter="url(#panel-shadow-03)" />
+    <text x="28" y="38" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#18181b">💬 Simulation du chat E-Audit &amp; Tables générées</text>
+    <rect x="1150" y="16" width="84" height="30" rx="6" fill="#ffffff" stroke="#e4e4e7" />
+    <text x="1192" y="35" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#52525b">Wide</text>
+    <rect x="1244" y="16" width="84" height="30" rx="6" fill="#ffffff" stroke="#e4e4e7" />
+    <text x="1286" y="35" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#52525b">Effacer</text>
+    <path d="M 0 60 L 1348 60" stroke="#e4e4e7" stroke-width="1" />
+
+    <!-- Bulle User Commande -->
+    <g id="chat-user-cmd" transform="translate(860, 82)">
+      <rect width="456" height="84" rx="16" fill="#7B1E3A" />
+      <text x="18" y="28" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#ffffff">[Command] = Programme de travail</text>
+      <text x="18" y="48" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#ffffff">[Processus] = inventaire de caisse</text>
+      <text x="18" y="68" font-family="JetBrains Mono, monospace" font-size="12.5" fill="#ffffff">[Nb de lignes] = 25</text>
+    </g>
+
+    <!-- Réponse Bot + Tables -->
+    <g id="chat-bot-tables" transform="translate(28, 184)">
+      <circle cx="16" cy="18" r="16" fill="#facc15" stroke="#7B1E3A" stroke-width="1.5" />
+      <rect x="46" y="0" width="1240" height="480" rx="16" fill="#fafafa" stroke="#e4e4e7" stroke-width="1.5" />
+
+      <!-- Table 1 Rubrique -->
+      <g id="table-rubrique" transform="translate(20, 18)">
+        <rect x="46" y="0" width="1180" height="172" rx="12" fill="#ffffff" stroke="#e4e4e7" />
+        <rect x="46" y="0" width="1180" height="36" rx="12" fill="#fafafa" />
+        <text x="64" y="22" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#18181b">Menu Table · Clic droit : Menu contextuel complet (menu.js)</text>
+        <rect x="920" y="5" width="90" height="24" rx="6" fill="#ffffff" stroke="#e4e4e7" />
+        <text x="965" y="21" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#52525b">⋯ Menu</text>
+        <rect x="1018" y="5" width="64" height="24" rx="6" fill="#ffffff" stroke="#e4e4e7" />
+        <text x="1050" y="21" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#52525b">Copier</text>
+        <rect x="1090" y="5" width="54" height="24" rx="6" fill="#ffffff" stroke="#e4e4e7" />
+        <text x="1117" y="21" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#52525b">CSV</text>
+        <rect x="1152" y="5" width="60" height="24" rx="6" fill="#7B1E3A" fill-opacity="0.12" />
+        <text x="1182" y="21" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="#7B1E3A">Excel</text>
+
+        <rect x="46" y="36" width="1180" height="36" fill="#7B1E3A" />
+        <text x="66" y="59" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Rubrique</text>
+        <text x="420" y="59" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Description</text>
+        <text x="66" y="96" font-family="DM Sans, sans-serif" font-size="13" fill="#18181b">Etape de mission</text>
+        <text x="420" y="96" font-family="DM Sans, sans-serif" font-size="13" fill="#18181b">Programme de travail</text>
+        <path d="M 46 112 L 1226 112" stroke="#e4e4e7" />
+        <text x="66" y="138" font-family="DM Sans, sans-serif" font-size="13" fill="#18181b">Norme IIA 2024</text>
+        <text x="420" y="138" font-family="DM Sans, sans-serif" font-size="13" fill="#18181b">13.6 Programme de travail · Méthode des contrôles clés par les risques</text>
+      </g>
+
+      <!-- Table 2 Données -->
+      <g id="table-donnees" transform="translate(20, 212)">
+        <rect x="46" y="0" width="1180" height="246" rx="12" fill="#ffffff" stroke="#e4e4e7" />
+        <rect x="46" y="0" width="1180" height="38" fill="#7B1E3A" />
+        <text x="64" y="24" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">No</text>
+        <text x="120" y="24" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Tâches clés</text>
+        <text x="420" y="24" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Objet audité</text>
+        <text x="720" y="24" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Contrôle audit</text>
+        <text x="64" y="72" font-family="JetBrains Mono, monospace" font-size="13" fill="#18181b">1</text>
+        <text x="120" y="72" font-family="DM Sans, sans-serif" font-size="13" fill="#18181b">Planification des inventaires</text>
+        <text x="420" y="72" font-family="DM Sans, sans-serif" font-size="13" fill="#18181b">Planning des inventaires</text>
+        <text x="720" y="72" font-family="DM Sans, sans-serif" font-size="13" fill="#18181b">Vérifier les contrôles inopinés indépendants du caissier</text>
+        <rect id="table-cell-highlight" x="708" y="46" width="490" height="38" rx="6" fill="#ff8fa8" fill-opacity="0.16" stroke="#7B1E3A" stroke-width="1.5" />
+        <path d="M 46 98 L 1226 98" stroke="#e4e4e7" />
+        <text x="64" y="130" font-family="JetBrains Mono, monospace" font-size="13" fill="#18181b">2</text>
+        <text x="120" y="130" font-family="DM Sans, sans-serif" font-size="13" fill="#18181b">Arrêt des mouvements de caisse</text>
+        <text x="420" y="130" font-family="DM Sans, sans-serif" font-size="13" fill="#18181b">Brouillard de caisse</text>
+        <text x="720" y="130" font-family="DM Sans, sans-serif" font-size="13" fill="#18181b">Comparer l'heure de coupure au brouillard avant comptage</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- PARTIE 3 : ZONE DE SAISIE (1/4 BAS) -->
+  <g id="layer-part3-composer" transform="translate(508, 864)">
+    <rect width="1348" height="172" rx="18" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" filter="url(#panel-shadow-03)" />
+    <text x="24" y="42" font-family="DM Sans, sans-serif" font-size="14" fill="#71717a">Saisissez votre commande d'audit ou sélectionnez via Démarrer... (Entrée pour envoyer)</text>
+    <path d="M 20 96 L 1328 96" stroke="#e4e4e7" stroke-width="1" />
+    <g id="btn-menu-demarrer" transform="translate(20, 112)">
+      <rect width="144" height="42" rx="21" fill="url(#demarrer-grad)" />
+      <text x="72" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#ffffff">▶ Démarrer</text>
+    </g>
+    <g id="btn-envoyer" transform="translate(1196, 112)">
+      <rect width="132" height="42" rx="10" fill="#7B1E3A" />
+      <text x="66" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="600" fill="#ffffff">➤ Envoyer</text>
+    </g>
+  </g>
+
+  <!-- CURSEUR MOTION PATH -->
+  <g id="cursor-pointer" transform="translate(1100, 520)">
+    <path d="M 0 0 L 0 24 L 6 18 L 13 28 L 17 26 L 10 16 L 18 15 Z" fill="#18181b" stroke="#ffffff" stroke-width="1.5" />
+  </g>
+</svg>

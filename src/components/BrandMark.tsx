@@ -1,30 +1,21 @@
 interface BrandMarkProps {
   size?: 'sm' | 'md' | 'lg';
+  className?: string;
 }
 
-export function BrandMark({ size = 'md' }: BrandMarkProps) {
+export function BrandMark({ size = 'md', className = '' }: BrandMarkProps) {
   const dims =
     size === 'lg'
-      ? 'w-7 h-7 border-[3.5px]'
+      ? 'h-10 w-10'
       : size === 'sm'
-        ? 'w-5 h-5 border-[2.5px]'
-        : 'w-6 h-6 border-[3px]';
-
-  const dotDims =
-    size === 'lg'
-      ? 'w-2.5 h-2.5 -top-1.5 -right-1.5'
-      : size === 'sm'
-        ? 'w-1.5 h-1.5 -top-1 -right-1'
-        : 'w-2 h-2 -top-1 -right-1';
+        ? 'h-6 w-6'
+        : 'h-7 w-7';
 
   return (
-    <span
-      aria-hidden="true"
-      className={`relative inline-block rounded-full border-zinc-900 dark:border-zinc-100 shrink-0 ${dims}`}
-    >
-      <span
-        className={`absolute rounded-full bg-[#ff8fa8] ${dotDims}`}
-      />
-    </span>
+    <img
+      src="/assets/aistudio/logo_e4805bde.png"
+      alt="Logo E-audit"
+      className={`inline-block shrink-0 rounded-full object-cover ring-1 ring-black/10 dark:ring-white/15 ${dims} ${className}`.trim()}
+    />
   );
 }

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Design System — Les Boutons & Contrôles Interactifs</title>
+  <link rel="stylesheet" href="../../../../design-tokens.css" />
+  <style>
+    .btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .btn-spec { border: 1px solid var(--ea-border); border-radius: 12px; background: var(--ea-surface); padding: 16px; }
+    .btn-spec h3 { margin: 0 0 4px; font-size: 13px; color: var(--ea-fg); }
+    .btn-spec p { margin: 0 0 12px; font-size: 11px; color: var(--ea-fg-subtle); font-family: var(--font-mono); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .ea-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 9999px; border: 1px solid var(--ea-border-strong); background: var(--ea-surface); color: var(--ea-fg); font-size: 13px; cursor: pointer; }
+    .ea-chip--active { border: 2px solid var(--ea-fg); font-weight: 600; }
+    .ea-chip-box { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--ea-fg-subtle); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
+    .ea-chip--active .ea-chip-box { background: var(--ea-bordeaux); border-color: var(--ea-bordeaux); color: #fff; }
+  </style>
+</head>
+<body>
+  <main class="figma-artboard" data-figma-node="Les_pages/Les_composants_principaux/Les_sous_composants/Les_boutons">
+    <div class="figma-label">Figma Node · Les pages / Composants principaux / Sous-composants / Les boutons</div>
+    <h1 style="margin:0 0 6px;font-size:22px;">Catalogue Complet des Boutons &amp; Contrôles</h1>
+    <p style="margin:0 0 20px;font-size:13px;color:var(--ea-fg-muted);">Chaque variant ci-dessous porte un attribut <code>data-motion-id</code> pour le ciblage GSAP / Remotion.</p>
+
+    <div class="btn-grid">
+      <div class="btn-spec" data-motion-id="btn-group-cta-rose">
+        <h3>CTA Primaire Rose Poudré</h3>
+        <p>bg: #ff8fa8 · text: #1a1a1a · radius: 9999px</p>
+        <div class="btn-row">
+          <button type="button" class="ea-btn ea-btn--rose" data-motion-id="btn-commencer">Commencer →</button>
+          <button type="button" class="ea-btn ea-btn--rose" data-motion-id="btn-continuer">Continuer →</button>
+        </div>
+      </div>
+
+      <div class="btn-spec" data-motion-id="btn-group-cta-bordeaux">
+        <h3>CTA Primaire Bordeaux</h3>
+        <p>bg: #7B1E3A · text: #ffffff · radius: 9999px / 10px</p>
+        <div class="btn-row">
+          <button type="button" class="ea-btn ea-btn--bordeaux" data-motion-id="btn-header-demarrer">Démarrer</button>
+          <button type="button" class="ea-btn ea-btn--bordeaux" data-motion-id="btn-recommencer">↺ Recommencer</button>
+          <button type="button" class="ea-btn ea-btn--bordeaux-sq" data-motion-id="btn-envoyer">➤ Envoyer</button>
+        </div>
+      </div>
+
+      <div class="btn-spec" data-motion-id="btn-group-demarrer-menu">
+        <h3>Bouton Menu Démarrer (Suites E-Audit)</h3>
+        <p>bg: #6b1102 · radius: 9999px · shadow</p>
+        <div class="btn-row">
+          <button type="button" class="ea-btn ea-btn--demarrer" data-motion-id="btn-menu-demarrer">▶ Démarrer</button>
+          <button type="button" class="ea-btn ea-btn--outline" data-motion-id="btn-menu-demarrer-idle" style="background:#f4f4f5;border-color:transparent;">▶ Démarrer (Repos)</button>
+        </div>
+      </div>
+
+      <div class="btn-spec" data-motion-id="btn-group-commandes">
+        <h3>Actions Cartes Commandes</h3>
+        <p>height: 26px · text: 11px · radius: 6px</p>
+        <div class="btn-row">
+          <button type="button" class="ea-btn ea-btn--sm-outline" data-motion-id="btn-copier">❐ Copier</button>
+          <button type="button" class="ea-btn ea-btn--sm-outline" data-motion-id="btn-copie" style="color:#059669;border-color:#a7f3d0;">✓ Copié</button>
+          <button type="button" class="ea-btn ea-btn--bordeaux-sq" style="padding:4px 10px;font-size:11px;border-radius:6px;" data-motion-id="btn-coller">↓ Coller</button>
+        </div>
+      </div>
+
+      <div class="btn-spec" data-motion-id="btn-group-table-toolbar">
+        <h3>Barre Outils Table (InteractiveTable)</h3>
+        <p>Menu Table · Copier · CSV · Excel</p>
+        <div class="btn-row">
+          <button type="button" class="ea-btn ea-btn--sm-outline" data-motion-id="btn-menu-table">⋯ Menu Table</button>
+          <button type="button" class="ea-btn ea-btn--sm-outline" data-motion-id="btn-table-copier">❐ Copier</button>
+          <button type="button" class="ea-btn ea-btn--sm-outline" data-motion-id="btn-table-csv">⬇ CSV</button>
+          <button type="button" class="ea-btn ea-btn--sm-rose" data-motion-id="btn-table-excel">⊞ Excel</button>
+        </div>
+      </div>
+
+      <div class="btn-spec" data-motion-id="btn-group-navigation">
+        <h3>Navigation &amp; Utilitaires</h3>
+        <p>Theme toggle · Retour · Passer · Effacer</p>
+        <div class="btn-row">
+          <button type="button" class="ea-btn ea-btn--sm-outline" style="width:36px;height:36px;border-radius:8px;" data-motion-id="btn-theme-toggle">🌙</button>
+          <button type="button" class="ea-btn" style="background:transparent;color:var(--ea-fg-muted);" data-motion-id="btn-retour">← Retour</button>
+          <button type="button" class="ea-btn" style="background:transparent;color:var(--ea-fg-muted);" data-motion-id="btn-passer">Pas maintenant</button>
+          <button type="button" class="ea-btn ea-btn--sm-outline" data-motion-id="btn-effacer">🗑 Effacer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-spec" style="margin-top:16px;" data-motion-id="btn-group-workspace-tabs">
+      <h3>Workspace Navigation Switch (4 onglets)</h3>
+      <p>App.tsx · Parcours Onboarding | Exécution de la commande | Workflow n8n &amp; Export HTML | Paramètres</p>
+      <div class="ea-tab-bar">
+        <button type="button" class="ea-tab" data-motion-id="tab-onboarding">Parcours Onboarding</button>
+        <button type="button" class="ea-tab ea-tab--active" data-motion-id="tab-execution"><span style="color:var(--ea-bordeaux);">▶</span> Exécution de la commande</button>
+        <button type="button" class="ea-tab" data-motion-id="tab-n8n">Workflow n8n &amp; Export HTML</button>
+        <button type="button" class="ea-tab" data-motion-id="tab-settings">⚙ Paramètres</button>
+      </div>
+    </div>
+
+    <div class="btn-spec" style="margin-top:16px;" data-motion-id="btn-group-chips">
+      <h3>Chips de Réponses (Choix Unique &amp; Choix Multiple)</h3>
+      <p>ConversationFlow.tsx · single / multi / autre</p>
+      <div class="btn-row">
+        <button type="button" class="ea-chip" data-motion-id="chip-single">Responsable audit / contrôle</button>
+        <button type="button" class="ea-chip ea-chip--active" data-motion-id="chip-multi-checked"><span class="ea-chip-box">✓</span>Programme de travail</button>
+        <button type="button" class="ea-chip" data-motion-id="chip-multi-unchecked"><span class="ea-chip-box"></span>Cartographie des risques</button>
+        <button type="button" class="ea-chip" data-motion-id="chip-autre">✎ Autre</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

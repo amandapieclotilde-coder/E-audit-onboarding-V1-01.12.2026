@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>E-cartographie — Blocs Étapes de Mission (Tables &amp; Heatmap Design)</title>
+  <link rel="stylesheet" href="../../design-tokens.css" />
+</head>
+<body>
+  <main class="figma-artboard" data-figma-node="Les_composants_etape_de_mission_par_logiciel/E-cartographie">
+    <div class="figma-label">Logiciel · E-cartographie (Blocs multi-tables + Modélisation design Type 4)</div>
+
+    <section class="mission-step-block" data-motion-id="ecarto-identification-evaluation">
+      <div class="mission-step-header"><div><h2 style="margin:0;font-size:15px;">01. Cartographie, Identification &amp; Évaluation des Risques</h2><span style="font-size:12px;color:var(--ea-fg-muted);">Analyse des risques · 2 tables</span></div><span class="mission-step-badge">ECARTO-001</span></div>
+      <div class="eaudit-table-card prose"><div class="eaudit-table-toolbar"><span>Table 1/2 · Paramétrage matrice</span></div><div class="eaudit-table-scroll"><table><thead><tr><th>Rubrique</th><th>Description</th></tr></thead><tbody><tr><td>Logiciel</td><td>E-cartographie</td></tr><tr><td>Matrice de criticité</td><td>Alpha / Numérique 5 niveaux (Probabilité × Impact)</td></tr></tbody></table></div></div>
+      <div class="eaudit-table-card prose"><div class="eaudit-table-toolbar"><span>Table 2/2 · Registre des risques</span></div><div class="eaudit-table-scroll"><table><thead><tr><th>No</th><th>Processus</th><th>Risque identifié</th><th>Probabilité</th><th>Impact</th><th>Risque Brut</th><th>DMR</th><th>Risque Résiduel</th></tr></thead><tbody><tr><td>1</td><td>Trésorerie Caisses</td><td>Détournement par versements différés</td><td>4</td><td>5</td><td class="eaudit-cell-risk-high">20</td><td>Partiel</td><td class="eaudit-cell-risk-high">16 (Critique)</td></tr><tr><td>2</td><td>Achats Fournisseurs</td><td>Doublon de règlement facture</td><td>3</td><td>3</td><td class="eaudit-cell-risk-med">9</td><td>Satisfaisant</td><td class="eaudit-cell-risk-low">4 (Faible)</td></tr></tbody></table></div></div>
+    </section>
+
+    <section class="mission-step-block" data-motion-id="ecarto-heatmap-design">
+      <div class="mission-step-header"><div><h2 style="margin:0;font-size:15px;">02. Heatmap &amp; Plan d'action de couverture ([Modélisation design] Type 4)</h2><span style="font-size:12px;color:var(--ea-fg-muted);">En-têtes fusionnés colspan/rowspan · 2 tables</span></div><span class="mission-step-badge">HEATMAP-001</span></div>
+      <div class="eaudit-table-card prose"><div class="eaudit-table-toolbar"><span>Table 1/2 · Synthèse Heatmap</span></div><div class="eaudit-table-scroll"><table class="eaudit-design-table"><thead><tr><th rowspan="2">Processus</th><th colspan="3">Évaluation Criticité</th><th colspan="2">Plan d'action N / N-1</th></tr><tr><th>Critique</th><th>Modéré</th><th>Faible</th><th>Action prioritaire</th><th>Statut</th></tr></thead><tbody><tr><td>Caisses &amp; Coffres</td><td class="eaudit-cell-risk-high">4</td><td class="eaudit-cell-risk-med">2</td><td class="eaudit-cell-risk-low">1</td><td>Inventaires inopinés hebdomadaires</td><td>En cours</td></tr></tbody></table></div></div>
+      <div class="eaudit-table-card prose"><div class="eaudit-table-toolbar"><span>Table 2/2 · Mise à jour N-1</span></div><div class="eaudit-table-scroll"><table><thead><tr><th>No</th><th>Risque</th><th>Score N-1</th><th>Score N</th><th>Évolution</th></tr></thead><tbody><tr><td>1</td><td>Suspens caisse non justifiés</td><td>12</td><td class="eaudit-cell-risk-high">16</td><td>↗ Aggravation</td></tr></tbody></table></div></div>
+    </section>
+  </main>
+</body>
+</html>

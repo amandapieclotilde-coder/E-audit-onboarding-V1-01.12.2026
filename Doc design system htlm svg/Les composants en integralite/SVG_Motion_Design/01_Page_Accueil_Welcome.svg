@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="bg-welcome-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fafafa" />
+      <stop offset="100%" stop-color="#f4f4f5" />
+    </linearGradient>
+    <linearGradient id="bordeaux-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7B1E3A" />
+      <stop offset="100%" stop-color="#9b2749" />
+    </linearGradient>
+    <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#18181b" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- CALQUE 1 : FOND -->
+  <g id="layer-background">
+    <rect width="1920" height="1080" fill="url(#bg-welcome-grad)" />
+    <circle cx="1640" cy="220" r="320" fill="#7B1E3A" fill-opacity="0.04" />
+    <circle cx="280" cy="860" r="280" fill="#ff8fa8" fill-opacity="0.08" />
+  </g>
+
+  <!-- CALQUE 2 : HEADER 3 ZONES -->
+  <g id="layer-header">
+    <rect x="0" y="0" width="1920" height="76" fill="#ffffff" fill-opacity="0.96" />
+    <path id="stroke-header-line" d="M 0 76 L 1920 76" stroke="#e4e4e7" stroke-width="1.5" fill="none" />
+    <g id="brand-mark-header" transform="translate(120, 20)">
+      <circle id="brand-mark-circle" cx="18" cy="18" r="18" fill="#facc15" stroke="#7B1E3A" stroke-width="2" />
+      <path d="M 18 7 A 11 11 0 0 1 28 22" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" fill="none" />
+      <path d="M 18 29 A 11 11 0 0 1 8 15" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round" fill="none" />
+      <circle cx="26" cy="11" r="3.2" fill="#dc2626" />
+      <text x="48" y="24" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700" fill="#18181b">E-audit</text>
+    </g>
+    <g id="header-phases" transform="translate(560, 44)">
+      <text x="0" y="0" font-family="DM Sans, sans-serif" font-size="14" font-weight="600" fill="#7B1E3A">01. Profil</text>
+      <text x="115" y="0" font-family="DM Sans, sans-serif" font-size="14" fill="#71717a">02. Besoins</text>
+      <text x="240" y="0" font-family="DM Sans, sans-serif" font-size="14" fill="#71717a">03. Étude de cas</text>
+      <text x="395" y="0" font-family="DM Sans, sans-serif" font-size="14" fill="#71717a">04. Documents</text>
+      <text x="545" y="0" font-family="DM Sans, sans-serif" font-size="14" fill="#71717a">05. Commandes</text>
+      <text x="700" y="0" font-family="DM Sans, sans-serif" font-size="14" fill="#71717a">06. Exécution</text>
+    </g>
+    <g id="btn-header-demarrer" transform="translate(1640, 18)">
+      <rect width="160" height="40" rx="20" fill="url(#bordeaux-grad)" />
+      <text x="80" y="25" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Démarrer</text>
+    </g>
+  </g>
+
+  <!-- CALQUE 3 : HERO + BRANDMARK CENTRAL -->
+  <g id="layer-hero" transform="translate(960, 220)">
+    <g id="hero-logo-badge" transform="translate(-36, -60)">
+      <circle cx="36" cy="36" r="36" fill="#facc15" stroke="#e4e4e7" stroke-width="2" />
+      <path d="M 36 14 A 22 22 0 0 1 56 44" stroke="#dc2626" stroke-width="6" stroke-linecap="round" fill="none" />
+      <path d="M 36 58 A 22 22 0 0 1 16 28" stroke="#ea580c" stroke-width="6" stroke-linecap="round" fill="none" />
+      <circle cx="52" cy="21" r="6" fill="#dc2626" />
+      <circle cx="20" cy="51" r="6" fill="#f97316" />
+    </g>
+    <text id="hero-title" x="0" y="64" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="52" font-weight="700" fill="#18181b">Maîtrisez la suite E-audit par la pratique</text>
+    <text x="0" y="114" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="21" fill="#52525b">Un parcours guidé en 6 étapes : profil, besoins, étude de cas, documents, commandes personnalisées et exécution en direct.</text>
+  </g>
+
+  <!-- CALQUE 4 : LOGIN & CTA PRINCIPAL -->
+  <g id="layer-login-cta" transform="translate(460, 410)">
+    <rect id="card-border-login" width="1000" height="176" rx="20" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" filter="url(#card-shadow)" />
+    <text x="48" y="48" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#18181b">Identification du participant &amp; Session Workspace</text>
+    <text x="48" y="74" font-family="DM Sans, sans-serif" font-size="14" fill="#71717a">Vos réponses et vos tableaux générés sont conservés automatiquement dans votre espace client.</text>
+    <g transform="translate(48, 96)">
+      <rect width="630" height="50" rx="25" fill="#fafafa" stroke="#d4d4d8" stroke-width="1.5" />
+      <text x="24" y="31" font-family="DM Sans, sans-serif" font-size="15" fill="#18181b">Kouamé Innocent — Africa Financial Bank (Plateau)</text>
+    </g>
+    <g id="btn-commencer" transform="translate(700, 96)">
+      <rect width="252" height="50" rx="25" fill="#ff8fa8" />
+      <text x="126" y="31" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">Commencer l'atelier →</text>
+    </g>
+  </g>
+
+  <!-- CALQUE 5 : 4 PROPOSITIONS DE VALEUR -->
+  <g id="layer-value-cards" transform="translate(180, 650)">
+    <g id="value-card-1" transform="translate(0, 0)">
+      <rect id="card-border-v1" width="365" height="270" rx="16" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" />
+      <rect x="24" y="24" width="44" height="44" rx="10" fill="#7B1E3A" fill-opacity="0.1" />
+      <text x="46" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#7B1E3A">01</text>
+      <text x="24" y="106" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="700" fill="#18181b">Diagnostic ciblé</text>
+      <text x="24" y="138" font-family="DM Sans, sans-serif" font-size="14" fill="#52525b">Profil auditeur, attentes métier</text>
+      <text x="24" y="160" font-family="DM Sans, sans-serif" font-size="14" fill="#52525b">et niveau d'expérience captés</text>
+      <text x="24" y="182" font-family="DM Sans, sans-serif" font-size="14" fill="#52525b">en 3 questions structurées.</text>
+    </g>
+    <g id="value-card-2" transform="translate(398, 0)">
+      <rect id="card-border-v2" width="365" height="270" rx="16" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" />
+      <rect x="24" y="24" width="44" height="44" rx="10" fill="#7B1E3A" fill-opacity="0.1" />
+      <text x="46" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#7B1E3A">02</text>
+      <text x="24" y="106" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="700" fill="#18181b">Étude de cas terrain</text>
+      <text x="24" y="138" font-family="DM Sans, sans-serif" font-size="14" fill="#52525b">Immersion à Africa Financial</text>
+      <text x="24" y="160" font-family="DM Sans, sans-serif" font-size="14" fill="#52525b">Bank : conséquences d'une</text>
+      <text x="24" y="182" font-family="DM Sans, sans-serif" font-size="14" fill="#52525b">mission menée sans cadrage.</text>
+    </g>
+    <g id="value-card-3" transform="translate(796, 0)">
+      <rect id="card-border-v3" width="365" height="270" rx="16" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" />
+      <rect x="24" y="24" width="44" height="44" rx="10" fill="#7B1E3A" fill-opacity="0.1" />
+      <text x="46" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#7B1E3A">03</text>
+      <text x="24" y="106" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="700" fill="#18181b">Commandes prêtes</text>
+      <text x="24" y="138" font-family="DM Sans, sans-serif" font-size="14" fill="#52525b">Prompts calibrés aux normes</text>
+      <text x="24" y="160" font-family="DM Sans, sans-serif" font-size="14" fill="#52525b">IIA 2024 et au référentiel</text>
+      <text x="24" y="182" font-family="DM Sans, sans-serif" font-size="14" fill="#52525b">E-Audit (11 suites métiers).</text>
+    </g>
+    <g id="value-card-4" transform="translate(1194, 0)">
+      <rect id="card-border-v4" width="365" height="270" rx="16" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" />
+      <rect x="24" y="24" width="44" height="44" rx="10" fill="#7B1E3A" fill-opacity="0.1" />
+      <text x="46" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="#7B1E3A">04</text>
+      <text x="24" y="106" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="700" fill="#18181b">Exécution &amp; Export</text>
+      <text x="24" y="138" font-family="DM Sans, sans-serif" font-size="14" fill="#52525b">Génération multi-tables avec</text>
+      <text x="24" y="160" font-family="DM Sans, sans-serif" font-size="14" fill="#52525b">menu contextuel 14 sections,</text>
+      <text x="24" y="182" font-family="DM Sans, sans-serif" font-size="14" fill="#52525b">export Excel, CSV et Word.</text>
+    </g>
+  </g>
+</svg>

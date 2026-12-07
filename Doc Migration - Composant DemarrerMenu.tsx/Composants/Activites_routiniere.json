@@ -1,0 +1,304 @@
+{
+  "metadata": {
+    "source": "Activité routinière",
+    "structure": "activite_routiniere -> categorie -> phases/etapes | exemples_taches_specifiques | outils | items",
+    "total_categories": 19
+  },
+  "activite_routiniere": [
+    {
+      "id": "mission-audit",
+      "label": "Mission d’audit",
+      "phases_et_etapes_de_mission": [
+        {
+          "id": "phase-preparation",
+          "label": "Phase de préparation",
+          "etapes": [
+            { "id": "planification-mission", "label": "Planification de la mission" },
+            { "id": "lettre-mission", "label": "Lettre de mission" },
+            { "id": "rencontre-direction-entite-auditee", "label": "1 Rencontre avec la Direction de l’entité auditée" },
+            { "id": "compte-rendu-reunion", "label": "2 Compte rendu de la réunion" },
+            { "id": "reunion-ouverture", "label": "3 Réunion d’ouverture" },
+            { "id": "collecte-documentaire", "label": "Collecte documentaire (prise de connaissance du Domaine audité)" },
+            { "id": "plan-approche-referentiel-ci", "label": "Plan d’approche – référentiel de contrôle interne" },
+            { "id": "questionnaire-controle-interne", "label": "Questionnaire de contrôle interne" },
+            { "id": "tableau-forces-faiblesses-apparentes", "label": "Tableau des forces et faiblesses apparentes" },
+            { "id": "rapport-orientation", "label": "Le rapport d’orientation" },
+            { "id": "programme-travail", "label": "Le programme de travail" }
+          ]
+        },
+        {
+          "id": "phase-realisation",
+          "label": "Phase de réalisation",
+          "etapes": [
+            { "id": "phase-terrain-test-feuille-couverture", "label": "La phase de terrain-test (feuille de couverture)" }
+          ]
+        },
+        {
+          "id": "phase-conclusion",
+          "label": "Phase de conclusion",
+          "etapes": [
+            { "id": "frap", "label": "LA FRAP" },
+            { "id": "synthese-frap", "label": "La synthèse des FRAP" },
+            { "id": "rapport-provisoire", "label": "Le rapport provisoire" },
+            { "id": "reunion-cloture", "label": "La réunion de clôture" },
+            { "id": "rapport-final", "label": "Le rapport final" }
+          ]
+        }
+      ],
+      "exemples_taches_specifiques": [
+        { "id": "preciser-objectifs-perimetre-mission", "label": "Préciser les objectifs et le périmètre de la mission" },
+        { "id": "conduire-reunion-ouverture", "label": "Conduire la réunion d’ouverture" },
+        { "id": "analyser-processus-objectifs", "label": "Analyser les processus et leurs objectifs" },
+        { "id": "identifier-evaluer-risques", "label": "Identifier et évaluer les risques" },
+        { "id": "evaluer-conception-dispositif-controle", "label": "Evaluer la conception du dispositif de contrôle" },
+        { "id": "valider-referentiel-audit", "label": "Valider le référentiel d’audit" },
+        { "id": "selectionner-objectifs-audit", "label": "Sélectionner les objectifs d’audit" },
+        { "id": "elaborer-programme-travail", "label": "Elaborer le programme de travail" },
+        { "id": "ajuster-budget-allouer-ressources", "label": "Ajuster le budget et allouer les ressources" },
+        { "id": "valider-organisation-mission", "label": "Valider l’organisation de la mission" },
+        { "id": "conduire-reunion-lancement-accomplissement", "label": "Conduire la réunion de lancement de la phase accomplissement" },
+        { "id": "collecter-informations-constituer-preuves", "label": "Collecter les informations et constituer les preuves d’audit" },
+        { "id": "valider-preuves-audit", "label": "Valider les preuves d’audit" },
+        { "id": "analyser-causes", "label": "Analyser les causes" },
+        { "id": "elaborer-recommandations", "label": "Elaborer les recommandations" },
+        { "id": "conduire-reunion-cloture", "label": "Conduire la réunion de clôture" },
+        { "id": "finaliser-plan-actions", "label": "Finaliser le plan d’actions" },
+        { "id": "rediger-rapport", "label": "Rédiger le rapport" },
+        { "id": "valider-rapport", "label": "Valider le rapport" }
+      ],
+      "outils": [
+        { "id": "outils-ifaci", "label": "OUTILS IFACI" },
+        { "id": "outil-1-entretien", "label": "Outil I - Entretien" },
+        { "id": "outil-2-grille-analyse-taches", "label": "Outil II - Grille d’analyse des tâches" },
+        { "id": "outil-3-diagramme-flux", "label": "Outil III - Diagramme de flux" },
+        { "id": "outil-4-approche-processus", "label": "Outil IV - Approche Processus" },
+        { "id": "outil-5-test-cheminement", "label": "Outil V - Test de cheminement" },
+        { "id": "outil-6-hierarchisation-risques", "label": "Outil VI - Hiérarchisation des risques" },
+        { "id": "outil-7-referentiel-audit", "label": "Outil VII - Référentiel d’audit" },
+        { "id": "outil-8-diagramme-cause-effet", "label": "Outil VIII - Diagramme Cause / Effet" },
+        { "id": "outil-9-questionnaire-controle-interne", "label": "Outil IX - Questionnaire de Contrôle Interne" },
+        { "id": "outil-10-brainstorming", "label": "Outil X - Brainstorming" },
+        { "id": "outil-11-piste-audit", "label": "Outil XI - Piste d’audit" },
+        { "id": "outil-12-circulation", "label": "Outil XII - Circulation" },
+        { "id": "outil-13-procedure-audit-analytique", "label": "Outil XIII - Procédure d’audit analytique" },
+        { "id": "outil-14-observation-73", "label": "Outil XIV - Observation 73" },
+        { "id": "outil-15-echantillonnage-statistique", "label": "Outil XV - Echantillonnage statistique" },
+        { "id": "outil-16-caats", "label": "Outil XVI - CAATs" }
+      ]
+    },
+    {
+      "id": "apurement-missions-precedentes-ou-en-cours",
+      "label": "Apurement des missions précédentes ou en cours",
+      "items": [
+        { "id": "supervision-equipes", "label": "Supervision des équipes" },
+        { "id": "revue-dossiers-mission", "label": "Revue des dossier de mission" },
+        { "id": "relance-operationnels-collecte-documentaire", "label": "Relance des opérationnels sur la collecte documentaire" },
+        { "id": "debriefing-mi-temps-collaborateurs", "label": "Débriefing à mi-temps des collaborateurs" },
+        { "id": "directives-prendre-sur-mission", "label": "Directives à prendre sur la mission" }
+      ]
+    },
+    {
+      "id": "mise-en-oeuvre-technique-audit",
+      "label": "Mise en oeuvre de technique d’audit",
+      "items": [
+        { "id": "revue-analytique", "label": "Revue analytique" },
+        { "id": "analyse-donnees-python", "label": "Analyse des donnees avec python" },
+        { "id": "fonctions-excel", "label": "Fonctions excel" },
+        { "id": "tableaux-croises-dynamique", "label": "Tableaux croisés dynamique" },
+        { "id": "entretien", "label": "Entretien" },
+        { "id": "test-cheminement", "label": "Test de cheminement" },
+        { "id": "elaboration-flowchart", "label": "Élaboration flowchart" },
+        { "id": "revue-documentaire", "label": "Revue documentaire" },
+        { "id": "outil-1-entretien", "label": "Outil I - Entretien" },
+        { "id": "outil-2-grille-analyse-taches", "label": "Outil II - Grille d’analyse des tâches" },
+        { "id": "outil-3-diagramme-flux", "label": "Outil III - Diagramme de flux" },
+        { "id": "outil-4-approche-processus", "label": "Outil IV - Approche Processus" },
+        { "id": "outil-5-test-cheminement", "label": "Outil V - Test de cheminement" },
+        { "id": "outil-6-hierarchisation-risques", "label": "Outil VI - Hiérarchisation des risques" },
+        { "id": "outil-7-referentiel-audit", "label": "Outil VII - Référentiel d’audit" },
+        { "id": "outil-8-diagramme-cause-effet", "label": "Outil VIII - Diagramme Cause / Effet" },
+        { "id": "outil-9-questionnaire-controle-interne", "label": "Outil IX - Questionnaire de Contrôle Interne" },
+        { "id": "outil-10-brainstorming", "label": "Outil X - Brainstorming" },
+        { "id": "outil-11-piste-audit", "label": "Outil XI - Piste d’audit" },
+        { "id": "outil-12-circulation", "label": "Outil XII - Circulation" },
+        { "id": "outil-13-procedure-audit-analytique", "label": "Outil XIII - Procédure d’audit analytique" },
+        { "id": "outil-14-observation-73", "label": "Outil XIV - Observation 73" },
+        { "id": "outil-15-echantillonnage-statistique", "label": "Outil XV - Echantillonnage statistique" }
+      ]
+    },
+    {
+      "id": "activite-conseil",
+      "label": "Activité de conseil",
+      "items": [
+        { "id": "formation", "label": "Formation" },
+        { "id": "participation-comites", "label": "Participation à des comités" }
+      ]
+    },
+    {
+      "id": "analyse-activite",
+      "label": "Analyse de l'activité",
+      "items": [
+        { "id": "revue-documents-activite", "label": "Revue des documents de l’activite" },
+        { "id": "analyse-reporting-autres-directions", "label": "Analyse des reporting et rapport des autres directions opérationnels" },
+        { "id": "revue-recommandations-conseil-administration", "label": "Revue des recommandation du conseil d'administration" },
+        { "id": "analyse-courriers-adresses-service-audit", "label": "Analyse des courrier adresses au service audit" }
+      ]
+    },
+    {
+      "id": "suivi-recos",
+      "label": "Suivi des recos",
+      "items": [
+        { "id": "tenue-fichier", "label": "Tenue du fichier" },
+        { "id": "relance", "label": "Relance" },
+        { "id": "collecte-pieces-audit", "label": "Collecte des pièces d'audit" },
+        { "id": "validation-preuves-audit", "label": "Validation des preuves d’audit" },
+        { "id": "elaboration-kpi-suivi-recos", "label": "Élaboration des Kpi du suivi des recos de la période" },
+        { "id": "rapport-activite-suivi-recos", "label": "Rapport d'activité sur le suivi des recos" }
+      ]
+    },
+    {
+      "id": "activite-comite-audit",
+      "label": "Activité du comité d’audit",
+      "items": [
+        { "id": "preparation-reunions", "label": "Préparation des réunion" },
+        { "id": "tenue-reunions", "label": "Tenue des réunions" },
+        { "id": "mise-en-oeuvre-recos-comite-audit", "label": "Mises en oeuvre des recos du comité d’audit" },
+        { "id": "communication-membres-comite-audit", "label": "Communication avec les membres du comité d’audit" }
+      ]
+    },
+    {
+      "id": "mise-en-place-service-audit-interne",
+      "label": "Mise en place du service audit interne",
+      "items": [
+        { "id": "prendre-connaissance-environnement-controle", "label": "Prendre connaissance de l’environnement de contrôle" },
+        { "id": "elaboration-charte-audit", "label": "L’élaboration de la charte d’audit" },
+        { "id": "etablir-cartographie-risques-organisation", "label": "Établir une cartographie des risques de l’organisation" },
+        { "id": "elaborer-plan-audit", "label": "Élaborer un plan d’audit" },
+        { "id": "rediger-manuel-procedures-audit-interne", "label": "Rédiger le manuel de procédures de l’audit interne" },
+        { "id": "definir-methodes-recrutement-besoins-formation", "label": "Définir les méthodes de recrutement et les besoins en formation" },
+        { "id": "elaborer-normes-fonctionnement-service", "label": "Élaborer les normes retenues pour le fonctionnement du service" },
+        { "id": "elaborer-previsions-budgetaires-3-ans", "label": "Élaborer les prévisions budgétaires pour les trois premières années" },
+        { "id": "realiser-recrutements-necessaires", "label": "Réaliser les recrutements nécessaires" },
+        { "id": "communiquer-sur-audit-interne", "label": "Communiquer sur l’audit interne" }
+      ]
+    },
+    {
+      "id": "elaboration-cartographie-risques",
+      "label": "Élaboration cartographie des risques",
+      "items": [
+        { "id": "collecte-documentaire", "label": "Collecte documentaire" },
+        { "id": "identification-univers-risques", "label": "Identification de l’univers des risques" },
+        { "id": "identification-risques", "label": "Identification des risques" },
+        { "id": "evaluation-probabilite-survenance", "label": "Evaluation de la probabilité de survenance" },
+        { "id": "evaluation-impact", "label": "Evaluation de l’impact" },
+        { "id": "evaluation-criticite", "label": "Evaluation de la criticité" },
+        { "id": "formulation-plan-action", "label": "Formulation du plan d’action" },
+        { "id": "validation-cartographie", "label": "Validation de la cartographie" },
+        { "id": "mise-a-jour-cartographie", "label": "Mise à jour de la cartographie" }
+      ]
+    },
+    {
+      "id": "elaboration-plan-audit",
+      "label": "Élaboration du plan d’audit",
+      "items": [
+        { "id": "collecte-informations", "label": "1. Collecte d’informations" },
+        { "id": "definition-univers-audit", "label": "2. Définition de l’univers d’audit" },
+        { "id": "identification-risques", "label": "3. Identification des risques" },
+        { "id": "evaluation-risques", "label": "4. Evaluation des risques" },
+        { "id": "cotation-risques", "label": "5. Cotation des risques" },
+        { "id": "hierarchisation-risques", "label": "6. Hiérarchisation des risques" },
+        { "id": "priorisation-risques", "label": "7. Priorisation des risques" },
+        { "id": "formulation-plan-audit", "label": "8. Formulation du plan d’audit" },
+        { "id": "definition-ressources", "label": "9. Définition des ressources" },
+        { "id": "gestion-plan", "label": "10. Gestion du plan" }
+      ]
+    },
+    {
+      "id": "pilotage-et-performance",
+      "label": "Pilotage et performance",
+      "items": [
+        { "id": "elaboration-kpi-missions", "label": "Élaboration des Kpi des mission" },
+        { "id": "elaboration-kpi-periode-ecoulee", "label": "Élaboration des Kpi sur la période ecoulée" }
+      ]
+    },
+    {
+      "id": "organisation-service-audit",
+      "label": "Organisation du service audit",
+      "items": [
+        { "id": "organisation-dossiers-mission", "label": "Organisation des dossier de mission" },
+        { "id": "modelisation-templates-mission", "label": "Modelisatin des template de mission" },
+        { "id": "structuration-dossiers-mission", "label": "Structuration des dossiers de mission" },
+        { "id": "archivage-dossiers-mission", "label": "Archivage des dossier de mission" },
+        { "id": "revue-documentaire-dossiers-mission", "label": "Revue documentaire des dossiers de mission" }
+      ]
+    },
+    {
+      "id": "reporting",
+      "label": "Reporting",
+      "items": [
+        { "id": "reporting-direction-generale", "label": "Reporting a la direction générale" },
+        { "id": "reporting-conseil-administration", "label": "Reporting au conseil d'administration" }
+      ]
+    },
+    {
+      "id": "gestion-relations-cac",
+      "label": "Gestion des relation CAC",
+      "items": [
+        { "id": "accueil-cac", "label": "Accueil du CAC" },
+        { "id": "gestion-demandes-documentaires", "label": "Gestion des demandes documentaires" },
+        { "id": "echanges-informations-maitrise-risques", "label": "Échanges des informations sur la situation du dispositif de maîtrise des risques" }
+      ]
+    },
+    {
+      "id": "formation",
+      "label": "Formation",
+      "items": [
+        { "id": "methodologie-conduite-missions-audit", "label": "Méthodologie de conduite des misison d'audit" },
+        { "id": "normes-cripp", "label": "Normes cripp" },
+        { "id": "fraude", "label": "Fraude" },
+        { "id": "blanchiment-capitaux", "label": "Blanchiment de capitaux" },
+        { "id": "redaction-rapports", "label": "Rédaction des rapports" }
+      ]
+    },
+    {
+      "id": "recrutement",
+      "label": "Recrutement",
+      "items": [
+        { "id": "definition-termes-reference", "label": "Définition des termes de référence" },
+        { "id": "validation-avis-recrutement", "label": "Validation de l’avis de recrutement" },
+        { "id": "analyse-cv", "label": "Analyse des CV" },
+        { "id": "entretien-recrutement", "label": "Entretien de recrutement" },
+        { "id": "accueil-nouveaux-collaborateurs", "label": "Accueil des nouveaux collaborateurs" }
+      ]
+    },
+    {
+      "id": "manuel-audit-interne",
+      "label": "Manuel d’audit interne",
+      "items": [
+        { "id": "redaction", "label": "Rédaction" },
+        { "id": "mise-a-jour", "label": "Mise a jour" },
+        { "id": "diffusion", "label": "Diffusion" },
+        { "id": "explication", "label": "Explication" }
+      ]
+    },
+    {
+      "id": "comite-direction",
+      "label": "Comité de Direction",
+      "items": [
+        { "id": "reunion-hebdomadaire", "label": "Réunion hebdomadaire" },
+        { "id": "reunion-crise", "label": "Réunion de crise" },
+        { "id": "comite-pilotage", "label": "Comité de pilotage" }
+      ]
+    },
+    {
+      "id": "manuel-audit-interne-procedures",
+      "label": "Manuel d’audit interne",
+      "items": [
+        { "id": "redaction-procedures", "label": "Rédaction des procédure" },
+        { "id": "mise-a-jour-procedures", "label": "Mise a jour des procédures" },
+        { "id": "explication-procedures", "label": "Explication des procédures" },
+        { "id": "formation-sur-procedures", "label": "Formation sur les procédure" }
+      ]
+    }
+  ]
+}

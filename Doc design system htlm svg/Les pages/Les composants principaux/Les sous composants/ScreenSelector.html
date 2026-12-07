@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Sous-composant — ScreenSelector</title>
+  <link rel="stylesheet" href="../../../design-tokens.css" />
+</head>
+<body>
+  <main class="figma-artboard" data-figma-node="Les_pages/Les_composants_principaux/Les_sous_composants/ScreenSelector">
+    <div class="figma-label">Sous-composant · ScreenSelector.tsx + screenManager.ts</div>
+    <div style="display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;">
+      <div data-motion-id="screen-selector-trigger">
+        <div style="font-size:12px;color:var(--ea-fg-muted);margin-bottom:8px;">Bouton déclencheur (En-tête Chat)</div>
+        <button type="button" class="ea-btn ea-btn--sm-outline" style="padding:8px 12px;border-radius:8px;font-size:13px;">
+          <span style="color:#3b82f6;">🖥</span>
+          <span>Middle screen</span>
+        </button>
+      </div>
+
+      <div data-motion-id="screen-selector-dropdown" style="width:270px;background:var(--ea-surface);border:1px solid var(--ea-border);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;">
+        <div style="padding:12px 16px;border-bottom:1px solid var(--ea-border);font-weight:600;font-size:13px;">Mode d'affichage</div>
+        <div style="padding:6px 0;">
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 16px;" data-motion-id="screen-mode-wide">
+            <span style="font-size:20px;">🖥️</span>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:500;">Wide screen</div><div style="font-size:11px;color:var(--ea-fg-subtle);">Élargit les tables modélisées</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--ea-surface-muted);" data-motion-id="screen-mode-middle">
+            <span style="font-size:20px;">🖥️</span>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:500;">Middle screen</div><div style="font-size:11px;color:var(--ea-fg-subtle);">Largeur intermédiaire (–10%)</div></div>
+            <span style="width:8px;height:8px;border-radius:9999px;background:#22c55e;"></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 16px;" data-motion-id="screen-mode-normal">
+            <span style="font-size:20px;">🖥️</span>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:500;">Normal screen</div><div style="font-size:11px;color:var(--ea-fg-subtle);">Largeur standard des tables</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

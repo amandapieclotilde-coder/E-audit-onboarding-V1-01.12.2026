@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Page 02 — Parcours Onboarding (Profil → Commandes)</title>
+  <link rel="stylesheet" href="../design-tokens.css" />
+</head>
+<body data-figma-node="Les_pages/Page_02_Parcours_Onboarding">
+  <header class="ea-header">
+    <div class="ea-header-inner">
+      <a href="#" class="ea-wordmark"><img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../public/assets/aistudio/logo_e4805bde.png'" alt="E-audit" class="ea-brand-mark ea-brand-mark--sm" /><span>E-audit</span></a>
+      <nav class="ea-phase-nav">
+        <span class="ea-phase-item ea-phase-item--done">01. Profil</span><span class="ea-phase-item ea-phase-item--done">02. Besoins</span><span class="ea-phase-item ea-phase-item--done">03. Étude de cas</span><span class="ea-phase-item ea-phase-item--done">04. Documents</span><span class="ea-phase-item ea-phase-item--active">05. Commandes</span><span class="ea-phase-item">06. Exécution</span>
+      </nav>
+      <div style="display:flex;gap:10px;"><button type="button" class="ea-btn ea-btn--sm-outline" style="width:36px;height:36px;">🌙</button><button type="button" class="ea-btn ea-btn--bordeaux">↺ Recommencer</button></div>
+    </div>
+  </header>
+  <main style="max-width:1152px;margin:0 auto;padding:28px 24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;margin-bottom:28px;border-bottom:1px solid var(--ea-border);">
+      <div class="ea-tab-bar">
+        <button type="button" class="ea-tab ea-tab--active">Parcours Onboarding</button>
+        <button type="button" class="ea-tab"><span style="color:var(--ea-bordeaux);">▶</span> Exécution de la commande</button>
+        <button type="button" class="ea-tab">Workflow n8n &amp; Export HTML</button>
+        <button type="button" class="ea-tab">⚙ Paramètres</button>
+      </div>
+      <div style="font-size:12px;color:var(--ea-fg-subtle);">Scénario E-Audit v1.0 · <span class="font-mono">2dl3ntnj.rpcld.co</span></div>
+    </div>
+    <section style="max-width:768px;margin:0 auto;display:flex;flex-direction:column;gap:16px;">
+      <div class="ea-msg-row"><img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../public/assets/aistudio/logo_e4805bde.png'" alt="E-audit" class="ea-brand-mark ea-brand-mark--sm" style="margin-top:4px;" /><div class="ea-msg-bot">Quelle est votre fonction ?</div></div>
+      <div style="display:flex;justify-content:flex-end;"><div class="ea-msg-user">Responsable audit / contrôle</div></div>
+      <div class="ea-msg-row"><img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../public/assets/aistudio/logo_e4805bde.png'" alt="E-audit" class="ea-brand-mark ea-brand-mark--sm" style="margin-top:4px;" /><div class="ea-msg-bot">Dans quel secteur travaillez-vous ?</div></div>
+      <div style="display:flex;justify-content:flex-end;"><div class="ea-msg-user">Banque</div></div>
+      <div class="ea-msg-row"><img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../public/assets/aistudio/logo_e4805bde.png'" alt="E-audit" class="ea-brand-mark ea-brand-mark--sm" style="margin-top:4px;" /><div class="ea-msg-bot">Voici la chaîne de commandes optimisée par Gemini 3.1 Flash Lite pour « inventaire de caisse » :</div></div>
+      <div style="padding-left:36px;">
+        <div class="ea-cmd-card">
+          <div class="ea-cmd-card-head"><span>Étape 1 · Programme de travail</span><button type="button" class="ea-btn ea-btn--bordeaux-sq" style="padding:4px 10px;font-size:11px;border-radius:6px;">❐ Copier</button></div>
+          <pre class="ea-cmd-card-body">[Command] = Programme de travail
+[Processus] = inventaire de caisse
+[Nb de lignes] = 25</pre>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ea-border);padding-top:14px;">
+        <button type="button" class="ea-btn" style="background:transparent;color:var(--ea-fg-muted);">← Retour</button>
+        <div style="display:flex;gap:10px;"><button type="button" class="ea-btn ea-btn--outline">↺ Recommencer</button><button type="button" class="ea-btn ea-btn--bordeaux">Exécuter les commandes dans le chat →</button></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Sous-composant — InteractiveTable_Card (Menu Table)</title>
+  <link rel="stylesheet" href="../../../design-tokens.css" />
+</head>
+<body>
+  <main class="figma-artboard" data-figma-node="Les_pages/Les_composants_principaux/Les_sous_composants/InteractiveTable_Card">
+    <div class="figma-label">Sous-composant · MarkdownMessage.tsx → InteractiveTable (.eaudit-table-card)</div>
+    <div class="eaudit-table-card prose" data-motion-id="interactive-table-card">
+      <div class="eaudit-table-toolbar">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-weight:600;color:var(--ea-fg-muted);">Menu Table</span>
+          <span style="font-size:10px;color:var(--ea-fg-subtle);">· Clic droit : Menu contextuel complet (menu.js)</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="ea-btn ea-btn--sm-outline" data-motion-id="btn-menu-table">⋯ Menu Table</button>
+          <button type="button" class="ea-btn ea-btn--sm-outline" data-motion-id="btn-table-copier">❐ Copier</button>
+          <button type="button" class="ea-btn ea-btn--sm-outline" data-motion-id="btn-table-csv">⬇ CSV</button>
+          <button type="button" class="ea-btn ea-btn--sm-rose" data-motion-id="btn-table-excel">⊞ Excel</button>
+        </div>
+      </div>
+      <div class="eaudit-table-scroll">
+        <table>
+          <thead>
+            <tr><th>No</th><th>Tâche clé</th><th>Point de contrôle</th><th>Risque</th><th>Criticité</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Arrêt des mouvements de caisse</td><td>Suspension effective avant comptage</td><td>Inclusion mouvements post-clôture</td><td class="eaudit-cell-risk-high">Élevé</td></tr>
+            <tr><td>2</td><td>Double comptage contradictoire</td><td>Présence caissier + superviseur</td><td>Contestation du solde compté</td><td class="eaudit-cell-risk-med">Moyen</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

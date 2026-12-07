@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <filter id="soft-shadow-02" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#18181b" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <g id="layer-background">
+    <rect width="1920" height="1080" fill="#fafafa" />
+  </g>
+
+  <!-- HEADER -->
+  <g id="layer-header">
+    <rect width="1920" height="72" fill="#ffffff" />
+    <path id="stroke-header-line" d="M 0 72 L 1920 72" stroke="#e4e4e7" stroke-width="1.5" fill="none" />
+    <circle cx="110" cy="36" r="16" fill="#facc15" stroke="#7B1E3A" stroke-width="2" />
+    <text x="140" y="42" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#18181b">E-audit · Parcours Onboarding</text>
+    <g transform="translate(560, 42)">
+      <text x="0" y="0" font-family="DM Sans, sans-serif" font-size="13" font-weight="600" fill="#7B1E3A">01. Profil</text>
+      <text x="110" y="0" font-family="DM Sans, sans-serif" font-size="13" font-weight="600" fill="#7B1E3A">02. Besoins</text>
+      <text x="235" y="0" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#18181b">03. Étude de cas</text>
+      <rect x="235" y="24" width="102" height="3" fill="#7B1E3A" />
+      <text x="390" y="0" font-family="DM Sans, sans-serif" font-size="13" fill="#71717a">04. Documents</text>
+      <text x="530" y="0" font-family="DM Sans, sans-serif" font-size="13" fill="#71717a">05. Commandes</text>
+      <text x="680" y="0" font-family="DM Sans, sans-serif" font-size="13" fill="#71717a">06. Exécution</text>
+    </g>
+  </g>
+
+  <!-- COLONNE GAUCHE : FIL CONVERSATIONNEL -->
+  <g id="layer-conversation-flow" transform="translate(80, 108)">
+    <rect width="840" height="920" rx="20" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" filter="url(#soft-shadow-02)" />
+    <text x="32" y="44" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#18181b">Fil Conversationnel &amp; Profilage</text>
+    <path d="M 0 66 L 840 66" stroke="#e4e4e7" stroke-width="1" />
+
+    <!-- Bulle Bot 1 -->
+    <g id="msg-bot-1" transform="translate(32, 94)">
+      <circle cx="16" cy="16" r="16" fill="#facc15" stroke="#7B1E3A" stroke-width="1.5" />
+      <rect x="46" y="0" width="580" height="72" rx="16" fill="#e4e4e7" fill-opacity="0.7" />
+      <text x="66" y="28" font-family="DM Sans, sans-serif" font-size="14" fill="#18181b">Bonjour ! Quel est votre rôle principal dans les missions</text>
+      <text x="66" y="50" font-family="DM Sans, sans-serif" font-size="14" fill="#18181b">d'audit interne ou de contrôle ?</text>
+    </g>
+
+    <!-- Bulle User 1 -->
+    <g id="msg-user-1" transform="translate(420, 188)">
+      <rect width="388" height="48" rx="16" fill="#f7d3db" />
+      <text x="20" y="29" font-family="DM Sans, sans-serif" font-size="14" font-weight="600" fill="#1a1a1a">Directeur / Responsable d'Audit Interne</text>
+    </g>
+
+    <!-- Bulle Bot 2 + Chips -->
+    <g id="msg-bot-2" transform="translate(32, 260)">
+      <circle cx="16" cy="16" r="16" fill="#facc15" stroke="#7B1E3A" stroke-width="1.5" />
+      <rect x="46" y="0" width="640" height="68" rx="16" fill="#e4e4e7" fill-opacity="0.7" />
+      <text x="66" y="28" font-family="DM Sans, sans-serif" font-size="14" fill="#18181b">Quels livrables souhaitez-vous produire en priorité durant</text>
+      <text x="66" y="48" font-family="DM Sans, sans-serif" font-size="14" fill="#18181b">votre session pratique ?</text>
+    </g>
+
+    <!-- Chips de sélection -->
+    <g id="layer-chips" transform="translate(78, 350)">
+      <rect x="0" y="0" width="220" height="42" rx="21" fill="#ffffff" stroke="#18181b" stroke-width="2" />
+      <text x="110" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="600" fill="#18181b">✓ Programme de travail</text>
+      <rect x="234" y="0" width="240" height="42" rx="21" fill="#ffffff" stroke="#18181b" stroke-width="2" />
+      <text x="354" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="600" fill="#18181b">✓ Cartographie des risques</text>
+      <rect x="488" y="0" width="160" height="42" rx="21" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5" />
+      <text x="568" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#52525b">FRAP &amp; Synthèse</text>
+    </g>
+
+    <!-- Carte commande générée -->
+    <g id="cmd-card-preview" transform="translate(32, 430)">
+      <rect id="card-border-cmd-1" width="776" height="190" rx="14" fill="#fafafa" stroke="#e4e4e7" stroke-width="1.5" />
+      <rect width="776" height="44" rx="14" fill="#f4f4f5" />
+      <text x="20" y="27" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#18181b">Commande générée · Étape 1 : Programme de travail</text>
+      <rect x="650" y="9" width="108" height="26" rx="6" fill="#7B1E3A" />
+      <text x="704" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="600" fill="#ffffff">↓ Exécuter</text>
+      <text id="cmd-token-1" x="20" y="82" font-family="JetBrains Mono, monospace" font-size="14" fill="#18181b">[Command] = Programme de travail</text>
+      <text id="cmd-token-2" x="20" y="110" font-family="JetBrains Mono, monospace" font-size="14" fill="#7B1E3A">[Processus] = inventaire de caisse</text>
+      <text id="cmd-token-3" x="20" y="138" font-family="JetBrains Mono, monospace" font-size="14" fill="#18181b">[Nb de lignes] = 25</text>
+    </g>
+
+    <!-- CTA Continuer -->
+    <g id="btn-continuer" transform="translate(32, 836)">
+      <rect width="776" height="54" rx="27" fill="#ff8fa8" />
+      <text x="388" y="33" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" font-weight="700" fill="#1a1a1a">Continuer vers l'atelier d'exécution →</text>
+    </g>
+  </g>
+
+  <!-- CONNECTEUR MOTION PATH -->
+  <path id="stroke-command-connector" d="M 920 560 C 950 560, 950 420, 980 420" stroke="#7B1E3A" stroke-width="3" stroke-dasharray="8 6" fill="none" />
+
+  <!-- COLONNE DROITE : ETUDE DE CAS AFRICA FINANCIAL BANK -->
+  <g id="layer-case-study" transform="translate(980, 108)">
+    <rect width="860" height="920" rx="20" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" filter="url(#soft-shadow-02)" />
+    <text x="32" y="44" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#7B1E3A">Étude de cas · Africa Financial Bank (Plateau)</text>
+    <text x="32" y="66" font-family="DM Sans, sans-serif" font-size="13" fill="#71717a">Pourquoi la phase de cadrage conditionne la réussite de la mission</text>
+    <path d="M 0 84 L 860 84" stroke="#e4e4e7" stroke-width="1" />
+
+    <!-- Scène 1 -->
+    <g id="case-scene-1" transform="translate(32, 108)">
+      <rect width="796" height="175" rx="14" fill="#fafafa" stroke="#e4e4e7" stroke-width="1.5" />
+      <text x="20" y="30" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#7B1E3A">Lundi, 08h15 · 5ème étage siège Plateau</text>
+      <text x="20" y="62" font-family="DM Sans, sans-serif" font-size="14" font-weight="600" fill="#18181b">Kouamé Innocent (Auditeur Senior) :</text>
+      <text x="20" y="86" font-family="DM Sans, sans-serif" font-size="13.5" fill="#52525b">« Avez-vous validé la note de cadrage et la cartographie pour cibler nos tests ? »</text>
+      <text x="20" y="122" font-family="DM Sans, sans-serif" font-size="14" font-weight="600" fill="#991b1b">Gnahoré Martial (DAI) :</text>
+      <text x="20" y="146" font-family="DM Sans, sans-serif" font-size="13.5" fill="#52525b">« Pas de temps à perdre avec du cadrage théorique ! Pointez tous les bordereaux. »</text>
+    </g>
+
+    <!-- Scène 2 -->
+    <g id="case-scene-2" transform="translate(32, 305)">
+      <rect width="796" height="175" rx="14" fill="#fafafa" stroke="#e4e4e7" stroke-width="1.5" />
+      <text x="20" y="30" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#7B1E3A">Abidjan, 21h00 · Refus de modéliser les flux</text>
+      <text x="20" y="64" font-family="DM Sans, sans-serif" font-size="13.5" fill="#52525b">Épuisé après douze heures d'analyse, le DAI ferme son écran d'un geste sec,</text>
+      <text x="20" y="88" font-family="DM Sans, sans-serif" font-size="13.5" fill="#52525b">refusant la cartographie des risques alors que le Comité d'Audit attend des résultats.</text>
+      <rect x="20" y="114" width="310" height="36" rx="8" fill="#fee2e2" />
+      <text x="34" y="137" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#991b1b">Risque critique : contrôles à l'aveugle</text>
+    </g>
+
+    <!-- Scène 3 -->
+    <g id="case-scene-3" transform="translate(32, 502)">
+      <rect width="796" height="175" rx="14" fill="#fafafa" stroke="#e4e4e7" stroke-width="1.5" />
+      <text x="20" y="30" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#7B1E3A">Agence du Plateau · 3 semaines de retard</text>
+      <text x="20" y="64" font-family="DM Sans, sans-serif" font-size="13.5" fill="#52525b">Sans note de cadrage, l'équipe pointe 500 bordereaux à la main sans ciblage.</text>
+      <text x="20" y="88" font-family="DM Sans, sans-serif" font-size="13.5" fill="#52525b">Les anomalies critiques sur les caisses passent inaperçues malgré l'épuisement.</text>
+      <rect x="20" y="114" width="350" height="36" rx="8" fill="#fef3c7" />
+      <text x="34" y="137" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#92400e">Impact : 4 semaines de dépassement &amp; rejet DG</text>
+    </g>
+
+    <!-- Résolution E-audit -->
+    <g id="case-resolution" transform="translate(32, 704)">
+      <rect width="796" height="178" rx="14" fill="#7B1E3A" fill-opacity="0.06" stroke="#7B1E3A" stroke-width="1.5" />
+      <text x="24" y="38" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" fill="#7B1E3A">La réponse méthodologique E-audit</text>
+      <text x="24" y="70" font-family="DM Sans, sans-serif" font-size="14" fill="#18181b">1. Cartographie des processus &amp; risques ciblée en 3 minutes.</text>
+      <text x="24" y="98" font-family="DM Sans, sans-serif" font-size="14" fill="#18181b">2. Programme de travail centré sur les contrôles clés (Norme 13.6).</text>
+      <text x="24" y="126" font-family="DM Sans, sans-serif" font-size="14" fill="#18181b">3. Feuille de couverture et FRAP normalisées prêtes pour le Comité d'Audit.</text>
+    </g>
+  </g>
+</svg>

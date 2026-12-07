@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "source": "Phase_etape_mission.json",
+    "total_logiciels": 11
+  },
+  "logiciels": [
+    {
+      "id": "e-audit-pro",
+      "label": "E-audit pro"
+    },
+    {
+      "id": "e-revision",
+      "label": "E-revision"
+    },
+    {
+      "id": "e-audit-plan",
+      "label": "E-audit plan"
+    },
+    {
+      "id": "e-cartographie",
+      "label": "E-cartographie"
+    },
+    {
+      "id": "e-controle",
+      "label": "E-contrôle"
+    },
+    {
+      "id": "e-data-analyst",
+      "label": "E-Data analyst"
+    },
+    {
+      "id": "e-cia-exam-part1",
+      "label": "E-CIA exam part 1"
+    },
+    {
+      "id": "e-cia-exam-part2",
+      "label": "E-CIA exam part 2"
+    },
+    {
+      "id": "e-cia-exam-part3",
+      "label": "E-CIA exam part 3"
+    },
+    {
+      "id": "e-syscohada-revise",
+      "label": "E-Syscohada révisé"
+    },
+    {
+      "id": "bibliotheque",
+      "label": "Bibliothèque"
+    }
+  ]
+}

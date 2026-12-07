@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Composant Principal — WelcomeView</title>
+  <link rel="stylesheet" href="../../design-tokens.css" />
+</head>
+<body>
+  <main class="figma-artboard" data-figma-node="Les_pages/Les_composants_principaux/WelcomeView">
+    <div class="figma-label">Composant principal · WelcomeView.tsx</div>
+    <section style="max-width:672px;margin:0 auto;padding:24px 0;" data-motion-id="welcome-view">
+      <div style="display:inline-flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../../public/assets/aistudio/logo_e4805bde.png'" alt="E-audit" class="ea-brand-mark ea-brand-mark--lg" />
+        <span class="font-display" style="font-size:24px;font-weight:700;">E-audit</span>
+      </div>
+      <h1 id="hero-title" style="font-size:32px;line-height:1.2;margin:0 0 24px;" data-motion-id="welcome-headline">
+        Un assistant qui automatise vos missions d’audit.
+      </h1>
+      <div style="border-top:1px solid var(--ea-border);border-bottom:1px solid var(--ea-border);">
+        <div style="display:grid;grid-template-columns:36px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--ea-border);">
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ea-bordeaux);font-weight:600;">01.</span>
+          <div><strong>Choisit les bonnes commandes</strong><p style="margin:4px 0 0;font-size:13px;color:var(--ea-fg-muted);">Répondez à quelques questions, E-audit compose les commandes prêtes pour le chat.</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:36px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--ea-border);">
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ea-bordeaux);font-weight:600;">02.</span>
+          <div><strong>Enchaîne vos étapes de mission</strong><p style="margin:4px 0 0;font-size:13px;color:var(--ea-fg-muted);">Cartographie des risques, programme de travail, feuille de couverture, FRAP.</p></div>
+        </div>
+        <div style="display:grid;grid-template-columns:36px 1fr;gap:12px;padding:16px 0;">
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ea-bordeaux);font-weight:600;">03.</span>
+          <div><strong>Réutilise vos documents</strong><p style="margin:4px 0 0;font-size:13px;color:var(--ea-fg-muted);">Manuel de procédures, fiches de poste, balance injectés en contexte.</p></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;">
+        <div><label style="font-size:12px;color:var(--ea-fg-muted);">Nom / Organisation (optionnel)</label><input type="text" value="Direction Audit – Groupe Filtra" style="width:100%;margin-top:4px;padding:8px 12px;border-radius:10px;border:1px solid var(--ea-border-strong);" /></div>
+        <div><label style="font-size:12px;color:var(--ea-fg-muted);">Email professionnel (optionnel)</label><input type="email" value="audit@entreprise.com" style="width:100%;margin-top:4px;padding:8px 12px;border-radius:10px;border:1px solid var(--ea-border-strong);" /></div>
+      </div>
+      <div style="margin-top:24px;"><button type="button" class="ea-btn ea-btn--rose" data-motion-id="welcome-cta">Commencer →</button></div>
+    </section>
+  </main>
+</body>
+</html>

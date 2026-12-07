@@ -1,0 +1,1793 @@
+{
+  "metadata": {
+    "source": "DemarrerMenu.tsx",
+    "structure": "logiciel -> phase -> etape (ou cycle -> test)",
+    "total_logiciels": 11,
+    "total_phases": 29,
+    "total_etapes": 72,
+    "total_cycles": 50,
+    "total_tests": 156
+  },
+  "logiciels": [
+    {
+      "id": "e-audit-pro",
+      "label": "E-audit pro",
+      "phases": [
+        {
+          "id": "phase-preparation",
+          "label": "Phase de préparation",
+          "etapes": [
+            {
+              "id": "collecte-documentaire",
+              "label": "Collecte documentaire"
+            },
+            {
+              "id": "questionnaire-prise-connaissance",
+              "label": "Questionnaire prise de connaissance"
+            },
+            {
+              "id": "cartographie-processus",
+              "label": "Cartographie des processus"
+            },
+            {
+              "id": "cartographie-risques",
+              "label": "Cartographie des risques"
+            },
+            {
+              "id": "referentiel-ci",
+              "label": "Referentiel de controle interne"
+            },
+            {
+              "id": "rapport-orientation",
+              "label": "Rapport d'orientation"
+            },
+            {
+              "id": "programme-travail",
+              "label": "Programme de travail"
+            }
+          ]
+        },
+        {
+          "id": "phase-realisation",
+          "label": "Phase de réalisation",
+          "etapes": [
+            {
+              "id": "feuille-couverture",
+              "label": "Feuille couverture",
+              "norme": "14.6 Documentation relative à la mission"
+            }
+          ]
+        },
+        {
+          "id": "phase-conclusion",
+          "label": "Phase de conclusion",
+          "etapes": [
+            {
+              "id": "frap",
+              "label": "Frap",
+              "norme": "14.3 Évaluation des constats"
+            },
+            {
+              "id": "synthese-frap",
+              "label": "Synthèse des Frap",
+              "norme": "14.2 Analyses et constats potentiels de la mission"
+            },
+            {
+              "id": "rapport-provisoire",
+              "label": "Rapport provisoire",
+              "norme": "14.5 Conclusions de la mission"
+            },
+            {
+              "id": "reunion-cloture",
+              "label": "Réunion de clôture",
+              "norme": "11.3 Communication des résultats"
+            },
+            {
+              "id": "rapport-final",
+              "label": "Rapport final",
+              "norme": "15.1 Communication des résultats définitifs de la mission"
+            },
+            {
+              "id": "suivi-recos",
+              "label": "Suivi des recos",
+              "norme": "15.2 Suivi des recommandations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e-revision",
+      "label": "E-revision",
+      "phases": [
+        {
+          "id": "planification",
+          "label": "Planification",
+          "etapes": [
+            {
+              "id": "design",
+              "label": "Design"
+            },
+            {
+              "id": "implementation",
+              "label": "Implementation"
+            },
+            {
+              "id": "evaluation-risque",
+              "label": "Evaluation risque"
+            },
+            {
+              "id": "feuille-couverture-implementation",
+              "label": "Feuille de couverture implementation"
+            },
+            {
+              "id": "matrice-controle-comptes",
+              "label": "Matrice de contrôle des comptes"
+            }
+          ]
+        },
+        {
+          "id": "revue-analytique",
+          "label": "Revue analytique",
+          "etapes": [
+            {
+              "id": "regles-methodes-comptables",
+              "label": "Règles et méthodes comptables"
+            },
+            {
+              "id": "lead-balance",
+              "label": "Lead balance"
+            },
+            {
+              "id": "leadsheet",
+              "label": "Leadsheet"
+            },
+            {
+              "id": "revue-analytique-generale",
+              "label": "Revue analytique générale"
+            }
+          ]
+        },
+        {
+          "id": "programme-controle",
+          "label": "Programme de contrôle",
+          "cycles": [
+            {
+              "id": "cycle-tresorerie",
+              "label": "Trésorerie",
+              "tests": [
+                {
+                  "id": "tresorerie-aa040",
+                  "reference": "AA040",
+                  "label": "Rapprochements",
+                  "processus": "Trésorerie"
+                },
+                {
+                  "id": "tresorerie-aa145",
+                  "reference": "AA145",
+                  "label": "Test sur les décaissements après la clôture",
+                  "processus": "Trésorerie"
+                },
+                {
+                  "id": "tresorerie-aa160",
+                  "reference": "AA160",
+                  "label": "Test sur les décaissements avant la clôture",
+                  "processus": "Trésorerie"
+                },
+                {
+                  "id": "tresorerie-aa200",
+                  "reference": "AA200",
+                  "label": "Caisse",
+                  "processus": "Trésorerie"
+                },
+                {
+                  "id": "tresorerie-aa400",
+                  "reference": "AA400",
+                  "label": "Suspens Banque",
+                  "processus": "Trésorerie"
+                },
+                {
+                  "id": "tresorerie-aa465",
+                  "reference": "AA465",
+                  "label": "Note de synthèse rapprochement",
+                  "processus": "Trésorerie"
+                }
+              ]
+            },
+            {
+              "id": "cycle-ventes",
+              "label": "Ventes",
+              "tests": [
+                {
+                  "id": "ventes-bb040",
+                  "reference": "BB040",
+                  "label": "Rapprochement CA",
+                  "processus": "VENTES"
+                },
+                {
+                  "id": "ventes-bb145",
+                  "reference": "BB145",
+                  "label": "Test de séparation des exercices ventes",
+                  "processus": "VENTES"
+                },
+                {
+                  "id": "ventes-bb160",
+                  "reference": "BB160",
+                  "label": "Test de séparation des exercices avoir",
+                  "processus": "VENTES"
+                },
+                {
+                  "id": "ventes-bb300",
+                  "reference": "BB300",
+                  "label": "Test de validation analytique",
+                  "processus": "VENTES"
+                },
+                {
+                  "id": "ventes-bb545",
+                  "reference": "BB545",
+                  "label": "Note de synthèse Test de séparation des exercices",
+                  "processus": "VENTES"
+                },
+                {
+                  "id": "ventes-bb30",
+                  "reference": "BB30",
+                  "label": "CA-TSE-TVA",
+                  "processus": "VENTES"
+                },
+                {
+                  "id": "ventes-bb20",
+                  "reference": "BB20",
+                  "label": "Rapprochement de solde CA TVA_TSE",
+                  "processus": "VENTES"
+                }
+              ]
+            },
+            {
+              "id": "cycle-stocks",
+              "label": "Stocks",
+              "tests": [
+                {
+                  "id": "stocks-cc020",
+                  "reference": "CC020",
+                  "label": "Test sur la centralisation",
+                  "processus": "Stock"
+                },
+                {
+                  "id": "stocks-cc025",
+                  "reference": "CC025",
+                  "label": "Test Stock Phys_Théorique",
+                  "processus": "Stock"
+                },
+                {
+                  "id": "stocks-cc030",
+                  "reference": "CC030",
+                  "label": "Test Stock Physi_Inventorié",
+                  "processus": "Stock"
+                },
+                {
+                  "id": "stocks-cc035",
+                  "reference": "CC035",
+                  "label": "Test Stock PV_Valorisé",
+                  "processus": "Stock"
+                },
+                {
+                  "id": "stocks-cc040",
+                  "reference": "CC040",
+                  "label": "Rapprochement de solde BG AAchier stock",
+                  "processus": "Stock"
+                },
+                {
+                  "id": "stocks-cc104",
+                  "reference": "CC104",
+                  "label": "Test la variation stock",
+                  "processus": "Stock"
+                },
+                {
+                  "id": "stocks-cc120",
+                  "reference": "CC120",
+                  "label": "Rapprochement de solde Valorisation",
+                  "processus": "Stock"
+                },
+                {
+                  "id": "stocks-cc145",
+                  "reference": "CC145",
+                  "label": "Valorisation en CUMP AAN",
+                  "processus": "Stock"
+                },
+                {
+                  "id": "stocks-cc300",
+                  "reference": "CC300",
+                  "label": "Provisions Dépréciation",
+                  "processus": "Stock"
+                }
+              ]
+            },
+            {
+              "id": "cycle-immobilisations",
+              "label": "Immobilisations",
+              "tests": [
+                {
+                  "id": "immobilisations-dd040",
+                  "reference": "DD040",
+                  "label": "Tableau Mouv immobilisations",
+                  "processus": "IMMOBILISATIONS"
+                },
+                {
+                  "id": "immobilisations-dd043",
+                  "reference": "DD043",
+                  "label": "Tableau mouv Dotations",
+                  "processus": "IMMOBILISATIONS"
+                },
+                {
+                  "id": "immobilisations-dd045",
+                  "reference": "DD045",
+                  "label": "Rapprochement de solde BG AAchier immob",
+                  "processus": "IMMOBILISATIONS"
+                },
+                {
+                  "id": "immobilisations-dd104",
+                  "reference": "DD104",
+                  "label": "Test acquisitions",
+                  "processus": "IMMOBILISATIONS"
+                },
+                {
+                  "id": "immobilisations-dd120",
+                  "reference": "DD120",
+                  "label": "Test sur les cessions",
+                  "processus": "IMMOBILISATIONS"
+                },
+                {
+                  "id": "immobilisations-dd145",
+                  "reference": "DD145",
+                  "label": "Test dotation aux amortissements",
+                  "processus": "IMMOBILISATIONS"
+                },
+                {
+                  "id": "immobilisations-dd155",
+                  "reference": "DD155",
+                  "label": "IMMOBILISATIONS",
+                  "processus": "IMMOBILISATIONS"
+                },
+                {
+                  "id": "immobilisations-dd160",
+                  "reference": "DD160",
+                  "label": "Test sur les Encours",
+                  "processus": "IMMOBILISATIONS"
+                },
+                {
+                  "id": "immobilisations-dd180",
+                  "reference": "DD180",
+                  "label": "Test entretien charges",
+                  "processus": "IMMOBILISATIONS"
+                }
+              ]
+            },
+            {
+              "id": "cycle-clients",
+              "label": "Clients",
+              "tests": [
+                {
+                  "id": "clients-fe040",
+                  "reference": "FE040",
+                  "label": "Circularisation client",
+                  "processus": "client"
+                },
+                {
+                  "id": "clients-fe200",
+                  "reference": "FE200",
+                  "label": "Procédure alternative",
+                  "processus": "client"
+                },
+                {
+                  "id": "clients-fe300",
+                  "reference": "FE300",
+                  "label": "Test de séparation des exercices Client",
+                  "processus": "client"
+                },
+                {
+                  "id": "clients-fe340",
+                  "reference": "FE340",
+                  "label": "Test de séparation des exercices Avoirs",
+                  "processus": "client"
+                },
+                {
+                  "id": "clients-fe345",
+                  "reference": "FE345",
+                  "label": "Créances provisionnées",
+                  "processus": "client"
+                },
+                {
+                  "id": "clients-fe360",
+                  "reference": "FE360",
+                  "label": "Revue Balance agée",
+                  "processus": "client"
+                }
+              ]
+            },
+            {
+              "id": "cycle-fournisseurs",
+              "label": "Fournisseurs",
+              "tests": [
+                {
+                  "id": "fournisseurs-ff040",
+                  "reference": "FF040",
+                  "label": "Circularisation fournisseurs",
+                  "processus": "fournisseur"
+                },
+                {
+                  "id": "fournisseurs-ff041",
+                  "reference": "FF041",
+                  "label": "TEST FNP_BBE",
+                  "processus": "fournisseur"
+                },
+                {
+                  "id": "fournisseurs-ff045",
+                  "reference": "FF045",
+                  "label": "Rapprochement de solde BA-BG",
+                  "processus": "fournisseur"
+                },
+                {
+                  "id": "fournisseurs-ff200",
+                  "reference": "FF200",
+                  "label": "Procédure alternative FRS",
+                  "processus": "fournisseur"
+                },
+                {
+                  "id": "fournisseurs-ff300",
+                  "reference": "FF300",
+                  "label": "Test de séparation des exercices Fournisseurs",
+                  "processus": "fournisseur"
+                },
+                {
+                  "id": "fournisseurs-ff345",
+                  "reference": "FF345",
+                  "label": "Test de séparation des exercices Avoirs",
+                  "processus": "fournisseur"
+                },
+                {
+                  "id": "fournisseurs-ff400",
+                  "reference": "FF400",
+                  "label": "Test PCA_CCA",
+                  "processus": "fournisseur"
+                },
+                {
+                  "id": "fournisseurs-ff420",
+                  "reference": "FF420",
+                  "label": "TEST AAR_AAE",
+                  "processus": "fournisseur"
+                },
+                {
+                  "id": "fournisseurs-ff445",
+                  "reference": "FF445",
+                  "label": "Test charges récurrentes",
+                  "processus": "fournisseur"
+                },
+                {
+                  "id": "fournisseurs-ff465",
+                  "reference": "FF465",
+                  "label": "Rapprochement fournisseurs",
+                  "processus": "fournisseur"
+                }
+              ]
+            },
+            {
+              "id": "cycle-personnel",
+              "label": "Personnel",
+              "tests": [
+                {
+                  "id": "personnel-fp040",
+                  "reference": "FP040",
+                  "label": "Test CotisationsFiscales",
+                  "processus": "personnel"
+                },
+                {
+                  "id": "personnel-fp045",
+                  "reference": "FP045",
+                  "label": "Rapprochement de solde BG-livre de paie",
+                  "processus": "personnel"
+                },
+                {
+                  "id": "personnel-fp130",
+                  "reference": "FP130",
+                  "label": "Validation base imposable",
+                  "processus": "personnel"
+                },
+                {
+                  "id": "personnel-nn200",
+                  "reference": "NN200",
+                  "label": "Provisions congés",
+                  "processus": "personnel"
+                },
+                {
+                  "id": "personnel-fp03",
+                  "reference": "FP03",
+                  "label": "Revue du Contrôle interne",
+                  "processus": "personnel"
+                },
+                {
+                  "id": "personnel-fp04",
+                  "reference": "FP04",
+                  "label": "Revue des techniques comptables",
+                  "processus": "personnel"
+                },
+                {
+                  "id": "personnel-nn03",
+                  "reference": "NN03",
+                  "label": "Revue du Contrôle interne",
+                  "processus": "personnel"
+                },
+                {
+                  "id": "personnel-nn04",
+                  "reference": "NN04",
+                  "label": "Revue des techniques comptables",
+                  "processus": "personnel"
+                }
+              ]
+            },
+            {
+              "id": "cycle-capitaux-propres",
+              "label": "Capitaux propres",
+              "tests": [
+                {
+                  "id": "capitaux-fq040",
+                  "reference": "FQ040",
+                  "label": "Mouvement Résultat net",
+                  "processus": "capitaux propres"
+                },
+                {
+                  "id": "capitaux-fq200",
+                  "reference": "FQ200",
+                  "label": "Emprunts et dettes",
+                  "processus": "capitaux propres"
+                },
+                {
+                  "id": "capitaux-fq300",
+                  "reference": "FQ300",
+                  "label": "Tableau provision RC",
+                  "processus": "capitaux propres"
+                },
+                {
+                  "id": "capitaux-fq400",
+                  "reference": "FQ400",
+                  "label": "Subventions",
+                  "processus": "capitaux propres"
+                }
+              ]
+            },
+            {
+              "id": "cycle-charges-exploitation",
+              "label": "Charges d'exploitation",
+              "tests": [
+                {
+                  "id": "charges-mm042",
+                  "reference": "MM042",
+                  "label": "TEST DETAIL PUB",
+                  "processus": "charge d'exploitation"
+                },
+                {
+                  "id": "charges-mm200",
+                  "reference": "MM200",
+                  "label": "Test sur les charges prestations",
+                  "processus": "charge d'exploitation"
+                },
+                {
+                  "id": "charges-mm245",
+                  "reference": "MM245",
+                  "label": "Test TSE",
+                  "processus": "charge d'exploitation"
+                },
+                {
+                  "id": "charges-mm300",
+                  "reference": "MM300",
+                  "label": "Test patentes",
+                  "processus": "charge d'exploitation"
+                },
+                {
+                  "id": "charges-mm400",
+                  "reference": "MM400",
+                  "label": "Test impôt Foncier",
+                  "processus": "charge d'exploitation"
+                }
+              ]
+            },
+            {
+              "id": "cycle-impots-taxes",
+              "label": "Impôts et taxes",
+              "tests": [
+                {
+                  "id": "impots-nn040",
+                  "reference": "NN040",
+                  "label": "Rapprochement de solde TVA - CA",
+                  "processus": "impôt et taxes"
+                },
+                {
+                  "id": "impots-nn200",
+                  "reference": "NN200",
+                  "label": "Test CN",
+                  "processus": "impôt et taxes"
+                },
+                {
+                  "id": "impots-nn220",
+                  "reference": "NN220",
+                  "label": "Test IGR",
+                  "processus": "impôt et taxes"
+                },
+                {
+                  "id": "impots-nn245",
+                  "reference": "NN245",
+                  "label": "Test IRC",
+                  "processus": "impôt et taxes"
+                },
+                {
+                  "id": "impots-nn300",
+                  "reference": "NN300",
+                  "label": "Test IRVM",
+                  "processus": "impôt et taxes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "synthese-mission",
+          "label": "Synthèse de mission",
+          "etapes": [
+            {
+              "id": "recos-revision-comptes",
+              "label": "Recos revision des comptes"
+            },
+            {
+              "id": "recos-controle-interne-comptable",
+              "label": "Recos contrôle interne comptable"
+            },
+            {
+              "id": "rapport-synthese-cac",
+              "label": "Rapport de synthèse CAC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e-audit-plan",
+      "label": "E-audit plan",
+      "phases": [
+        {
+          "id": "analyse-risques",
+          "label": "Analyse des risques",
+          "etapes": [
+            {
+              "id": "eap-cartographie-processus",
+              "label": "Cartographie des processus"
+            },
+            {
+              "id": "eap-question-identification-risques",
+              "label": "Question Identification des risques"
+            },
+            {
+              "id": "eap-identification-risques",
+              "label": "Identification des risques"
+            },
+            {
+              "id": "eap-evaluation-risques",
+              "label": "Évaluation des risques"
+            },
+            {
+              "id": "eap-plan-action-couverture",
+              "label": "Plan d'action de couverture des risques"
+            },
+            {
+              "id": "eap-mise-a-jour-cartographie",
+              "label": "Mise à jour cartographie N-1"
+            },
+            {
+              "id": "eap-hierarchisation-risques",
+              "label": "Hiérarchisation des risques"
+            },
+            {
+              "id": "eap-priorisation-risques",
+              "label": "Priorisation des risques"
+            },
+            {
+              "id": "eap-plan-annuel-audit",
+              "label": "Plan annuel d'audit interne"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e-cartographie",
+      "label": "E-cartographie",
+      "phases": [
+        {
+          "id": "analyse-risques",
+          "label": "Analyse des risques",
+          "etapes": [
+            {
+              "id": "cartographie-processus",
+              "label": "Cartographie des processus"
+            },
+            {
+              "id": "question-identification-risques",
+              "label": "Question Identification des risques"
+            },
+            {
+              "id": "identification-risques",
+              "label": "Identification des risques"
+            },
+            {
+              "id": "evaluation-risques",
+              "label": "Évaluation des risques"
+            },
+            {
+              "id": "plan-action-couverture",
+              "label": "Plan d'action de couverture des risques"
+            },
+            {
+              "id": "mise-a-jour-cartographie",
+              "label": "Mise à jour cartographie N-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e-controle",
+      "label": "E-contrôle",
+      "phases": [
+        {
+          "id": "phase-preparation",
+          "label": "Phase de préparation",
+          "etapes": [
+            {
+              "id": "cartographie-risques",
+              "label": "Cartographie des risques",
+              "norme": "13.2 Évaluation des risques dans le cadre de la mission"
+            },
+            {
+              "id": "matrice-surveillance",
+              "label": "Matrice de surveillance permanente",
+              "norme": "13.5 Surveillance permanente des risques"
+            }
+          ]
+        },
+        {
+          "id": "phase-realisation",
+          "label": "Phase de réalisation",
+          "etapes": [
+            {
+              "id": "feuille-couverture",
+              "label": "Feuille couverture",
+              "norme": "14.6 Documentation relative à la mission"
+            }
+          ]
+        },
+        {
+          "id": "phase-conclusion",
+          "label": "Phase de conclusion",
+          "etapes": [
+            {
+              "id": "frap",
+              "label": "Frap",
+              "norme": "14.3 Évaluation des constats"
+            },
+            {
+              "id": "synthese-frap",
+              "label": "Synthèse des Frap",
+              "norme": "14.2 Analyses et constats potentiels de la mission"
+            },
+            {
+              "id": "rapport-provisoire",
+              "label": "Rapport provisoire",
+              "norme": "14.5 Conclusions de la mission"
+            },
+            {
+              "id": "reunion-cloture",
+              "label": "Réunion de clôture",
+              "norme": "11.3 Communication des résultats"
+            },
+            {
+              "id": "rapport-final",
+              "label": "Rapport final",
+              "norme": "15.1 Communication des résultats définitifs de la mission"
+            },
+            {
+              "id": "suivi-recos",
+              "label": "Suivi des recos",
+              "norme": "15.2 Suivi des recommandations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e-data-analyst",
+      "label": "E-Data analyst",
+      "phases": [
+        {
+          "id": "echantillonnage",
+          "label": "Echantillonnage",
+          "etapes": [
+            {
+              "id": "aleatoire-simple",
+              "label": "Aléatoire simple"
+            },
+            {
+              "id": "systematique",
+              "label": "Systématique"
+            },
+            {
+              "id": "monetaire-mus",
+              "label": "Monétaire (MUS)"
+            },
+            {
+              "id": "stratifie",
+              "label": "Stratifié"
+            },
+            {
+              "id": "enregistrements-fixes",
+              "label": "Enregistrements fixes"
+            },
+            {
+              "id": "calculer-taille-echantillon",
+              "label": "Calculer taille échantillon"
+            }
+          ]
+        },
+        {
+          "id": "detection-fraude",
+          "label": "Détection fraude",
+          "etapes": [
+            {
+              "id": "analyse-fraude",
+              "label": "Analyse fraude"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e-cia-exam-part1",
+      "label": "E-CIA exam part 1",
+      "phases": [
+        {
+          "id": "section-a",
+          "label": "Section A - Fondements de l'audit interne (35%)",
+          "cycles": [
+            {
+              "id": "objectif-1",
+              "label": "Objectif 1 - Décrire l'Objectif de l'audit interne",
+              "tests": [
+                {
+                  "id": "obj1-point-a",
+                  "reference": "1.a",
+                  "label": "Expliquer les objectifs globaux et les avantages",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj1-point-b",
+                  "reference": "1.b",
+                  "label": "Décrire les conditions d'efficacité",
+                  "processus": "Section A"
+                }
+              ]
+            },
+            {
+              "id": "objectif-2",
+              "label": "Objectif 2 - Expliquer le mandat d'audit interne",
+              "tests": [
+                {
+                  "id": "obj2-point-i",
+                  "reference": "2.i",
+                  "label": "Décrire l'autorité, le rôle et les responsabilités",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj2-point-ii",
+                  "reference": "2.ii",
+                  "label": "Expliquer le rôle du RAI",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj2-point-iii",
+                  "reference": "2.iii",
+                  "label": "Expliquer le rôle du conseil et de la direction",
+                  "processus": "Section A"
+                }
+              ]
+            },
+            {
+              "id": "objectif-3",
+              "label": "Objectif 3 - Reconnaître les exigences d'une charte",
+              "tests": [
+                {
+                  "id": "obj3-point-a",
+                  "reference": "3.a",
+                  "label": "Identifier les composantes requises",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj3-point-b",
+                  "reference": "3.b",
+                  "label": "Reconnaître l'importance de discuter",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj3-point-c",
+                  "reference": "3.c",
+                  "label": "Reconnaître l'importance de l'approbation",
+                  "processus": "Section A"
+                }
+              ]
+            },
+            {
+              "id": "objectif-4",
+              "label": "Objectif 4 - Interpréter les différences entre services",
+              "tests": [
+                {
+                  "id": "obj4-point-a",
+                  "reference": "4.a",
+                  "label": "Définir les services d'assurance",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj4-point-b",
+                  "reference": "4.b",
+                  "label": "Différencier l'assurance limitée",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj4-point-c",
+                  "reference": "4.c",
+                  "label": "Définir les services de conseil",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj4-point-d",
+                  "reference": "4.d",
+                  "label": "Décrire la détermination des services",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj4-point-e",
+                  "reference": "4.e",
+                  "label": "Déterminer le type de service approprié",
+                  "processus": "Section A"
+                }
+              ]
+            },
+            {
+              "id": "objectif-7",
+              "label": "Objectif 7 - Identifier les situations d'atteinte à l'indépendance",
+              "tests": [
+                {
+                  "id": "obj7-point-a",
+                  "reference": "7.a",
+                  "label": "Identifier les rattachements inappropriés",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj7-point-b",
+                  "reference": "7.b",
+                  "label": "Décrire la responsabilité du conseil",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj7-point-c",
+                  "reference": "7.c",
+                  "label": "Décrire la responsabilité du RAI",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj7-point-d",
+                  "reference": "7.d",
+                  "label": "Identifier les limitations budgétaires",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj7-point-e",
+                  "reference": "7.e",
+                  "label": "Décrire les effets des limitations",
+                  "processus": "Section A"
+                }
+              ]
+            },
+            {
+              "id": "objectif-8",
+              "label": "Objectif 8 - Reconnaître le rôle dans la gestion des risques",
+              "tests": [
+                {
+                  "id": "obj8-point-a",
+                  "reference": "8.a",
+                  "label": "Décrire le Modèle des trois lignes",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj8-point-b",
+                  "reference": "8.b",
+                  "label": "Identifier les responsabilités compromettantes",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj8-point-c",
+                  "reference": "8.c",
+                  "label": "Décrire les sauvegardes",
+                  "processus": "Section A"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-b",
+          "label": "Section B - Éthique et professionnalisme (20%)",
+          "cycles": [
+            {
+              "id": "objectif-b1",
+              "label": "Objectif 1 - Démontrer l'intégrité",
+              "tests": [
+                {
+                  "id": "objb1-point-a",
+                  "reference": "B1.a",
+                  "label": "Appliquer l'honnêteté et le courage professionnel",
+                  "processus": "Section B"
+                },
+                {
+                  "id": "objb1-point-b",
+                  "reference": "B1.b",
+                  "label": "Pratiquer un comportement légal",
+                  "processus": "Section B"
+                }
+              ]
+            },
+            {
+              "id": "objectif-b2",
+              "label": "Objectif 2 - Évaluer les atteintes à l'objectivité",
+              "tests": [
+                {
+                  "id": "objb2-point-a",
+                  "reference": "B2.a",
+                  "label": "Évaluer l'impact de l'auto-révision",
+                  "processus": "Section B"
+                },
+                {
+                  "id": "objb2-point-b",
+                  "reference": "B2.b",
+                  "label": "Analyser les conflits d'intérêts",
+                  "processus": "Section B"
+                }
+              ]
+            },
+            {
+              "id": "objectif-b5",
+              "label": "Objectif 5 - Démontrer une conscience professionnelle",
+              "tests": [
+                {
+                  "id": "objb5-point-e",
+                  "reference": "B5.e",
+                  "label": "Pratiquer le scepticisme professionnel",
+                  "processus": "Section B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-c",
+          "label": "Section C - Gouvernance, gestion des risques et contrôle (30%)",
+          "cycles": [
+            {
+              "id": "objectif-c1",
+              "label": "Objectif 1 - Décrire le concept de gouvernance",
+              "tests": [
+                {
+                  "id": "objc1-point-a",
+                  "reference": "C1.a",
+                  "label": "Décrire les rôles du Conseil et de la direction",
+                  "processus": "Section C"
+                },
+                {
+                  "id": "objc1-point-b",
+                  "reference": "C1.b",
+                  "label": "Reconnaître les cadres de référence",
+                  "processus": "Section C"
+                }
+              ]
+            },
+            {
+              "id": "objectif-c2",
+              "label": "Objectif 2 - Reconnaître l'impact de la culture",
+              "tests": [
+                {
+                  "id": "objc2-point-a",
+                  "reference": "C2.a",
+                  "label": "Définir la culture organisationnelle",
+                  "processus": "Section C"
+                },
+                {
+                  "id": "objc2-point-b",
+                  "reference": "C2.b",
+                  "label": "Définir les risques et contrôles",
+                  "processus": "Section C"
+                },
+                {
+                  "id": "objc2-point-c",
+                  "reference": "C2.c",
+                  "label": "Reconnaître l'impact des processus",
+                  "processus": "Section C"
+                }
+              ]
+            },
+            {
+              "id": "objectif-c4",
+              "label": "Objectif 4 - Interpréter les concepts de types de risques",
+              "tests": [
+                {
+                  "id": "objc4-point-a",
+                  "reference": "C4.a",
+                  "label": "Différencier les types de risques",
+                  "processus": "Section C"
+                },
+                {
+                  "id": "objc4-point-b",
+                  "reference": "C4.b",
+                  "label": "Comparer risques inhérents et résiduels",
+                  "processus": "Section C"
+                }
+              ]
+            },
+            {
+              "id": "objectif-c5",
+              "label": "Objectif 5 - Interpréter les concepts de gestion des risques",
+              "tests": [
+                {
+                  "id": "objc5-point-a",
+                  "reference": "C5.a",
+                  "label": "Définir la gestion des risques",
+                  "processus": "Section C"
+                },
+                {
+                  "id": "objc5-point-b",
+                  "reference": "C5.b",
+                  "label": "Reconnaître l'appétence pour le risque",
+                  "processus": "Section C"
+                }
+              ]
+            },
+            {
+              "id": "objectif-c7",
+              "label": "Objectif 7 - Interpréter les concepts de contrôle interne",
+              "tests": [
+                {
+                  "id": "objc7-point-b",
+                  "reference": "C7.b",
+                  "label": "Décrire les types de contrôles internes",
+                  "processus": "Section C"
+                },
+                {
+                  "id": "objc7-point-c",
+                  "reference": "C7.c",
+                  "label": "Recommander des contrôles appropriés",
+                  "processus": "Section C"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-d",
+          "label": "Section D - Risques de fraude (15%)",
+          "cycles": [
+            {
+              "id": "objectif-d1",
+              "label": "Objectif 1 - Décrire les concepts de risques de fraude",
+              "tests": [
+                {
+                  "id": "objd1-point-a",
+                  "reference": "D1.a",
+                  "label": "Décrire le triangle de la fraude",
+                  "processus": "Section D"
+                },
+                {
+                  "id": "objd1-point-c",
+                  "reference": "D1.c",
+                  "label": "Identifier les schémas de fraude courants",
+                  "processus": "Section D"
+                }
+              ]
+            },
+            {
+              "id": "objectif-d3",
+              "label": "Objectif 3 - Évaluer le potentiel de fraude",
+              "tests": [
+                {
+                  "id": "objd3-point-b",
+                  "reference": "D3.b",
+                  "label": "Détecter les signaux d'alerte",
+                  "processus": "Section D"
+                },
+                {
+                  "id": "objd3-point-c",
+                  "reference": "D3.c",
+                  "label": "Reconnaître le rôle de signalement",
+                  "processus": "Section D"
+                }
+              ]
+            },
+            {
+              "id": "objectif-d4",
+              "label": "Objectif 4 - Décrire les contrôles pour prévenir la fraude",
+              "tests": [
+                {
+                  "id": "objd4-point-a",
+                  "reference": "D4.a",
+                  "label": "Reconnaître l'impact du tone at the top",
+                  "processus": "Section D"
+                },
+                {
+                  "id": "objd4-point-b",
+                  "reference": "D4.b",
+                  "label": "Reconnaître la séparation des tâches",
+                  "processus": "Section D"
+                }
+              ]
+            },
+            {
+              "id": "objectif-d5",
+              "label": "Objectif 5 - Reconnaître les techniques d'enquête",
+              "tests": [
+                {
+                  "id": "objd5-point-a",
+                  "reference": "D5.a",
+                  "label": "Définir le rôle dans les enquêtes",
+                  "processus": "Section D"
+                },
+                {
+                  "id": "objd5-point-e",
+                  "reference": "D5.e",
+                  "label": "Reconnaître les opportunités de coordination",
+                  "processus": "Section D"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e-cia-exam-part2",
+      "label": "E-CIA exam part 2",
+      "phases": [
+        {
+          "id": "section-a",
+          "label": "Section A - Planification de la mission (50%)",
+          "cycles": [
+            {
+              "id": "objectif-1",
+              "label": "Objectif 1 - Déterminer les objectifs et le périmètre",
+              "tests": [
+                {
+                  "id": "obj1-point-a",
+                  "reference": "1.a",
+                  "label": "Reconnaître l'application des Exigences thématiques",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj1-point-b",
+                  "reference": "1.b",
+                  "label": "Reconnaître les éléments d'élaboration des objectifs",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj1-point-c",
+                  "reference": "1.c",
+                  "label": "Identifier et documenter les limitations de périmètre",
+                  "processus": "Section A"
+                }
+              ]
+            },
+            {
+              "id": "objectif-2",
+              "label": "Objectif 2 - Déterminer les critères d'évaluation",
+              "tests": [
+                {
+                  "id": "obj2-point-a",
+                  "reference": "2.a",
+                  "label": "Identifier les critères pertinents",
+                  "processus": "Section A"
+                }
+              ]
+            },
+            {
+              "id": "objectif-3",
+              "label": "Objectif 3 - Planifier pour évaluer risques et contrôles",
+              "tests": [
+                {
+                  "id": "obj3-point-c",
+                  "reference": "3.c",
+                  "label": "Reconnaître risques cybersécurité et CGI",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj3-point-e",
+                  "reference": "3.e",
+                  "label": "Reconnaître concepts de finance et comptabilité",
+                  "processus": "Section A"
+                }
+              ]
+            },
+            {
+              "id": "objectif-6",
+              "label": "Objectif 6 - Déterminer les procédures de mission",
+              "tests": [
+                {
+                  "id": "obj6-point-a",
+                  "reference": "6.a",
+                  "label": "Déterminer procédures d'évaluation de la conception",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj6-point-b",
+                  "reference": "6.b",
+                  "label": "Identifier procédures pour tester l'efficacité",
+                  "processus": "Section A"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-b",
+          "label": "Section B - Collecte, analyse et évaluation (40%)",
+          "cycles": [
+            {
+              "id": "objectif-1",
+              "label": "Objectif 1 - Identifier sources d'information",
+              "tests": [
+                {
+                  "id": "obj1-point-a",
+                  "reference": "1.a",
+                  "label": "Déterminer méthodes pour obtenir informations",
+                  "processus": "Section B"
+                }
+              ]
+            },
+            {
+              "id": "objectif-2",
+              "label": "Objectif 2 - Évaluer la pertinence et fiabilité des preuves",
+              "tests": [
+                {
+                  "id": "obj2-point-b",
+                  "reference": "2.b",
+                  "label": "Reconnaître facteurs impactant la fiabilité",
+                  "processus": "Section B"
+                }
+              ]
+            },
+            {
+              "id": "objectif-4",
+              "label": "Objectif 4 - Appliquer approches analytiques",
+              "tests": [
+                {
+                  "id": "obj4-point-d",
+                  "reference": "4.d",
+                  "label": "Expliquer processus d'analyse de données",
+                  "processus": "Section B"
+                },
+                {
+                  "id": "obj4-point-e",
+                  "reference": "4.e",
+                  "label": "Déterminer quand utiliser méthodes d'analyse",
+                  "processus": "Section B"
+                }
+              ]
+            },
+            {
+              "id": "objectif-6",
+              "label": "Objectif 6 - Déterminer écart entre critères et situation",
+              "tests": [
+                {
+                  "id": "obj6-point-b",
+                  "reference": "6.b",
+                  "label": "Identifier causes racines et effets",
+                  "processus": "Section B"
+                }
+              ]
+            },
+            {
+              "id": "objectif-7",
+              "label": "Objectif 7 - Préparer les documents de travail",
+              "tests": [
+                {
+                  "id": "obj7-point-a",
+                  "reference": "7.a",
+                  "label": "Organiser informations dans documents",
+                  "processus": "Section B"
+                },
+                {
+                  "id": "obj7-point-d",
+                  "reference": "7.d",
+                  "label": "Déterminer facteurs d'organisation et conservation",
+                  "processus": "Section B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-c",
+          "label": "Section C - Supervision et communication (10%)",
+          "cycles": [
+            {
+              "id": "objectif-1",
+              "label": "Objectif 1 - Appliquer supervision appropriée",
+              "tests": [
+                {
+                  "id": "obj1-point-a",
+                  "reference": "1.a",
+                  "label": "Décrire application supervision tout au long",
+                  "processus": "Section C"
+                },
+                {
+                  "id": "obj1-point-b",
+                  "reference": "1.b",
+                  "label": "Décrire responsabilités coordination affectations",
+                  "processus": "Section C"
+                },
+                {
+                  "id": "obj1-point-c",
+                  "reference": "1.c",
+                  "label": "Décrire responsabilités revue documents",
+                  "processus": "Section C"
+                },
+                {
+                  "id": "obj1-point-d",
+                  "reference": "1.d",
+                  "label": "Décrire responsabilités évaluation performance",
+                  "processus": "Section C"
+                }
+              ]
+            },
+            {
+              "id": "objectif-2",
+              "label": "Objectif 2 - Appliquer communication appropriée",
+              "tests": [
+                {
+                  "id": "obj2-point-a",
+                  "reference": "2.a",
+                  "label": "Déterminer méthodes communication efficaces",
+                  "processus": "Section C"
+                },
+                {
+                  "id": "obj2-point-b",
+                  "reference": "2.b",
+                  "label": "Identifier situations nécessitant escalade",
+                  "processus": "Section C"
+                },
+                {
+                  "id": "obj2-point-c",
+                  "reference": "2.c",
+                  "label": "Déterminer parties prenantes appropriées",
+                  "processus": "Section C"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e-cia-exam-part3",
+      "label": "E-CIA exam part 3",
+      "phases": [
+        {
+          "id": "section-a",
+          "label": "Section A - Opérations de l'audit interne (25%)",
+          "cycles": [
+            {
+              "id": "objectif-1",
+              "label": "Objectif 1 - Méthodologies de planification et organisation",
+              "tests": [
+                {
+                  "id": "obj1-point-a",
+                  "reference": "1.a",
+                  "label": "Méthodes de gestion des prestataires externes",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj1-point-b",
+                  "reference": "1.b",
+                  "label": "Méthodes de suivi des opérations d'audit",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj1-point-c",
+                  "reference": "1.c",
+                  "label": "Équilibrer missions d'assurance et de conseil",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj1-point-d",
+                  "reference": "1.d",
+                  "label": "Conditions de révision des méthodologies",
+                  "processus": "Section A"
+                }
+              ]
+            },
+            {
+              "id": "objectif-2",
+              "label": "Objectif 2 - Gestion des ressources financières, humaines et technologiques",
+              "tests": [
+                {
+                  "id": "obj2-point-a",
+                  "reference": "2.a",
+                  "label": "Étapes et considérations du processus budgétaire",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj2-point-b",
+                  "reference": "2.b",
+                  "label": "Étapes du recrutement des ressources",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj2-point-d",
+                  "reference": "2.d",
+                  "label": "Stratégies de formation et fidélisation",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj2-point-f",
+                  "reference": "2.f",
+                  "label": "Considérations pour les ressources technologiques",
+                  "processus": "Section A"
+                }
+              ]
+            },
+            {
+              "id": "objectif-3",
+              "label": "Objectif 3 - Aligner stratégie d'audit avec attentes",
+              "tests": [
+                {
+                  "id": "obj3-point-a",
+                  "reference": "3.a",
+                  "label": "Stratégie d'audit et stratégie commerciale",
+                  "processus": "Section A"
+                },
+                {
+                  "id": "obj3-point-b",
+                  "reference": "3.b",
+                  "label": "But des énoncés de mission et vision",
+                  "processus": "Section A"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-b",
+          "label": "Section B - Plan d'audit interne (15%)",
+          "cycles": [
+            {
+              "id": "objectif-1",
+              "label": "Objectif 1 - Identifier sources de missions potentielles",
+              "tests": [
+                {
+                  "id": "obj1-point-a",
+                  "reference": "1.a",
+                  "label": "Processus de définition de l'univers d'audit",
+                  "processus": "Section B"
+                },
+                {
+                  "id": "obj1-point-c",
+                  "reference": "1.c",
+                  "label": "Applicabilité des Exigences thématiques",
+                  "processus": "Section B"
+                }
+              ]
+            },
+            {
+              "id": "objectif-2",
+              "label": "Objectif 2 - Élaboration plan d'audit fondé sur risques",
+              "tests": [
+                {
+                  "id": "obj2-point-a",
+                  "reference": "2.a",
+                  "label": "Méthodologie d'évaluation et hiérarchisation",
+                  "processus": "Section B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-c",
+          "label": "Section C - Qualité de la fonction d'audit interne (15%)",
+          "cycles": [
+            {
+              "id": "objectif-1",
+              "label": "Objectif 1 - Éléments requis du PAAQ",
+              "tests": [
+                {
+                  "id": "obj1-point-a",
+                  "reference": "1.a",
+                  "label": "Composantes clés de l'assurance qualité",
+                  "processus": "Section C"
+                },
+                {
+                  "id": "obj1-point-e",
+                  "reference": "1.e",
+                  "label": "Évaluations internes et externes",
+                  "processus": "Section C"
+                }
+              ]
+            },
+            {
+              "id": "objectif-2",
+              "label": "Objectif 2 - Divulgation non-conformité aux Normes",
+              "tests": [
+                {
+                  "id": "obj2-point-a",
+                  "reference": "2.a",
+                  "label": "Informations à communiquer",
+                  "processus": "Section C"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "section-d",
+          "label": "Section D - Résultats de la mission et suivi (45%)",
+          "cycles": [
+            {
+              "id": "objectif-1",
+              "label": "Objectif 1 - Attributs d'une communication efficace",
+              "tests": [
+                {
+                  "id": "obj1-point-a",
+                  "reference": "1.a",
+                  "label": "Définir termes communication efficace",
+                  "processus": "Section D"
+                }
+              ]
+            },
+            {
+              "id": "objectif-2",
+              "label": "Objectif 2 - Démontrer communication efficace",
+              "tests": [
+                {
+                  "id": "obj2-point-a",
+                  "reference": "2.a",
+                  "label": "Composantes clés des rapports d'audit",
+                  "processus": "Section D"
+                }
+              ]
+            },
+            {
+              "id": "objectif-4",
+              "label": "Objectif 4 - Processus de communication de clôture",
+              "tests": [
+                {
+                  "id": "obj4-point-a",
+                  "reference": "4.a",
+                  "label": "Objectif de la réunion de clôture",
+                  "processus": "Section D"
+                }
+              ]
+            },
+            {
+              "id": "objectif-6",
+              "label": "Objectif 6 - Communication acceptation des risques",
+              "tests": [
+                {
+                  "id": "obj6-point-a",
+                  "reference": "6.a",
+                  "label": "Déterminer si risque inacceptable",
+                  "processus": "Section D"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e-syscohada-revise",
+      "label": "E-Syscohada révisé",
+      "phases": [
+        {
+          "id": "liasses-fiscales",
+          "label": "Liasses fiscales",
+          "etapes": [
+            {
+              "id": "etats-financiers-liasse-normale",
+              "label": "Etats financiers - Liasse normale"
+            },
+            {
+              "id": "etats-financiers-liasse-systeme-minimal",
+              "label": "Etats financiers - Liasse système minimal"
+            },
+            {
+              "id": "etats-financiers-liasse-association",
+              "label": "Etats financiers - Liasse association"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bibliotheque",
+      "label": "Bibliothèque",
+      "phases": [
+        {
+          "id": "template",
+          "label": "Template",
+          "etapes": [
+            {
+              "id": "template-unicolonne",
+              "label": "Template table unicolonne et ligne"
+            },
+            {
+              "id": "template-simple",
+              "label": "Template table simple"
+            },
+            {
+              "id": "template-etape-mission",
+              "label": "Template table etape de mission"
+            },
+            {
+              "id": "template-feuille-couverture",
+              "label": "Template table feuille couverture et test audit"
+            },
+            {
+              "id": "template-frap",
+              "label": "Template table Frap"
+            },
+            {
+              "id": "template-syntheses-frap",
+              "label": "Template table synthèses des frap"
+            },
+            {
+              "id": "template-rapport-provisoire",
+              "label": "Template table rapport provisoire"
+            },
+            {
+              "id": "template-rapport-final",
+              "label": "Template table rapport final"
+            },
+            {
+              "id": "template-suivi-recos",
+              "label": "Template table suivi des recos"
+            }
+          ]
+        },
+        {
+          "id": "guides",
+          "label": "Guides",
+          "etapes": [
+            {
+              "id": "guide-methodologique",
+              "label": "Guide méthodologique"
+            },
+            {
+              "id": "bonnes-pratiques",
+              "label": "Bonnes pratiques"
+            }
+          ]
+        },
+        {
+          "id": "commandes-complementaires",
+          "label": "Commandes complémentaires",
+          "etapes": [
+            {
+              "id": "aide-contextuelle",
+              "label": "Aide contextuelle"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

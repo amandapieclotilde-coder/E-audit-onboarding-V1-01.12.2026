@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Page 01 — Accueil (WelcomeView)</title>
+  <link rel="stylesheet" href="../design-tokens.css" />
+</head>
+<body data-figma-node="Les_pages/Page_01_Accueil_Welcome">
+  <header class="ea-header">
+    <div class="ea-header-inner">
+      <a href="#" class="ea-wordmark"><img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../public/assets/aistudio/logo_e4805bde.png'" alt="E-audit" class="ea-brand-mark ea-brand-mark--sm" /><span>E-audit</span></a>
+      <nav class="ea-phase-nav">
+        <span class="ea-phase-item">01. Profil</span><span class="ea-phase-item">02. Besoins</span><span class="ea-phase-item">03. Étude de cas</span><span class="ea-phase-item">04. Documents</span><span class="ea-phase-item">05. Commandes</span><span class="ea-phase-item">06. Exécution</span>
+      </nav>
+      <div style="display:flex;gap:10px;"><button type="button" class="ea-btn ea-btn--sm-outline" style="width:36px;height:36px;">🌙</button><button type="button" class="ea-btn ea-btn--bordeaux">Démarrer</button></div>
+    </div>
+  </header>
+  <main style="max-width:1152px;margin:0 auto;padding:28px 24px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;margin-bottom:28px;border-bottom:1px solid var(--ea-border);">
+      <div class="ea-tab-bar">
+        <button type="button" class="ea-tab ea-tab--active">Parcours Onboarding</button>
+        <button type="button" class="ea-tab"><span style="color:var(--ea-bordeaux);">▶</span> Exécution de la commande</button>
+        <button type="button" class="ea-tab">Workflow n8n &amp; Export HTML</button>
+        <button type="button" class="ea-tab">⚙ Paramètres</button>
+      </div>
+      <div style="font-size:12px;color:var(--ea-fg-subtle);">Scénario E-Audit v1.0 · <span class="font-mono">2dl3ntnj.rpcld.co</span></div>
+    </div>
+    <section style="max-width:672px;margin:0 auto;">
+      <div style="display:inline-flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../public/assets/aistudio/logo_e4805bde.png'" alt="E-audit" class="ea-brand-mark ea-brand-mark--lg" />
+        <span class="font-display" style="font-size:24px;font-weight:700;">E-audit</span>
+      </div>
+      <h1 style="font-size:34px;line-height:1.18;margin:0 0 24px;">Un assistant qui automatise vos missions d’audit.</h1>
+      <div style="border-top:1px solid var(--ea-border);border-bottom:1px solid var(--ea-border);">
+        <div style="display:grid;grid-template-columns:36px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--ea-border);"><span style="font-family:var(--font-mono);font-size:12px;color:var(--ea-bordeaux);">01.</span><div><strong>Choisit les bonnes commandes</strong><p style="margin:4px 0 0;font-size:13px;color:var(--ea-fg-muted);">Répondez à quelques questions, E-audit compose les commandes prêtes à envoyer.</p></div></div>
+        <div style="display:grid;grid-template-columns:36px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--ea-border);"><span style="font-family:var(--font-mono);font-size:12px;color:var(--ea-bordeaux);">02.</span><div><strong>Enchaîne vos étapes de mission</strong><p style="margin:4px 0 0;font-size:13px;color:var(--ea-fg-muted);">Cartographie, programme de travail, feuille de couverture, FRAP.</p></div></div>
+        <div style="display:grid;grid-template-columns:36px 1fr;gap:12px;padding:16px 0;"><span style="font-family:var(--font-mono);font-size:12px;color:var(--ea-bordeaux);">03.</span><div><strong>Réutilise vos documents</strong><p style="margin:4px 0 0;font-size:13px;color:var(--ea-fg-muted);">Manuel de procédures, fiches de poste, balance injectés en contexte.</p></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;">
+        <div><label style="font-size:12px;color:var(--ea-fg-muted);">Nom / Organisation (optionnel)</label><input type="text" placeholder="Ex. : Direction Audit – Groupe Filtra" style="width:100%;margin-top:4px;padding:9px 12px;border-radius:10px;border:1px solid var(--ea-border-strong);" /></div>
+        <div><label style="font-size:12px;color:var(--ea-fg-muted);">Email professionnel (optionnel)</label><input type="email" placeholder="Ex. : audit@entreprise.com" style="width:100%;margin-top:4px;padding:9px 12px;border-radius:10px;border:1px solid var(--ea-border-strong);" /></div>
+      </div>
+      <div style="margin-top:24px;"><button type="button" class="ea-btn ea-btn--rose">Commencer →</button></div>
+    </section>
+  </main>
+</body>
+</html>

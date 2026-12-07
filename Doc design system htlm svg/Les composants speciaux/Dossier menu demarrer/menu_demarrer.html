@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Composant Spécial — Menu Démarrer (DemarrerMenu.tsx)</title>
+  <link rel="stylesheet" href="../../design-tokens.css" />
+  <style>
+    .dm-wrap { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+    .dm-panel { width: 295px; background: var(--ea-surface); border: 1px solid var(--ea-border); border-radius: 14px; box-shadow: var(--shadow-2xl); overflow: hidden; }
+    .dm-head { padding: 12px 16px; background: linear-gradient(90deg, #6b1102, #8b2112); color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 14px; }
+    .dm-row { padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-bottom: 1px solid #f4f4f5; }
+    .dm-row--active { background: rgba(107, 17, 2, 0.08); color: #6b1102; font-weight: 600; }
+    .dm-phase { padding: 7px 16px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ea-fg-subtle); background: #f4f4f5; }
+    .dm-etape { padding: 9px 16px 9px 26px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; background: #fafafa; }
+    .dm-etape--active { background: rgba(107, 17, 2, 0.1); color: #6b1102; font-weight: 600; }
+    .dm-portal { width: 240px; background: var(--ea-surface); border: 1px solid var(--ea-border); border-radius: 12px; box-shadow: var(--shadow-2xl); overflow: hidden; }
+  </style>
+</head>
+<body>
+  <main class="figma-artboard" data-figma-node="Les_composants_speciaux/Dossier_menu_demarrer/menu_demarrer">
+    <div class="figma-label">Composant spécial · Menu Démarrer (11 suites · 29 phases · 72 étapes · 50 cycles · 156 tests · 903 modes)</div>
+    <div class="dm-wrap">
+      <div class="dm-panel" data-motion-id="menu-demarrer-main">
+        <div class="dm-head"><span>▶ Menu Démarrer</span><span>✕</span></div>
+        <div class="dm-row dm-row--active"><span>💼 E-audit pro</span><span>⌄</span></div>
+        <div class="dm-phase">Phase de préparation</div>
+        <div class="dm-etape"><span>🔍 Collecte documentaire</span><span>›</span></div>
+        <div class="dm-etape"><span>❓ Questionnaire prise de connaissance</span><span>›</span></div>
+        <div class="dm-etape"><span>🗺 Cartographie des processus</span><span>›</span></div>
+        <div class="dm-etape"><span>⚠️ Cartographie des risques</span><span>›</span></div>
+        <div class="dm-etape"><span>🛡 Référentiel de contrôle interne</span><span>›</span></div>
+        <div class="dm-etape"><span>🎯 Rapport d'orientation</span><span>›</span></div>
+        <div class="dm-etape dm-etape--active"><span>📄 Programme de travail</span><span>›</span></div>
+        <div class="dm-phase">Phase de réalisation &amp; conclusion</div>
+        <div class="dm-row"><span>🧮 E-revision</span><span>›</span></div>
+        <div class="dm-row"><span>📋 E-audit plan</span><span>›</span></div>
+        <div class="dm-row"><span>🗺 E-cartographie</span><span>›</span></div>
+        <div class="dm-row"><span>🛡 E-contrôle</span><span>›</span></div>
+        <div class="dm-row"><span>📊 E-Data analyst</span><span>›</span></div>
+        <div class="dm-row"><span>🎓 E-CIA exam part 1 / 2 / 3</span><span>›</span></div>
+        <div class="dm-row"><span>📈 E-Syscohada révisé</span><span>›</span></div>
+        <div class="dm-row" style="border-bottom:0;"><span>📚 Bibliothèque (Template / Guides)</span><span>›</span></div>
+      </div>
+
+      <div class="dm-portal" data-motion-id="menu-demarrer-portal-modes">
+        <div style="padding:10px 14px;border-bottom:1px solid var(--ea-border);"><div style="font-size:12px;font-weight:700;color:#6b1102;">Programme de travail</div><div style="font-size:10px;color:var(--ea-fg-subtle);">Norme 13.6 Programme de travail</div></div>
+        <div style="padding:4px 0;font-size:13px;">
+          <div style="padding:9px 14px;background:rgba(107,17,2,0.08);color:#6b1102;font-weight:600;">👤 Normal</div>
+          <div style="padding:9px 14px;">⚡ Avancé</div>
+          <div style="padding:9px 14px;">⚡ Mode Document</div>
+          <div style="padding:9px 14px;">⚡ Mode Database</div>
+          <div style="padding:9px 14px;">📖 Methodo audit</div>
+          <div style="padding:9px 14px;">🎓 Guide des commandes</div>
+        </div>
+      </div>
+
+      <div class="dm-portal" data-motion-id="menu-demarrer-portal-ecia">
+        <div style="padding:10px 14px;border-bottom:1px solid var(--ea-border);"><div style="font-size:12px;font-weight:700;color:#6b1102;">E-CIA Exam · Modes</div><div style="font-size:10px;color:var(--ea-fg-subtle);">Cours / Question QCM</div></div>
+        <div style="padding:4px 0;font-size:13px;">
+          <div style="padding:9px 14px;">📖 Cours</div>
+          <div style="padding:9px 14px;">✅ Question Qcm</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Audit Design System Explorer — HTML &amp; SVG Motion Design</title>
+  <link rel="stylesheet" href="design-tokens.css" />
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    .ds-layout { display: grid; grid-template-columns: 310px 1fr; height: 100vh; background: var(--ea-bg); }
+    .ds-sidebar { border-right: 1px solid var(--ea-border); background: var(--ea-surface); display: flex; flex-direction: column; min-height: 0; }
+    .ds-side-head { padding: 14px 16px; border-bottom: 1px solid var(--ea-border); display: flex; align-items: center; gap: 10px; }
+    .ds-search-wrap { padding: 10px 12px; border-bottom: 1px solid var(--ea-border); }
+    .ds-search { width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--ea-border-strong); background: var(--ea-bg); color: var(--ea-fg); font-size: 12.5px; outline: none; font-family: var(--font-sans); }
+    .ds-search:focus { border-color: var(--ea-bordeaux); }
+    .ds-tree { flex: 1; overflow-y: auto; padding: 10px 8px 24px; }
+    .ds-group { margin-bottom: 6px; }
+    .ds-group-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 8px; border: 0; background: transparent; color: var(--ea-fg); font-size: 12px; font-weight: 700; text-align: left; cursor: pointer; border-radius: 6px; font-family: var(--font-display); }
+    .ds-group-btn:hover { background: var(--ea-surface-muted); }
+    .ds-subgroup { padding-left: 12px; margin-top: 2px; border-left: 1px solid var(--ea-border); margin-left: 10px; }
+    .ds-sublabel { font-size: 11px; font-weight: 600; color: var(--ea-fg-subtle); padding: 6px 8px 3px; }
+    .ds-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border: 0; background: transparent; color: var(--ea-fg-muted); font-size: 12px; text-align: left; cursor: pointer; border-radius: 6px; font-family: var(--font-sans); }
+    .ds-item:hover { background: var(--ea-surface-muted); color: var(--ea-fg); }
+    .ds-item--active { background: rgba(123, 30, 58, 0.1); color: var(--ea-bordeaux); font-weight: 600; }
+    .ds-ext { font-family: var(--font-mono); font-size: 10px; opacity: 0.7; flex-shrink: 0; }
+
+    .ds-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+    .ds-topbar { height: 54px; padding: 0 20px; border-bottom: 1px solid var(--ea-border); background: var(--ea-surface); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .ds-breadcrumb { font-family: var(--font-mono); font-size: 12px; color: var(--ea-fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ds-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .ds-viewport { flex: 1; padding: 16px; background: #e4e4e7; overflow: auto; display: flex; justify-content: center; align-items: stretch; }
+    .ds-viewport--dark { background: #141416; }
+    .ds-frame { width: 100%; height: 100%; border: 1px solid var(--ea-border-strong); border-radius: 12px; background: #ffffff; box-shadow: var(--shadow-lg); }
+    .ds-frame--tablet { max-width: 1024px; }
+    .ds-frame--artboard { max-width: 1440px; }
+    @media (max-width: 900px) {
+      .ds-layout { grid-template-columns: 1fr; grid-template-rows: 260px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-layout">
+    <aside class="ds-sidebar">
+      <div class="ds-side-head">
+        <img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../public/assets/aistudio/logo_e4805bde.png'" alt="E-audit" class="ea-brand-mark ea-brand-mark--md" />
+        <div>
+          <div style="font-family:var(--font-display);font-weight:700;font-size:14px;">E-Audit Design System</div>
+          <div style="font-size:11px;color:var(--ea-fg-subtle);">HTML Modulaire + SVG 1920x1080</div>
+        </div>
+      </div>
+
+      <div class="ds-search-wrap">
+        <input id="dsSearch" type="search" class="ds-search" placeholder="Filtrer page, composant, logiciel..." aria-label="Filtrer les éléments du design system" />
+      </div>
+
+      <nav id="dsTree" class="ds-tree" aria-label="Arborescence Figma E-Audit"></nav>
+    </aside>
+
+    <section class="ds-main">
+      <header class="ds-topbar">
+        <div id="dsBreadcrumb" class="ds-breadcrumb">Les composants en intégralité / Atlas_integral_front_end.html</div>
+        <div class="ds-actions">
+          <div class="ea-tab-bar" role="group" aria-label="Largeur d'aperçu">
+            <button type="button" class="ea-tab ea-tab--active" data-size="full">100%</button>
+            <button type="button" class="ea-tab" data-size="artboard">1440px</button>
+            <button type="button" class="ea-tab" data-size="tablet">1024px</button>
+          </div>
+          <select id="dsThemeSelect" aria-label="Thème d'aperçu" class="ea-btn ea-btn--sm-outline" style="height:30px;padding:0 10px;">
+            <option value="claire">Claire</option>
+            <option value="bordeaux">Bordeaux</option>
+            <option value="clair">Clair</option>
+            <option value="gris-clair">Gris clair</option>
+            <option value="gris-moyen">Gris moyen</option>
+            <option value="marron">Marron</option>
+            <option value="gris-fonce">Gris foncé</option>
+            <option value="noir">Noir</option>
+            <option value="noir-fonce">Noir foncé</option>
+            <option value="sombre">Sombre</option>
+          </select>
+          <a id="dsOpenRaw" href="./Les composants en integralite/Atlas_integral_front_end.html" target="_blank" rel="noopener" class="ea-btn ea-btn--bordeaux" style="text-decoration:none;padding:6px 14px;font-size:12px;">Ouvrir fichier ↗</a>
+        </div>
+      </header>
+
+      <div id="dsViewport" class="ds-viewport">
+        <iframe id="dsFrame" class="ds-frame" title="Aperçu Design System E-Audit" src="./Les composants en integralite/Atlas_integral_front_end.html"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TREE = [
+      {
+        label: 'Les composants en integralite',
+        items: [
+          { name: 'Atlas Intégral Front-End', path: './Les composants en integralite/Atlas_integral_front_end.html', ext: 'HTML' },
+          { name: '01 · SVG Page Accueil Welcome', path: './Les composants en integralite/SVG_Motion_Design/01_Page_Accueil_Welcome.svg', ext: 'SVG' },
+          { name: '02 · SVG Parcours Onboarding', path: './Les composants en integralite/SVG_Motion_Design/02_Page_Onboarding_Conversation.svg', ext: 'SVG' },
+          { name: '03 · SVG Atelier Pratique 3 Parties', path: './Les composants en integralite/SVG_Motion_Design/03_Page_Atelier_Pratique_3_Parties.svg', ext: 'SVG' },
+          { name: '04 · SVG Composants Spéciaux', path: './Les composants en integralite/SVG_Motion_Design/04_Composants_Speciaux_Menu_Contextuel_Demarrer_Saisie_Login.svg', ext: 'SVG' },
+          { name: '05 · SVG Tables Étapes Mission', path: './Les composants en integralite/SVG_Motion_Design/05_Tables_Etapes_Mission_EAudit_Suite.svg', ext: 'SVG' },
+          { name: '06 · SVG E-CIA Cours & QCM', path: './Les composants en integralite/SVG_Motion_Design/06_ECIA_Cours_et_QCM_Accordeons.svg', ext: 'SVG' }
+        ]
+      },
+      {
+        label: 'Les pages',
+        items: [
+          { name: 'Page 01 · Accueil Welcome', path: './Les pages/Page_01_Accueil_Welcome.html', ext: 'HTML' },
+          { name: 'Page 02 · Parcours Onboarding', path: './Les pages/Page_02_Parcours_Onboarding.html', ext: 'HTML' },
+          { name: 'Page 03 · Atelier Pratique Chat', path: './Les pages/Page_03_Atelier_Pratique_Chat.html', ext: 'HTML' },
+          { name: 'Page 04 · Workflow n8n & Export', path: './Les pages/Page_04_Workflow_n8n_Export_HTML.html', ext: 'HTML' },
+          { name: 'Page 05 · Paramètres & Contexte', path: './Les pages/Page_05_Parametres_Contexte.html', ext: 'HTML' }
+        ],
+        subgroups: [
+          {
+            label: 'Les composants principaux',
+            items: [
+              { name: 'Header', path: './Les pages/Les composants principaux/Header.html', ext: 'HTML' },
+              { name: 'WelcomeView', path: './Les pages/Les composants principaux/WelcomeView.html', ext: 'HTML' },
+              { name: 'ConversationFlow', path: './Les pages/Les composants principaux/ConversationFlow.html', ext: 'HTML' },
+              { name: 'CaseStudyStep', path: './Les pages/Les composants principaux/CaseStudyStep.html', ext: 'HTML' },
+              { name: 'CommandExecutionView', path: './Les pages/Les composants principaux/CommandExecutionView.html', ext: 'HTML' },
+              { name: 'N8nWorkflowView', path: './Les pages/Les composants principaux/N8nWorkflowView.html', ext: 'HTML' },
+              { name: 'ContextSidebar', path: './Les pages/Les composants principaux/ContextSidebar.html', ext: 'HTML' }
+            ]
+          },
+          {
+            label: 'Les sous composants & boutons',
+            items: [
+              { name: 'BrandMark', path: './Les pages/Les composants principaux/Les sous composants/BrandMark.html', ext: 'HTML' },
+              { name: 'ScreenSelector', path: './Les pages/Les composants principaux/Les sous composants/ScreenSelector.html', ext: 'HTML' },
+              { name: 'InteractiveTable Card', path: './Les pages/Les composants principaux/Les sous composants/InteractiveTable_Card.html', ext: 'HTML' },
+              { name: 'CommandCard', path: './Les pages/Les composants principaux/Les sous composants/CommandCard.html', ext: 'HTML' },
+              { name: 'SyncEventItem', path: './Les pages/Les composants principaux/Les sous composants/SyncEventItem.html', ext: 'HTML' },
+              { name: 'CaseStudySceneCard', path: './Les pages/Les composants principaux/Les sous composants/CaseStudySceneCard.html', ext: 'HTML' },
+              { name: 'Boutons Design System', path: './Les pages/Les composants principaux/Les sous composants/Les boutons/Boutons_Design_System.html', ext: 'HTML' }
+            ]
+          }
+        ]
+      },
+      {
+        label: 'Les composants speciaux',
+        items: [
+          { name: 'Menu Contextuel Unifié (14 sec.)', path: './Les composants speciaux/Dossier menu contextuel/menu_contextuel_unifie.html', ext: 'HTML' },
+          { name: 'Menu Contextuel Par Sous-Menu', path: './Les composants speciaux/Dossier menu contextuel/menu_contextuel_par_sous_menu.html', ext: 'HTML' },
+          { name: 'Zone de saisie (Composer)', path: './Les composants speciaux/Dossier zone de saisie/zone_de_saisie.html', ext: 'HTML' },
+          { name: 'Menu Démarrer (11 suites)', path: './Les composants speciaux/Dossier menu demarrer/menu_demarrer.html', ext: 'HTML' },
+          { name: 'Login & Session Workspace', path: './Les composants speciaux/Dossier login/composant_login.html', ext: 'HTML' }
+        ]
+      },
+      {
+        label: 'Les composants etape de mission par logiciel',
+        items: [
+          { name: 'E-audit pro (14 étapes)', path: './Les composants etape de mission par logiciel/E-audit pro/E-audit_pro_etapes_tables.html', ext: 'HTML' },
+          { name: 'E-cartographie (incl. Heatmap)', path: './Les composants etape de mission par logiciel/E-cartographie/E-cartographie_etapes_tables.html', ext: 'HTML' },
+          { name: 'E-contrôle (4 étapes)', path: './Les composants etape de mission par logiciel/E-controle/E-controle_etapes_tables.html', ext: 'HTML' },
+          { name: 'E-audit plan (4 étapes)', path: './Les composants etape de mission par logiciel/E-audit plan/E-audit_plan_etapes_tables.html', ext: 'HTML' },
+          { name: 'E-REVISION (6 modules)', path: './Les composants etape de mission par logiciel/E-REVISION/E-REVISION_etapes_tables.html', ext: 'HTML' },
+          { name: 'E-CIA EXAM · Zone de cours', path: './Les composants etape de mission par logiciel/E-CIA EXAM/Zone de cours/E-CIA_Zone_de_cours.html', ext: 'HTML' },
+          { name: 'E-CIA EXAM · Zones de QCM', path: './Les composants etape de mission par logiciel/E-CIA EXAM/Zones de QCM/E-CIA_Zones_de_QCM.html', ext: 'HTML' }
+        ]
+      }
+    ];
+
+    const treeEl = document.getElementById('dsTree');
+    const searchEl = document.getElementById('dsSearch');
+    const frameEl = document.getElementById('dsFrame');
+    const breadcrumbEl = document.getElementById('dsBreadcrumb');
+    const openRawEl = document.getElementById('dsOpenRaw');
+    const viewportEl = document.getElementById('dsViewport');
+    const themeSelectEl = document.getElementById('dsThemeSelect');
+    const DARK_THEMES = new Set(['gris-fonce', 'noir', 'noir-fonce', 'sombre']);
+
+    let activePath = TREE[0].items[0].path;
+
+    function applyDesignSystemTheme(themeId) {
+      document.documentElement.setAttribute('data-theme', themeId);
+      viewportEl.classList.toggle('ds-viewport--dark', DARK_THEMES.has(themeId));
+      try {
+        const doc = frameEl.contentDocument;
+        if (doc && doc.documentElement) {
+          doc.documentElement.setAttribute('data-theme', themeId);
+        }
+      } catch {
+        // Ignore cross-origin frame access
+      }
+    }
+
+    function selectNode(path, breadcrumb) {
+      activePath = path;
+      frameEl.src = encodeURI(path);
+      openRawEl.href = encodeURI(path);
+      breadcrumbEl.textContent = breadcrumb;
+      renderTree(searchEl.value.trim().toLowerCase());
+    }
+
+    function createItemBtn(item, groupPath) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ds-item' + (activePath === item.path ? ' ds-item--active' : '');
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = item.name;
+      const extSpan = document.createElement('span');
+      extSpan.className = 'ds-ext';
+      extSpan.textContent = item.ext;
+      btn.append(nameSpan, extSpan);
+      btn.addEventListener('click', () => selectNode(item.path, groupPath + ' / ' + item.name));
+      return btn;
+    }
+
+    function renderTree(filter) {
+      treeEl.innerHTML = '';
+      TREE.forEach((group) => {
+        const matchedItems = (group.items || []).filter((it) => !filter || it.name.toLowerCase().includes(filter));
+        const matchedSubs = (group.subgroups || [])
+          .map((sg) => ({
+            label: sg.label,
+            items: sg.items.filter((it) => !filter || it.name.toLowerCase().includes(filter))
+          }))
+          .filter((sg) => sg.items.length > 0);
+
+        if (matchedItems.length === 0 && matchedSubs.length === 0) return;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'ds-group';
+        const headerBtn = document.createElement('button');
+        headerBtn.type = 'button';
+        headerBtn.className = 'ds-group-btn';
+        headerBtn.innerHTML = '<span>▾ ' + group.label + '</span>';
+        const body = document.createElement('div');
+        body.className = 'ds-subgroup';
+
+        headerBtn.addEventListener('click', () => {
+          const hidden = body.style.display === 'none';
+          body.style.display = hidden ? 'block' : 'none';
+          headerBtn.innerHTML = '<span>' + (hidden ? '▾ ' : '▸ ') + group.label + '</span>';
+        });
+
+        matchedItems.forEach((it) => body.appendChild(createItemBtn(it, group.label)));
+        matchedSubs.forEach((sg) => {
+          const subLbl = document.createElement('div');
+          subLbl.className = 'ds-sublabel';
+          subLbl.textContent = sg.label;
+          body.appendChild(subLbl);
+          sg.items.forEach((it) => body.appendChild(createItemBtn(it, group.label + ' / ' + sg.label)));
+        });
+
+        wrap.append(headerBtn, body);
+        treeEl.appendChild(wrap);
+      });
+    }
+
+    searchEl.addEventListener('input', (e) => renderTree(e.target.value.trim().toLowerCase()));
+
+    document.querySelectorAll('[data-size]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-size]').forEach((b) => b.classList.remove('ea-tab--active'));
+        btn.classList.add('ea-tab--active');
+        frameEl.classList.remove('ds-frame--artboard', 'ds-frame--tablet');
+        if (btn.dataset.size === 'artboard') frameEl.classList.add('ds-frame--artboard');
+        if (btn.dataset.size === 'tablet') frameEl.classList.add('ds-frame--tablet');
+      });
+    });
+
+    frameEl.addEventListener('load', () => applyDesignSystemTheme(themeSelectEl.value));
+    themeSelectEl.addEventListener('change', (e) => applyDesignSystemTheme(e.target.value));
+
+    renderTree('');
+  </script>
+</body>
+</html>

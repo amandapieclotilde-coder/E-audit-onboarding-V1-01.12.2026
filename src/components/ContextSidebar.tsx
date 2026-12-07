@@ -72,12 +72,12 @@ export function ContextSidebar({
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:items-start">
       {/* Live Mission Context */}
-      <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-zinc-800">
-          <h2 className="font-display text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+      <div className="rounded-xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-5">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--ea-border)]">
+          <h2 className="font-display text-sm font-semibold text-[var(--ea-fg)]">
             Contexte de mission
           </h2>
-          <span className="font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+          <span className="font-mono text-xs text-[var(--ea-fg-muted)] tabular-nums">
             {inFlow
               ? `${Math.min(currentIndex, questions.length)}/${questions.length}`
               : 'Prêt'}
@@ -149,11 +149,11 @@ export function ContextSidebar({
       </div>
 
       {/* n8n Sync Status Panel */}
-      <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="rounded-xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-5">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--ea-border)]">
           <div className="flex items-center gap-2">
-            <Workflow className="h-4 w-4 text-[#7B1E3A] dark:text-[#ff8fa8]" />
-            <h2 className="font-display text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <Workflow className="h-4 w-4 text-[var(--ea-prose-accent)]" />
+            <h2 className="font-display text-sm font-semibold text-[var(--ea-fg)]">
               Synchronisation n8n
             </h2>
           </div>
@@ -232,11 +232,11 @@ export function ContextSidebar({
       </div>
 
       {/* Memory / Injection Rules Panel */}
-      <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="rounded-xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-5">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--ea-border)]">
           <div className="flex items-center gap-2">
-            <Database className="h-4 w-4 text-[#7B1E3A] dark:text-[#ff8fa8]" />
-            <h2 className="font-display text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <Database className="h-4 w-4 text-[var(--ea-prose-accent)]" />
+            <h2 className="font-display text-sm font-semibold text-[var(--ea-fg)]">
               Mémoire utilisateur
             </h2>
           </div>

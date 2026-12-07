@@ -1,5 +1,6 @@
 import { BookOpen, Clock, MapPin } from 'lucide-react';
 import { CaseStudyData, CaseStudySpeakerRole } from '../data/caseStudyData';
+import { BrandMark } from './BrandMark';
 
 interface CaseStudyStepProps {
   caseStudy: CaseStudyData;
@@ -40,10 +41,7 @@ export function CaseStudyStep({ caseStudy }: CaseStudyStepProps) {
     <div className="space-y-4 pt-2">
       {/* Assistant prompt bubble */}
       <div className="flex items-start gap-3">
-        <div
-          aria-hidden="true"
-          className="mt-1 h-6 w-6 shrink-0 rounded-full border-[3px] border-zinc-900 dark:border-zinc-100"
-        />
+        <BrandMark size="sm" className="mt-1" />
         <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-zinc-200/75 px-4 py-2.5 text-sm leading-relaxed text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
           Avant de collecter vos documents, voici une mise en situation concrète pour illustrer l’enjeu du cadrage et de la cartographie des risques.
         </div>

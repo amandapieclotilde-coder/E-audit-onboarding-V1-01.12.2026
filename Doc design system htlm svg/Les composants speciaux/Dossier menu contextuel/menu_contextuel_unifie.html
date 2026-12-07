@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Composant Spécial — Menu Contextuel Unifié (menu.js V9.3)</title>
+  <link rel="stylesheet" href="../../design-tokens.css" />
+  <style>
+    .ctx-menu { width: 320px; border-radius: 12px; background: #18181b; color: #f4f4f5; border: 1px solid #3f3f46; box-shadow: var(--shadow-2xl); overflow: hidden; font-size: 12px; }
+    .ctx-head { padding: 12px 14px; background: linear-gradient(135deg, #6b1102, #7B1E3A); color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    .ctx-sec { border-bottom: 1px solid #27272a; }
+    .ctx-sec-title { padding: 9px 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; background: #202024; color: #fafafa; }
+    .ctx-items { padding: 6px 0; background: #141416; }
+    .ctx-item { padding: 6px 16px; display: flex; justify-content: space-between; align-items: center; color: #d4d4d8; }
+    .ctx-item:hover { background: rgba(255, 143, 168, 0.12); color: #ff8fa8; }
+    .ctx-shortcut { font-family: var(--font-mono); font-size: 10px; color: #a1a1aa; }
+  </style>
+</head>
+<body>
+  <main class="figma-artboard" data-figma-node="Les_composants_speciaux/Dossier_menu_contextuel/menu_contextuel_unifie">
+    <div class="figma-label">Composant spécial · Menu contextuel unifié (14 sections exactes · public/menu.js V9.3)</div>
+    <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;">
+      <div class="ctx-menu" data-motion-id="menu-contextuel-unifie">
+        <div class="ctx-head"><span>⚡ Menu Table Avancé (V9.3)</span><span style="font-family:var(--font-mono);font-size:10px;">#contextual-table-menu-advanced</span></div>
+        <div class="ctx-sec"><div class="ctx-sec-title"><span>✏️ Édition des cellules</span><span>▾</span></div><div class="ctx-items"><div class="ctx-item"><span>Activer édition</span><span class="ctx-shortcut">Ctrl+E</span></div><div class="ctx-item"><span>Désactiver édition</span></div></div></div>
+        <div class="ctx-sec"><div class="ctx-sec-title"><span>📋 Lignes</span><span>▾</span></div><div class="ctx-items"><div class="ctx-item"><span>Insérer ligne</span><span class="ctx-shortcut">Ctrl+Shift+↓</span></div><div class="ctx-item"><span>Dupliquer ligne</span><span class="ctx-shortcut">Ctrl+D</span></div><div class="ctx-item"><span>Supprimer ligne</span></div><div class="ctx-item"><span>📋 Coller depuis Excel</span><span class="ctx-shortcut">Ctrl+V</span></div></div></div>
+        <div class="ctx-sec"><div class="ctx-sec-title"><span>📊 Colonnes</span><span>▾</span></div><div class="ctx-items"><div class="ctx-item"><span>Insérer colonne</span><span class="ctx-shortcut">Ctrl+Shift+→</span></div><div class="ctx-item"><span>Ajouter colonne CTR</span></div><div class="ctx-item"><span>📋 Ajouter colonnes de pointage</span></div><div class="ctx-item"><span>❄️ Figer colonne</span></div></div></div>
+        <div class="ctx-sec"><div class="ctx-sec-title"><span>🔢 Arithmétique</span><span>▸</span></div></div>
+        <div class="ctx-sec"><div class="ctx-sec-title"><span>⚠️ Évaluation des risques</span><span>▸</span></div></div>
+        <div class="ctx-sec"><div class="ctx-sec-title"><span>🗃️ Tables</span><span>▸</span></div></div>
+        <div class="ctx-sec"><div class="ctx-sec-title"><span>📁 Excel &amp; Word</span><span>▸</span></div></div>
+        <div class="ctx-sec"><div class="ctx-sec-title"><span>🐼 Modélisation Pandas &amp; n8n</span><span>▸</span></div></div>
+        <div class="ctx-sec"><div class="ctx-sec-title"><span>📈 États Financiers SYSCOHADA</span><span>▸</span></div></div>
+        <div class="ctx-sec"><div class="ctx-sec-title"><span>🎲 Échantillonnage Audit</span><span>▸</span></div></div>
+        <div class="ctx-sec"><div class="ctx-sec-title"><span>🔍 Analyse &amp; Détection Fraude</span><span>▸</span></div></div>
+        <div class="ctx-sec"><div class="ctx-sec-title"><span>📝 Rapports d'Audit</span><span>▸</span></div></div>
+        <div class="ctx-sec"><div class="ctx-sec-title"><span>🎓 Rapports CAC &amp; Expert-Comptable</span><span>▸</span></div></div>
+        <div class="ctx-sec" style="border-bottom:0;"><div class="ctx-sec-title"><span>📁 Papier de travail</span><span>▸</span></div></div>
+      </div>
+
+      <div style="flex:1;min-width:300px;background:var(--ea-surface);border:1px solid var(--ea-border);border-radius:16px;padding:20px;">
+        <h2 style="margin:0 0 8px;font-size:16px;">Déclenchement Front-End (Unifié)</h2>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--ea-fg-muted);">Deux points d'entrée déclenchent exactement le même menu contextuel <code>public/menu.js</code> :</p>
+        <ol style="margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:8px;">
+          <li><strong>Clic droit natif (<code>contextmenu</code>)</strong> sur n'importe quelle balise <code>&lt;table&gt;</code> dans <code>.prose</code>.</li>
+          <li><strong>Bouton <code>Menu Table</code></strong> dans la barre d'outils <code>InteractiveTable</code>, qui émet un événement <code>new MouseEvent('contextmenu', { bubbles: true })</code>.</li>
+        </ol>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

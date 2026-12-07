@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Atlas Intégral Front-End — Design System E-Audit</title>
+  <link rel="stylesheet" href="../design-tokens.css" />
+  <style>
+    .atlas-shell { max-width: 1440px; margin: 0 auto; padding: 28px 24px 64px; }
+    .atlas-nav { position: sticky; top: 12px; z-index: 30; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border: 1px solid var(--ea-border); border-radius: 12px; margin-bottom: 28px; box-shadow: var(--shadow-xs); }
+    .atlas-nav a { text-decoration: none; font-size: 12px; font-weight: 600; color: var(--ea-fg-muted); padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
+    .atlas-nav a:hover { background: rgba(123, 30, 58, 0.08); color: var(--ea-bordeaux); }
+    .atlas-section { margin-bottom: 48px; padding-top: 8px; }
+    .atlas-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--ea-bordeaux); margin-bottom: 20px; }
+    .atlas-section-head h2 { margin: 0; font-size: 20px; color: var(--ea-fg); }
+    .atlas-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; }
+    .atlas-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .atlas-card { border: 1px solid var(--ea-border); border-radius: 14px; background: var(--ea-surface); padding: 18px; overflow: hidden; }
+    .atlas-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--ea-border); }
+    .atlas-card-title { font-weight: 700; font-size: 14px; color: var(--ea-fg); }
+    .atlas-link { font-size: 11px; font-family: var(--font-mono); color: var(--ea-bordeaux); text-decoration: none; }
+    .atlas-link:hover { text-decoration: underline; }
+    .svg-preview-box { border: 1px solid var(--ea-border); border-radius: 12px; overflow: hidden; background: #f4f4f5; }
+    .svg-preview-box img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  </style>
+</head>
+<body data-figma-node="Les_composants_en_integralite/Atlas_integral_front_end">
+  <header class="ea-header">
+    <div class="ea-header-inner" style="max-width:1440px;">
+      <a href="../index.html" class="ea-wordmark">
+        <img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../public/assets/aistudio/logo_e4805bde.png'" alt="E-audit" class="ea-brand-mark ea-brand-mark--sm" />
+        <span>E-audit · Atlas Intégral Front-End</span>
+      </a>
+      <nav class="ea-phase-nav">
+        <span class="ea-phase-item ea-phase-item--done">01. Pages</span>
+        <span class="ea-phase-item ea-phase-item--done">02. Sous-composants</span>
+        <span class="ea-phase-item ea-phase-item--done">03. Spéciaux</span>
+        <span class="ea-phase-item ea-phase-item--done">04. Logiciels &amp; Tables</span>
+        <span class="ea-phase-item ea-phase-item--active">05. SVG Motion</span>
+      </nav>
+      <a href="../index.html" class="ea-btn ea-btn--bordeaux" style="text-decoration:none;">Explorateur Figma</a>
+    </div>
+  </header>
+
+  <main class="atlas-shell">
+    <div class="figma-label">Les composants en intégralité · Vue consolidée HTML + SVG Motion Design (Remotion / GSAP / Paper.js / Three.js)</div>
+
+    <nav class="atlas-nav" aria-label="Sections de l'Atlas">
+      <a href="#pages">1. Les Pages &amp; Principaux</a>
+      <a href="#sous-composants">2. Sous-composants &amp; Boutons</a>
+      <a href="#speciaux">3. Composants Spéciaux</a>
+      <a href="#etapes-logiciels">4. Étapes par Logiciel (6 Suites)</a>
+      <a href="#svg-motion">5. Artboards SVG 1920x1080</a>
+    </nav>
+
+    <!-- 1. PAGES & COMPOSANTS PRINCIPAUX -->
+    <section id="pages" class="atlas-section" data-motion-id="atlas-section-pages">
+      <div class="atlas-section-head">
+        <h2>01. Les Pages &amp; Composants Principaux</h2>
+        <span style="font-size:12px;color:var(--ea-fg-muted);">5 pages · 7 composants principaux · Échelle 1440px</span>
+      </div>
+
+      <div class="atlas-grid-2">
+        <article class="atlas-card">
+          <div class="atlas-card-head">
+            <span class="atlas-card-title">Page 01 — Accueil &amp; Identification (WelcomeView)</span>
+            <a class="atlas-link" href="../Les pages/Page_01_Accueil_Welcome.html">Ouvrir HTML →</a>
+          </div>
+          <div style="text-align:center;padding:18px 12px;background:var(--ea-bg);border-radius:12px;">
+            <img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../public/assets/aistudio/logo_e4805bde.png'" alt="E-audit" class="ea-brand-mark ea-brand-mark--lg" />
+            <h3 style="margin:10px 0 6px;font-size:20px;">Maîtrisez la suite E-audit par la pratique</h3>
+            <p style="margin:0 0 14px;font-size:12.5px;color:var(--ea-fg-muted);">6 étapes guidées : profil, besoins, étude de cas, documents, commandes personnalisées et exécution.</p>
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <input type="text" readonly value="Kouamé Innocent — Africa Financial Bank" style="padding:8px 12px;border:1px solid var(--ea-border-strong);border-radius:9999px;font-size:12px;width:240px;background:#fff;" />
+              <button type="button" class="ea-btn ea-btn--rose" style="padding:8px 18px;font-size:12px;">Commencer →</button>
+            </div>
+            <div style="font-size:11px;color:var(--ea-fg-subtle);">Session EA-8F4A2C · Sauvegarde Firebase active</div>
+          </div>
+        </article>
+
+        <article class="atlas-card">
+          <div class="atlas-card-head">
+            <span class="atlas-card-title">Page 02 — Parcours Onboarding &amp; Étude de cas</span>
+            <a class="atlas-link" href="../Les pages/Page_02_Parcours_Onboarding.html">Ouvrir HTML →</a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="ea-msg-row">
+              <img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../public/assets/aistudio/logo_e4805bde.png'" alt="E-audit" class="ea-brand-mark ea-brand-mark--sm" />
+              <div class="ea-msg-bot" style="font-size:12.5px;">Quel est votre rôle principal dans les missions d'audit ou de contrôle ?</div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;"><div class="ea-msg-user" style="font-size:12.5px;">Directeur / Responsable audit interne</div></div>
+            <div style="border:1px solid var(--ea-border);border-radius:10px;padding:10px 12px;background:#fafafa;font-size:12px;">
+              <strong>Étude de cas · Africa Financial Bank (Plateau)</strong> · Scène 1 à 4 : L'échec de l'audit sans cadrage de Gnahoré Martial vs l'approche structurée E-audit.
+            </div>
+          </div>
+        </article>
+
+        <article class="atlas-card" style="grid-column:1 / -1;">
+          <div class="atlas-card-head">
+            <span class="atlas-card-title">Page 03 — Atelier Pratique Chat (Poste 3 Parties : Commandes + Chat/Tables + Zone Saisie)</span>
+            <a class="atlas-link" href="../Les pages/Page_03_Atelier_Pratique_Chat.html">Ouvrir HTML →</a>
+          </div>
+          <div style="display:grid;grid-template-columns:280px 1fr;gap:14px;">
+            <div class="ea-cmd-card">
+              <div class="ea-cmd-card-head">
+                <span>Étape 1 · Programme</span>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="ea-btn ea-btn--sm-outline">Copier</button>
+                  <button type="button" class="ea-btn ea-btn--bordeaux-sq" style="padding:3px 8px;font-size:11px;border-radius:6px;">↓ Coller</button>
+                </div>
+              </div>
+              <pre class="ea-cmd-card-body" style="font-size:11px;">[Command] = Programme de travail
+[Processus] = inventaire de caisse
+[Nb de lignes] = 25</pre>
+            </div>
+            <div style="border:1px solid var(--ea-border);border-radius:12px;padding:12px;background:#fafafa;">
+              <div class="eaudit-table-card prose" style="margin:0 0 10px;">
+                <div class="eaudit-table-toolbar">
+                  <span><strong>Menu Table</strong> · Clic droit (menu.js)</span>
+                  <div style="display:flex;gap:4px;">
+                    <button type="button" class="ea-btn ea-btn--sm-outline">⋯ Menu Table</button>
+                    <button type="button" class="ea-btn ea-btn--sm-outline">❐ Copier</button>
+                    <button type="button" class="ea-btn ea-btn--sm-outline">⬇ CSV</button>
+                    <button type="button" class="ea-btn ea-btn--sm-rose">⊞ Excel</button>
+                  </div>
+                </div>
+                <div class="eaudit-table-scroll">
+                  <table><thead><tr><th>No</th><th>Tâches clés</th><th>Objet audité</th><th>Contrôle audit</th></tr></thead><tbody><tr><td>1</td><td>Planification inventaires</td><td>Planning caisse</td><td>Vérifier contrôles inopinés indépendants</td></tr></tbody></table>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--ea-border);">
+                <button type="button" class="ea-btn ea-btn--demarrer">▶ Démarrer</button>
+                <span style="font-size:12px;color:var(--ea-fg-subtle);">Zone de saisie ClaraAPI · Entrée pour envoyer</span>
+                <button type="button" class="ea-btn ea-btn--bordeaux-sq">➤ Envoyer</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="atlas-card">
+          <div class="atlas-card-head">
+            <span class="atlas-card-title">Page 04 — Workflow n8n &amp; Export HTML</span>
+            <a class="atlas-link" href="../Les pages/Page_04_Workflow_n8n_Export_HTML.html">Ouvrir HTML →</a>
+          </div>
+          <p style="margin:0 0 10px;font-size:12.5px;color:var(--ea-fg-muted);">Architecture Sheet <code>A:J</code> (10 colonnes) + 6 nœuds HTTP n8n vers <code>2dl3ntnj.rpcld.co</code> + Export HTML autonome.</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="mission-step-badge">Webhook Client</span>
+            <span class="mission-step-badge">Google Sheets A:J</span>
+            <span class="mission-step-badge">Agent E-Audit</span>
+            <span class="mission-step-badge">Export HTML</span>
+          </div>
+        </article>
+
+        <article class="atlas-card">
+          <div class="atlas-card-head">
+            <span class="atlas-card-title">Page 05 — Paramètres &amp; Contexte (ContextSidebar)</span>
+            <a class="atlas-link" href="../Les pages/Page_05_Parametres_Contexte.html">Ouvrir HTML →</a>
+          </div>
+          <p style="margin:0 0 10px;font-size:12.5px;color:var(--ea-fg-muted);">Suivi des réponses collectées, événements Sync n8n (Start / Step / Complete) et mémoire client persistante.</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="mission-step-badge">Profil Audit</span>
+            <span class="mission-step-badge">Sync Start/Step</span>
+            <span class="mission-step-badge">Mémoire Workspace</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. SOUS-COMPOSANTS & BOUTONS -->
+    <section id="sous-composants" class="atlas-section" data-motion-id="atlas-section-subcomponents">
+      <div class="atlas-section-head">
+        <h2>02. Les Sous-composants &amp; Catalogue des Boutons</h2>
+        <a class="atlas-link" href="../Les pages/Les composants principaux/Les sous composants/Les boutons/Boutons_Design_System.html">Voir catalogue boutons →</a>
+      </div>
+      <div class="atlas-grid-3">
+        <div class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">BrandMark (Rond)</span><a class="atlas-link" href="../Les pages/Les composants principaux/Les sous composants/BrandMark.html">HTML</a></div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../public/assets/aistudio/logo_e4805bde.png'" alt="sm" class="ea-brand-mark ea-brand-mark--sm" />
+            <img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../public/assets/aistudio/logo_e4805bde.png'" alt="md" class="ea-brand-mark ea-brand-mark--md" />
+            <img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../public/assets/aistudio/logo_e4805bde.png'" alt="lg" class="ea-brand-mark ea-brand-mark--lg" />
+          </div>
+        </div>
+        <div class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">Boutons Primaires &amp; Toolbar</span><a class="atlas-link" href="../Les pages/Les composants principaux/Les sous composants/Les boutons/Boutons_Design_System.html">HTML</a></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="ea-btn ea-btn--rose" style="padding:7px 14px;font-size:12px;">Commencer →</button>
+            <button type="button" class="ea-btn ea-btn--bordeaux" style="padding:7px 14px;font-size:12px;">Démarrer</button>
+            <button type="button" class="ea-btn ea-btn--demarrer" style="padding:7px 12px;font-size:12px;">▶ Démarrer</button>
+            <button type="button" class="ea-btn ea-btn--sm-rose">⊞ Excel</button>
+          </div>
+        </div>
+        <div class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">ScreenSelector &amp; SyncEvent</span><a class="atlas-link" href="../Les pages/Les composants principaux/Les sous composants/ScreenSelector.html">HTML</a></div>
+          <div class="ea-tab-bar">
+            <button type="button" class="ea-tab">Normal</button>
+            <button type="button" class="ea-tab ea-tab--active">Middle</button>
+            <button type="button" class="ea-tab">Wide</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMPOSANTS SPECIAUX -->
+    <section id="speciaux" class="atlas-section" data-motion-id="atlas-section-specials">
+      <div class="atlas-section-head">
+        <h2>03. Les Composants Spéciaux</h2>
+        <span style="font-size:12px;color:var(--ea-fg-muted);">Menu Contextuel (Unifié + 14 sous-menus) · Zone de saisie · Menu Démarrer · Login</span>
+      </div>
+      <div class="atlas-grid-2">
+        <article class="atlas-card">
+          <div class="atlas-card-head">
+            <span class="atlas-card-title">Dossier Menu Contextuel (public/menu.js V9.3 — 14 Sections)</span>
+            <div style="display:flex;gap:10px;">
+              <a class="atlas-link" href="../Les composants speciaux/Dossier menu contextuel/menu_contextuel_unifie.html">Unifié</a>
+              <a class="atlas-link" href="../Les composants speciaux/Dossier menu contextuel/menu_contextuel_par_sous_menu.html">Par sous-menu</a>
+            </div>
+          </div>
+          <p style="margin:0 0 10px;font-size:12.5px;color:var(--ea-fg-muted);">Édition, Lignes, Colonnes, Arithmétique, Risques, Tables, Excel &amp; Word, Modélisation Pandas &amp; n8n, États Financiers SYSCOHADA, Échantillonnage Audit, Analyse Fraude, Rapports Audit, Rapports CAC, Papier de travail.</p>
+          <div style="background:#18181b;color:#f4f4f5;border-radius:10px;padding:10px 14px;font-size:12px;display:flex;justify-content:space-between;">
+            <span>⚡ Menu Table Avancé (V9.3)</span>
+            <span class="font-mono" style="color:#ff8fa8;">contextmenu + Menu Table</span>
+          </div>
+        </article>
+
+        <article class="atlas-card">
+          <div class="atlas-card-head">
+            <span class="atlas-card-title">Dossier Menu Démarrer (DemarrerMenu.tsx)</span>
+            <a class="atlas-link" href="../Les composants speciaux/Dossier menu demarrer/menu_demarrer.html">Ouvrir HTML →</a>
+          </div>
+          <p style="margin:0 0 10px;font-size:12.5px;color:var(--ea-fg-muted);">11 suites logicielles · 29 phases · 72 étapes · 50 cycles · 156 tests · 903 modes via <code>SubMenuPortal</code> (Normal, Avancé, Document, Database, Methodo, Guide, Cours, QCM).</p>
+          <div style="background:linear-gradient(90deg,#6b1102,#8b2112);color:#fff;border-radius:10px;padding:10px 14px;font-size:12px;display:flex;justify-content:space-between;font-weight:700;">
+            <span>▶ Menu Démarrer</span><span>11 Suites · SubMenuPortal</span>
+          </div>
+        </article>
+
+        <article class="atlas-card">
+          <div class="atlas-card-head">
+            <span class="atlas-card-title">Dossier Zone de Saisie (Composer + ClaraAPI)</span>
+            <a class="atlas-link" href="../Les composants speciaux/Dossier zone de saisie/zone_de_saisie.html">Ouvrir HTML →</a>
+          </div>
+          <p style="margin:0;font-size:12.5px;color:var(--ea-fg-muted);">Zone de saisie multi-lignes, bouton <code>▶ Démarrer</code>, collage direct depuis les cartes commandes, soumission <code>Entrée</code> et indicateur de traitement API.</p>
+        </article>
+
+        <article class="atlas-card">
+          <div class="atlas-card-head">
+            <span class="atlas-card-title">Dossier Login (Session &amp; Workspace Client)</span>
+            <a class="atlas-link" href="../Les composants speciaux/Dossier login/composant_login.html">Ouvrir HTML →</a>
+          </div>
+          <p style="margin:0;font-size:12.5px;color:var(--ea-fg-muted);">Identification client, génération session <code>EA-*</code>, profil entreprise et synchronisation Workspace Database.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. ETAPES PAR LOGICIEL -->
+    <section id="etapes-logiciels" class="atlas-section" data-motion-id="atlas-section-software">
+      <div class="atlas-section-head">
+        <h2>04. Les Composants Étape de Mission par Logiciel</h2>
+        <span style="font-size:12px;color:var(--ea-fg-muted);">Chaque étape regroupée en bloc homogène de 2 à 9 tables</span>
+      </div>
+      <div class="atlas-grid-3">
+        <article class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">E-audit pro</span><a class="atlas-link" href="../Les composants etape de mission par logiciel/E-audit pro/E-audit_pro_etapes_tables.html">14 étapes →</a></div>
+          <p style="margin:0;font-size:12.5px;color:var(--ea-fg-muted);">Collecte doc, QPC, Processus, Risques, RCI, Rapport orientation, Programme travail, Feuille couverture (3 tables), FRAP (6 tables), Synthèse &amp; Rapports.</p>
+        </article>
+        <article class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">E-cartographie</span><a class="atlas-link" href="../Les composants etape de mission par logiciel/E-cartographie/E-cartographie_etapes_tables.html">5 étapes →</a></div>
+          <p style="margin:0;font-size:12.5px;color:var(--ea-fg-muted);">Processus, Risques, Évaluation brute/nette, Matrice criticité et <strong>Heatmap HTML</strong> fusionnée (Type 4 <code>colspan</code>/<code>rowspan</code>).</p>
+        </article>
+        <article class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">E-contrôle</span><a class="atlas-link" href="../Les composants etape de mission par logiciel/E-controle/E-controle_etapes_tables.html">4 étapes →</a></div>
+          <p style="margin:0;font-size:12.5px;color:var(--ea-fg-muted);">Plan de contrôle permanent, Feuilles de test périodiques, Indicateurs KRI et Fiches de constats.</p>
+        </article>
+        <article class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">E-audit plan</span><a class="atlas-link" href="../Les composants etape de mission par logiciel/E-audit plan/E-audit_plan_etapes_tables.html">4 étapes →</a></div>
+          <p style="margin:0;font-size:12.5px;color:var(--ea-fg-muted);">Univers d'audit, Scoring des risques, Hiérarchisation pluriannuelle et Plan annuel d'audit.</p>
+        </article>
+        <article class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">E-REVISION</span><a class="atlas-link" href="../Les composants etape de mission par logiciel/E-REVISION/E-REVISION_etapes_tables.html">6 modules →</a></div>
+          <p style="margin:0;font-size:12.5px;color:var(--ea-fg-muted);">Design &amp; Implémentation, Matrice des comptes, Lead / Leadsheet, Cycles SYSCOHADA et Diligences CAC.</p>
+        </article>
+        <article class="atlas-card">
+          <div class="atlas-card-head">
+            <span class="atlas-card-title">E-CIA EXAM</span>
+            <div style="display:flex;gap:8px;">
+              <a class="atlas-link" href="../Les composants etape de mission par logiciel/E-CIA EXAM/Zone de cours/E-CIA_Zone_de_cours.html">Cours</a>
+              <a class="atlas-link" href="../Les composants etape de mission par logiciel/E-CIA EXAM/Zones de QCM/E-CIA_Zones_de_QCM.html">QCM</a>
+            </div>
+          </div>
+          <p style="margin:0;font-size:12.5px;color:var(--ea-fg-muted);">Accordéons <code>CiaAccordionRenderer</code>, <code>CiaMethodoAccordionRenderer</code> et questionnaires interactifs A/B/C/D <code>CiaQcmAccordionRenderer</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. ARTBOARDS SVG MOTION DESIGN -->
+    <section id="svg-motion" class="atlas-section" data-motion-id="atlas-section-svg">
+      <div class="atlas-section-head">
+        <h2>05. Phase 2 — Artboards Vectoriels SVG 1920x1080 (Motion Design)</h2>
+        <span style="font-size:12px;color:var(--ea-fg-muted);">Calques &lt;g id="..."&gt; · Remotion / GSAP DrawSVG &amp; MorphSVG / Paper.js / Three.js</span>
+      </div>
+      <div class="atlas-grid-2">
+        <article class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">01 · Page Accueil Welcome (1920x1080)</span><a class="atlas-link" href="./SVG_Motion_Design/01_Page_Accueil_Welcome.svg">Ouvrir SVG →</a></div>
+          <div class="svg-preview-box"><img src="./SVG_Motion_Design/01_Page_Accueil_Welcome.svg" alt="SVG Page Accueil Welcome" /></div>
+        </article>
+        <article class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">02 · Page Onboarding &amp; Étude de Cas (1920x1080)</span><a class="atlas-link" href="./SVG_Motion_Design/02_Page_Onboarding_Conversation.svg">Ouvrir SVG →</a></div>
+          <div class="svg-preview-box"><img src="./SVG_Motion_Design/02_Page_Onboarding_Conversation.svg" alt="SVG Page Onboarding Conversation" /></div>
+        </article>
+        <article class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">03 · Page Atelier Pratique 3 Parties (1920x1080)</span><a class="atlas-link" href="./SVG_Motion_Design/03_Page_Atelier_Pratique_3_Parties.svg">Ouvrir SVG →</a></div>
+          <div class="svg-preview-box"><img src="./SVG_Motion_Design/03_Page_Atelier_Pratique_3_Parties.svg" alt="SVG Page Atelier Pratique 3 Parties" /></div>
+        </article>
+        <article class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">04 · Composants Spéciaux (Menu Contextuel, Démarrer, Saisie, Login)</span><a class="atlas-link" href="./SVG_Motion_Design/04_Composants_Speciaux_Menu_Contextuel_Demarrer_Saisie_Login.svg">Ouvrir SVG →</a></div>
+          <div class="svg-preview-box"><img src="./SVG_Motion_Design/04_Composants_Speciaux_Menu_Contextuel_Demarrer_Saisie_Login.svg" alt="SVG Composants Speciaux" /></div>
+        </article>
+        <article class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">05 · Tables Étapes de Mission Suite E-Audit (1920x1080)</span><a class="atlas-link" href="./SVG_Motion_Design/05_Tables_Etapes_Mission_EAudit_Suite.svg">Ouvrir SVG →</a></div>
+          <div class="svg-preview-box"><img src="./SVG_Motion_Design/05_Tables_Etapes_Mission_EAudit_Suite.svg" alt="SVG Tables Etapes Mission" /></div>
+        </article>
+        <article class="atlas-card">
+          <div class="atlas-card-head"><span class="atlas-card-title">06 · E-CIA EXAM Cours &amp; QCM Accordéons (1920x1080)</span><a class="atlas-link" href="./SVG_Motion_Design/06_ECIA_Cours_et_QCM_Accordeons.svg">Ouvrir SVG →</a></div>
+          <div class="svg-preview-box"><img src="./SVG_Motion_Design/06_ECIA_Cours_et_QCM_Accordeons.svg" alt="SVG E-CIA Cours et QCM" /></div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

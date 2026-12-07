@@ -19,6 +19,7 @@ import {
   ScenarioQuestion,
 } from '../data/onboardingScenario';
 import { CaseStudyData, STATIC_CASE_STUDY } from '../data/caseStudyData';
+import { BrandMark } from './BrandMark';
 import { CaseStudyStep } from './CaseStudyStep';
 import {
   AnswersMap,
@@ -310,10 +311,7 @@ export function ConversationFlow({
             <div key={q.id} className="space-y-2.5">
               {/* Bot Question */}
               <div className="flex items-start gap-3">
-                <div
-                  aria-hidden="true"
-                  className="mt-1 h-6 w-6 shrink-0 rounded-full border-[3px] border-zinc-900 dark:border-zinc-100"
-                />
+                <BrandMark size="sm" className="mt-1" />
                 <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-zinc-200/75 px-4 py-2.5 text-sm leading-relaxed text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
                   {q.texte}
                 </div>
@@ -387,10 +385,7 @@ export function ConversationFlow({
         {activeQuestion && (
           <div className="space-y-3 pt-1">
             <div className="flex items-start gap-3">
-              <div
-                aria-hidden="true"
-                className="mt-1 h-6 w-6 shrink-0 rounded-full border-[3px] border-zinc-900 dark:border-zinc-100"
-              />
+              <BrandMark size="sm" className="mt-1" />
               <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-zinc-200/75 px-4 py-2.5 text-sm leading-relaxed text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
                 <span>{activeQuestion.texte}</span>
                 {activeQuestion.type === 'multi' && (
@@ -503,10 +498,7 @@ export function ConversationFlow({
           <div className="space-y-4 pt-2">
             {/* Summary Intro */}
             <div className="flex items-start gap-3">
-              <div
-                aria-hidden="true"
-                className="mt-1 h-6 w-6 shrink-0 rounded-full border-[3px] border-zinc-900 dark:border-zinc-100"
-              />
+              <BrandMark size="sm" className="mt-1" />
               <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-zinc-200/75 px-4 py-2.5 text-sm leading-relaxed text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
                 {llmModeling.status === 'success' && llmModeling.resumeIntro
                   ? llmModeling.resumeIntro
@@ -533,10 +525,7 @@ export function ConversationFlow({
 
             {/* Guidance bubble */}
             <div className="flex items-start gap-3">
-              <div
-                aria-hidden="true"
-                className="mt-1 h-6 w-6 shrink-0 rounded-full border-[3px] border-zinc-900 dark:border-zinc-100"
-              />
+              <BrandMark size="sm" className="mt-1" />
               <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-zinc-200/75 px-4 py-2.5 text-sm leading-relaxed text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
                 <p>{libelles.resume_aide}</p>
                 {llmModeling.status === 'success' && llmModeling.directivesAudit && (

@@ -14,6 +14,7 @@ import { initializeScreenMode } from '../utils/screenManager';
 import { BrandMark } from './BrandMark';
 import DemarrerMenu from './DemarrerMenu';
 import { MarkdownMessage } from './MarkdownMessage';
+import { ScreenModeSwitch } from './ScreenModeSwitch';
 import ScreenSelector from './ScreenSelector';
 
 export interface ExecutionChatMessage {
@@ -33,6 +34,8 @@ interface CommandExecutionViewProps {
   commands: GeneratedCommand[];
   n8nBaseUrl: string;
   isDark: boolean;
+  isFullscreen?: boolean;
+  onToggleFullscreen?: (fullscreen: boolean) => void;
   onBackToCommands: () => void;
 }
 
@@ -51,6 +54,8 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
   commands,
   n8nBaseUrl,
   isDark,
+  isFullscreen = false,
+  onToggleFullscreen,
   onBackToCommands,
 }) => {
   const [messages, setMessages] = useState<ExecutionChatMessage[]>([]);
@@ -160,15 +165,22 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-4 lg:h-[calc(100vh-190px)] lg:min-h-[620px] lg:flex-row">
-      {/* PARTIE 1 (1/4 de l'écran) : Commandes générées à copier / coller */}
-      <aside className="flex w-full shrink-0 flex-col rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 lg:w-1/4 lg:min-w-[270px] lg:max-w-[360px]">
-        <div className="flex items-center justify-between gap-2 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
+    <div
+      className={`flex flex-col gap-4 lg:flex-row ${
+        isFullscreen
+          ? 'lg:h-[calc(100vh-145px)] lg:min-h-[680px]'
+          : 'lg:h-[calc(100vh-190px)] lg:min-h-[620px]'
+      }`}
+    >
+      {/* PARTIE 1 (1/4 de l'écran) : Commandes générées à copier / coller (masqué en Full screen) */}
+      {!isFullscreen && (
+        <aside className="flex w-full shrink-0 flex-col rounded-2xl border border-[var(--ea-border)] bg-[var(--ea-surface)] lg:w-1/4 lg:min-w-[270px] lg:max-w-[360px]">
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--ea-border)] px-4 py-3">
           <div>
-            <h2 className="font-display text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <h2 className="font-display text-sm font-semibold text-[var(--ea-fg)]">
               Commandes à exécuter
             </h2>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+            <p className="text-[11px] text-[var(--ea-fg-muted)]">
               Copiez ou collez dans la zone de chat
             </p>
           </div>
@@ -228,21 +240,29 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
             </div>
           ))}
         </div>
-      </aside>
+        </aside>
+      )}
 
-      {/* COLONNE PRINCIPALE (3/4 restants = Partie 3 Tables/Chat 2/4 + Partie 2 Zone de saisie 1/4) */}
+      {/* COLONNE PRINCIPALE (3/4 restants, ou 100% en Full screen) */}
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         {/* PARTIE 3 (2/4 de l'écran) : Fil de discussion & Tables générées (Formatage data Types 1-5) */}
-        <section className="flex min-h-[340px] flex-1 flex-col rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 px-4 py-2.5 dark:border-zinc-800">
+        <section className="flex min-h-[340px] flex-1 flex-col rounded-2xl border border-[var(--ea-border)] bg-[var(--ea-surface)] overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ea-border)] px-4 py-2.5">
             <div className="flex items-center gap-2">
-              <MessageSquare className="h-4 w-4 text-[#7B1E3A] dark:text-[#ff8fa8]" />
-              <h2 className="font-display text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <MessageSquare className="h-4 w-4 text-[var(--ea-prose-accent)]" />
+              <h2 className="font-display text-sm font-semibold text-[var(--ea-fg)]">
                 Simulation du chat E-Audit & Tables générées
               </h2>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {onToggleFullscreen && (
+                <ScreenModeSwitch
+                  isFullscreen={isFullscreen}
+                  onChange={onToggleFullscreen}
+                  compact
+                />
+              )}
               <ScreenSelector showLabel={false} />
               {messages.length > 0 && (
                 <button
@@ -261,7 +281,9 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
           <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
             <div
               data-widescreen-target="container"
-              className="mx-auto max-w-4xl space-y-5"
+              className={`mx-auto space-y-5 ${
+                isFullscreen ? 'max-w-full' : 'max-w-4xl'
+              }`}
             >
               {messages.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center">
@@ -293,7 +315,7 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
                       data-execution-msg-id={msg.id}
                       className="flex items-start gap-3"
                     >
-                      <BrandMark size="sm" />
+                      <BrandMark size="sm" className="mt-1" />
                       <div
                         data-widescreen-target="bubble"
                         className="min-w-0 flex-1"
@@ -344,7 +366,7 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
 
               {sending && (
                 <div className="flex items-start gap-3">
-                  <BrandMark size="sm" />
+                  <BrandMark size="sm" className="mt-1" />
                   <div className="inline-flex items-center gap-2.5 rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
                     <Loader2 className="h-4 w-4 animate-spin text-[#7B1E3A] dark:text-[#ff8fa8]" />
                     <span>Exécution du workflow n8n en cours…</span>
@@ -357,7 +379,7 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
         </section>
 
         {/* PARTIE 2 (1/4 de l'écran) : Zone de saisie du chat + Bouton Menu Démarrer */}
-        <section className="shrink-0 rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
+        <section className="shrink-0 rounded-2xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-3.5 shadow-xs">
           <textarea
             ref={textareaRef}
             rows={3}
@@ -370,9 +392,9 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
               }
             }}
             placeholder="Saisissez votre commande d’audit ou sélectionnez via Démarrer... (Entrée pour envoyer)"
-            className="w-full resize-none bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500"
+            className="w-full resize-none bg-transparent text-sm text-[var(--ea-fg)] placeholder:text-[var(--ea-fg-muted)] focus:outline-none"
           />
-          <div className="mt-2 flex items-center justify-between gap-3 border-t border-zinc-200/80 pt-2.5 dark:border-zinc-800">
+          <div className="mt-2 flex items-center justify-between gap-3 border-t border-[var(--ea-border)] pt-2.5">
             <div className="flex items-center gap-2">
               <DemarrerMenu
                 onInsertCommand={handleInsertCommand}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Composant Principal — N8nWorkflowView</title>
+  <link rel="stylesheet" href="../../design-tokens.css" />
+</head>
+<body>
+  <main class="figma-artboard" data-figma-node="Les_pages/Les_composants_principaux/N8nWorkflowView">
+    <div class="figma-label">Composant principal · N8nWorkflowView.tsx (Google Sheet scenario_n8n A:J &amp; 6 nœuds HTTP)</div>
+    <section class="mission-step-block" data-motion-id="n8n-workflow-view">
+      <div class="mission-step-header">
+        <div>
+          <h2 style="margin:0;font-size:16px;">Workflow n8n E-Audit &amp; Export HTML autonome</h2>
+          <p style="margin:4px 0 0;font-size:12px;color:var(--ea-fg-muted);">Webhook : <code>https://2dl3ntnj.rpcld.co/webhook/e-audit-onboarding</code> · Onglet : <code>scenario_n8n!A:J</code></p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="ea-btn ea-btn--sm-outline">❐ Copier JSON</button>
+          <button type="button" class="ea-btn ea-btn--bordeaux-sq" style="font-size:12px;">⬇ Télécharger .json</button>
+        </div>
+      </div>
+      <div class="eaudit-table-card prose">
+        <div class="eaudit-table-scroll">
+          <table>
+            <thead><tr><th>Nœud n8n</th><th>Branche</th><th>Méthode</th><th>Endpoint Google API</th><th>Rôle</th></tr></thead>
+            <tbody>
+              <tr><td>HTTP Request 1</td><td>Start (Init)</td><td>GET</td><td><code>/values/scenario_n8n!A:J</code></td><td>Vérifier les en-têtes &amp; compter les lignes</td></tr>
+              <tr><td>HTTP Request 2</td><td>Start (Init)</td><td>POST</td><td><code>/values:batchUpdate</code></td><td>Créer la ligne de session (colonnes A..J)</td></tr>
+              <tr><td>HTTP Request 4</td><td>Step</td><td>POST</td><td><code>/values:batchUpdate</code></td><td>Mettre à jour Scene 1..7 (colonnes D..J)</td></tr>
+              <tr><td>Gemini 3.1 Flash Lite</td><td>Complete</td><td>POST</td><td><code>generativelanguage.googleapis.com</code></td><td>Modéliser la chaîne optimale de commandes</td></tr>
+              <tr><td>HTTP Request 6</td><td>Complete</td><td>POST</td><td><code>/upload/drive/v3/files</code></td><td>Archiver le JSON intégral dans Google Drive</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

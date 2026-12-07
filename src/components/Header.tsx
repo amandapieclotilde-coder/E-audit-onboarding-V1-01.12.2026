@@ -1,13 +1,15 @@
-import { Moon, RotateCcw, Sun } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { ONBOARDING_SCENARIO, PhaseId } from '../data/onboardingScenario';
+import { ThemeId } from '../data/themes';
 import { BrandMark } from './BrandMark';
+import { ThemePicker } from './ThemePicker';
 
 interface HeaderProps {
   inFlow: boolean;
   currentPhase: PhaseId | null;
   isComplete: boolean;
-  isDark: boolean;
-  onToggleTheme: () => void;
+  themeId: ThemeId;
+  onSelectTheme: (id: ThemeId) => void;
   onGoHome: () => void;
   onStartOrReset: () => void;
 }
@@ -16,8 +18,8 @@ export function Header({
   inFlow,
   currentPhase,
   isComplete,
-  isDark,
-  onToggleTheme,
+  themeId,
+  onSelectTheme,
   onGoHome,
   onStartOrReset,
 }: HeaderProps) {
@@ -29,13 +31,13 @@ export function Header({
       : -1;
 
   return (
-    <header className="sticky top-0 z-20 border-b border-zinc-200 bg-[#fafafa]/95 backdrop-blur-sm dark:border-zinc-800 dark:bg-[#141416]/95">
+    <header className="sticky top-0 z-20 border-b border-[var(--ea-border)] bg-[var(--ea-bg)]/95 backdrop-blur-sm text-[var(--ea-fg)]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
         {/* Zone 1: Single-line Brand wordmark */}
         <button
           type="button"
           onClick={onGoHome}
-          className="inline-flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-zinc-900 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7B1E3A] dark:text-zinc-100 whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-[var(--ea-fg)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7B1E3A] whitespace-nowrap shrink-0 cursor-pointer"
         >
           <BrandMark size="sm" />
           <span>E-audit</span>
@@ -56,10 +58,10 @@ export function Header({
                 aria-current={isActive ? 'step' : undefined}
                 className={`relative py-1 whitespace-nowrap shrink-0 transition-colors tabular-nums ${
                   isActive
-                    ? 'font-semibold text-zinc-900 dark:text-zinc-100'
+                    ? 'font-semibold text-[var(--ea-fg)]'
                     : isDone
-                      ? 'font-medium text-[#7B1E3A] dark:text-[#ff8fa8]'
-                      : 'text-zinc-500 dark:text-zinc-400'
+                      ? 'font-medium text-[var(--ea-prose-accent)]'
+                      : 'text-[var(--ea-fg-muted)]'
                 }`}
               >
                 <span className="mr-1.5 font-mono text-xs opacity-75">
@@ -69,7 +71,7 @@ export function Header({
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-3.5 h-0.5 bg-[#7B1E3A] dark:bg-[#ff8fa8]"
+                    className="absolute inset-x-0 -bottom-3.5 h-0.5 bg-[var(--ea-prose-accent)]"
                   />
                 )}
               </span>
@@ -77,17 +79,9 @@ export function Header({
           })}
         </nav>
 
-        {/* Zone 3: Theme toggle + primary action */}
+        {/* Zone 3: Theme picker + primary action */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={isDark ? 'Passer en mode clair' : 'Passer en mode sombre'}
-            title={isDark ? 'Mode clair' : 'Mode sombre'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7B1E3A] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
-          >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
+          <ThemePicker themeId={themeId} onSelectTheme={onSelectTheme} />
 
           <button
             type="button"

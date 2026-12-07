@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Composant Spécial — Login &amp; Identification Session</title>
+  <link rel="stylesheet" href="../../design-tokens.css" />
+</head>
+<body>
+  <main class="figma-artboard" data-figma-node="Les_composants_speciaux/Dossier_login/composant_login">
+    <div class="figma-label">Composant spécial · Identification Auditeur, Session n8n &amp; Workspace Database</div>
+    <div style="max-width:480px;border:1px solid var(--ea-border);border-radius:16px;background:var(--ea-surface);padding:24px;box-shadow:var(--shadow-lg);" data-motion-id="composant-login-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+        <img src="/assets/aistudio/logo_e4805bde.png" onerror="this.src='../../../public/assets/aistudio/logo_e4805bde.png'" alt="E-audit" class="ea-brand-mark ea-brand-mark--md" />
+        <div><h2 style="margin:0;font-size:16px;">Connexion &amp; Identification Mission</h2><p style="margin:2px 0 0;font-size:12px;color:var(--ea-fg-muted);">Identifie la session Google Sheet (<code>scenario_n8n</code>) &amp; Database (<code>User_id</code>)</p></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div><label style="font-size:12px;font-weight:500;">Nom / Organisation</label><input type="text" value="Direction Audit – Groupe Filtra" style="width:100%;margin-top:4px;padding:9px 12px;border-radius:10px;border:1px solid var(--ea-border-strong);" /></div>
+        <div><label style="font-size:12px;font-weight:500;">Email professionnel</label><input type="email" value="audit@entreprise.com" style="width:100%;margin-top:4px;padding:9px 12px;border-radius:10px;border:1px solid var(--ea-border-strong);" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div><label style="font-size:11px;color:var(--ea-fg-subtle);">User_id (Mode Database)</label><input type="text" value="ohada" style="width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid var(--ea-border);font-family:var(--font-mono);font-size:12px;" /></div>
+          <div><label style="font-size:11px;color:var(--ea-fg-subtle);">Workspace / Session ID</label><input type="text" value="workspace_02" style="width:100%;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid var(--ea-border);font-family:var(--font-mono);font-size:12px;" /></div>
+        </div>
+        <button type="button" class="ea-btn ea-btn--rose" style="width:100%;margin-top:6px;">Démarrer la session E-Audit →</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

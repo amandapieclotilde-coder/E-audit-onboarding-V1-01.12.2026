@@ -37,7 +37,17 @@ import {
   sendStepToN8n,
 } from './utils/n8nClient';
 
-const THEME_STORAGE_KEY = 'e_audit_theme_v1';
+import {
+  APP_THEMES,
+  ThemeId,
+  applyThemeToDocument,
+  getThemeById,
+  loadInitialThemeId,
+} from './data/themes';
+import { ScreenModeSwitch } from './components/ScreenModeSwitch';
+import { setScreenMode } from './utils/screenManager';
+
+const FULLSCREEN_STORAGE_KEY = 'e_audit_fullscreen_v1';
 
 type WorkspaceTab = 'onboarding' | 'execution' | 'n8n' | 'settings';
 
@@ -52,18 +62,16 @@ function formatClockTime(): string {
 export default function App() {
   const { questions } = ONBOARDING_SCENARIO;
 
-  const [isDark, setIsDark] = useState<boolean>(() => {
+  const [themeId, setThemeId] = useState<ThemeId>(() => loadInitialThemeId());
+  const currentTheme = getThemeById(themeId);
+  const isDark = currentTheme.isDark;
+
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(() => {
     try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      if (saved === 'dark') return true;
-      if (saved === 'light') return false;
+      return localStorage.getItem(FULLSCREEN_STORAGE_KEY) === 'true';
     } catch {
-      // Ignore
+      return false;
     }
-    return (
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-color-scheme: dark)').matches
-    );
   });
 
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('onboarding');
@@ -95,18 +103,35 @@ export default function App() {
   const startPromiseRef = useRef<Promise<void> | null>(null);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
+    applyThemeToDocument(currentTheme);
+  }, [currentTheme]);
+
+  const handleToggleFullscreen = (next: boolean) => {
+    setIsFullscreen(next);
+    setScreenMode(next ? 'wide' : 'normal');
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+      localStorage.setItem(FULLSCREEN_STORAGE_KEY, String(next));
     } catch {
       // Ignore
     }
-  }, [isDark]);
+  };
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsFullscreen(false);
+        setScreenMode('normal');
+        try {
+          localStorage.setItem(FULLSCREEN_STORAGE_KEY, 'false');
+        } catch {
+          // Ignore
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFullscreen]);
 
   const handleUpdateN8nConfig = (next: N8nConfig) => {
     setN8nConfig(next);
@@ -543,13 +568,13 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fafafa] text-zinc-900 dark:bg-[#141416] dark:text-zinc-100">
+    <div className="min-h-screen flex flex-col bg-[var(--ea-bg)] text-[var(--ea-fg)] transition-colors">
       <Header
         inFlow={headerInFlow}
         currentPhase={headerPhase}
         isComplete={headerComplete}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
+        themeId={themeId}
+        onSelectTheme={setThemeId}
         onGoHome={() => {
           setActiveTab('onboarding');
           handleReset();
@@ -558,20 +583,24 @@ export default function App() {
       />
 
       <main
-        className={`mx-auto w-full flex-1 px-4 py-6 sm:px-6 lg:py-8 ${
-          activeTab === 'execution' ? 'max-w-[1440px]' : 'max-w-6xl'
+        className={`mx-auto w-full flex-1 transition-all ${
+          isFullscreen
+            ? 'max-w-full px-3 py-3 sm:px-5'
+            : activeTab === 'execution'
+              ? 'max-w-[1440px] px-4 py-6 sm:px-6 lg:py-8'
+              : 'max-w-6xl px-4 py-6 sm:px-6 lg:py-8'
         }`}
       >
         {/* Workspace Navigation Switch */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-4 dark:border-zinc-800">
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-zinc-200/70 p-1 dark:bg-zinc-800/80">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--ea-border)] pb-3.5">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[var(--ea-surface-muted)] p-1">
             <button
               type="button"
               onClick={() => setActiveTab('onboarding')}
               className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === 'onboarding'
-                  ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-zinc-100'
-                  : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                  ? 'bg-[var(--ea-surface)] text-[var(--ea-fg)] shadow-xs'
+                  : 'text-[var(--ea-fg-muted)] hover:text-[var(--ea-fg)]'
               }`}
             >
               Parcours Onboarding
@@ -581,11 +610,11 @@ export default function App() {
               onClick={() => setActiveTab('execution')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === 'execution'
-                  ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-zinc-100'
-                  : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                  ? 'bg-[var(--ea-surface)] text-[var(--ea-fg)] shadow-xs'
+                  : 'text-[var(--ea-fg-muted)] hover:text-[var(--ea-fg)]'
               }`}
             >
-              <Play className="h-3.5 w-3.5 text-[#7B1E3A] dark:text-[#ff8fa8]" />
+              <Play className="h-3.5 w-3.5 text-[var(--ea-prose-accent)]" />
               <span>Exécution de la commande</span>
             </button>
             <button
@@ -593,8 +622,8 @@ export default function App() {
               onClick={() => setActiveTab('n8n')}
               className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === 'n8n'
-                  ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-zinc-100'
-                  : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                  ? 'bg-[var(--ea-surface)] text-[var(--ea-fg)] shadow-xs'
+                  : 'text-[var(--ea-fg-muted)] hover:text-[var(--ea-fg)]'
               }`}
             >
               Workflow n8n & Export HTML
@@ -604,8 +633,8 @@ export default function App() {
               onClick={() => setActiveTab('settings')}
               className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === 'settings'
-                  ? 'bg-white text-zinc-900 shadow-xs dark:bg-zinc-900 dark:text-zinc-100'
-                  : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                  ? 'bg-[var(--ea-surface)] text-[var(--ea-fg)] shadow-xs'
+                  : 'text-[var(--ea-fg-muted)] hover:text-[var(--ea-fg)]'
               }`}
             >
               <Settings className="h-3.5 w-3.5" />
@@ -613,12 +642,18 @@ export default function App() {
             </button>
           </div>
 
-          <div className="text-xs text-zinc-500 dark:text-zinc-400">
-            <span>Scénario E-Audit v{ONBOARDING_SCENARIO.version}</span>
-            <span aria-hidden="true" className="mx-2">·</span>
-            <span className="font-mono">
-              {n8nConfig.baseUrl.replace(/^https?:\/\//, '')}
-            </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <ScreenModeSwitch
+              isFullscreen={isFullscreen}
+              onChange={handleToggleFullscreen}
+            />
+            <div className="hidden sm:block text-xs text-[var(--ea-fg-muted)]">
+              <span>Scénario E-Audit v{ONBOARDING_SCENARIO.version}</span>
+              <span aria-hidden="true" className="mx-2">·</span>
+              <span className="font-mono">
+                {n8nConfig.baseUrl.replace(/^https?:\/\//, '')}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -627,6 +662,8 @@ export default function App() {
             commands={effectiveCommands}
             n8nBaseUrl={n8nConfig.baseUrl}
             isDark={isDark}
+            isFullscreen={isFullscreen}
+            onToggleFullscreen={handleToggleFullscreen}
             onBackToCommands={() => setActiveTab('onboarding')}
           />
         </div>
@@ -640,20 +677,62 @@ export default function App() {
           <section className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h1 className="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                <h1 className="font-display text-lg font-semibold text-[var(--ea-fg)]">
                   Paramètres & suivi de mission
                 </h1>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Consultez ou modifiez le contexte de mission, la synchronisation n8n et la mémoire utilisateur.
+                <p className="text-xs text-[var(--ea-fg-muted)]">
+                  Personnalisez le thème d’affichage, le contexte de mission, la synchronisation n8n et la mémoire utilisateur.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveTab('onboarding')}
-                className="rounded-lg border border-zinc-300 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 cursor-pointer"
+                className="rounded-lg border border-[var(--ea-border-strong)] bg-[var(--ea-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ea-fg)] transition-colors hover:bg-[var(--ea-surface-muted)] cursor-pointer"
               >
                 Retour au parcours
               </button>
+            </div>
+
+            {/* Sélecteur complet des 10 thèmes */}
+            <div className="rounded-xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ea-border)] pb-3">
+                <div>
+                  <h2 className="font-display text-sm font-semibold text-[var(--ea-fg)]">
+                    Thèmes d’interface E-audit
+                  </h2>
+                  <p className="text-xs text-[var(--ea-fg-muted)]">
+                    Thème actif : <strong className="text-[var(--ea-fg)]">{currentTheme.label}</strong> · {currentTheme.description}
+                  </p>
+                </div>
+                <span className="font-mono text-xs text-[var(--ea-fg-muted)]">
+                  {APP_THEMES.length} thèmes
+                </span>
+              </div>
+
+              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+                {APP_THEMES.map((t) => {
+                  const selected = t.id === themeId;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setThemeId(t.id)}
+                      className={`flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-xs transition-colors cursor-pointer ${
+                        selected
+                          ? 'border-[#7B1E3A] bg-[var(--ea-active-bg)] font-semibold text-[var(--ea-fg)]'
+                          : 'border-[var(--ea-border)] bg-[var(--ea-bg)] text-[var(--ea-fg)] hover:bg-[var(--ea-surface-muted)]'
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="h-4 w-4 rounded-full border border-black/15 dark:border-white/25 shrink-0"
+                        style={{ backgroundColor: t.swatch }}
+                      />
+                      <span className="truncate">{t.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <ContextSidebar
@@ -673,7 +752,7 @@ export default function App() {
             />
           </section>
         ) : (
-          <div className="mx-auto max-w-3xl min-w-0">
+          <div className={`mx-auto min-w-0 ${isFullscreen ? 'max-w-full' : 'max-w-3xl'}`}>
             {!inFlow ? (
               <WelcomeView
                 memory={memory}

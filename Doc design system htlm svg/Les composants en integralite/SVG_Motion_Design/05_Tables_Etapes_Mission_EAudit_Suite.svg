@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <filter id="shadow-05" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000000" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <g id="layer-background">
+    <rect width="1920" height="1080" fill="#fafafa" />
+    <text x="64" y="52" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="700" fill="#18181b">Architecture Multi-Tables par Étape de Mission · Suite E-Audit</text>
+    <text x="64" y="78" font-family="JetBrains Mono, monospace" font-size="13" fill="#7B1E3A">Blocs de 2 à 6 tables · Type 1 (Standard) · Type 3 (FRAP 6 tables) · Type 4 (Heatmap Fusionnée)</text>
+  </g>
+
+  <!-- BLOC 1 : E-AUDIT PRO (FEUILLE DE COUVERTURE 3 TABLES) -->
+  <g id="layer-block-feuille-couverture" transform="translate(64, 108)">
+    <rect width="880" height="440" rx="18" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" filter="url(#shadow-05)" />
+    <text x="24" y="36" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" fill="#18181b">E-audit pro · 08. Feuille de couverture (3 tables)</text>
+    <rect x="708" y="14" width="148" height="28" rx="6" fill="#7B1E3A" fill-opacity="0.1" />
+    <text x="782" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#7B1E3A">Feuille couverture</text>
+
+    <!-- Table 1/3 -->
+    <g transform="translate(24, 58)">
+      <rect width="832" height="92" rx="10" fill="#ffffff" stroke="#e4e4e7" />
+      <rect width="832" height="32" fill="#7B1E3A" />
+      <text x="16" y="21" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Rubrique</text>
+      <text x="280" y="21" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Description</text>
+      <text x="16" y="56" font-family="DM Sans, sans-serif" font-size="12" fill="#18181b">Etape / Norme</text>
+      <text x="280" y="56" font-family="DM Sans, sans-serif" font-size="12" fill="#18181b">Feuille couverture · Norme 14.6 Documentation relative à la mission</text>
+      <path d="M 0 66 L 832 66" stroke="#e4e4e7" />
+      <text x="16" y="84" font-family="DM Sans, sans-serif" font-size="12" fill="#52525b">Référence</text>
+      <text x="280" y="84" font-family="JetBrains Mono, monospace" font-size="12" fill="#7B1E3A">Feuille couverture-001</text>
+    </g>
+
+    <!-- Table 2/3 -->
+    <g transform="translate(24, 166)">
+      <rect width="832" height="72" rx="10" fill="#ffffff" stroke="#e4e4e7" />
+      <rect width="832" height="30" fill="#7B1E3A" />
+      <text x="16" y="20" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">OBJECTIFS DU TEST</text>
+      <text x="16" y="54" font-family="DM Sans, sans-serif" font-size="12.5" fill="#18181b">Vérifier l'exhaustivité et la concordance des soldes comptables vs PV d'inventaire physique de caisse.</text>
+    </g>
+
+    <!-- Table 3/3 -->
+    <g transform="translate(24, 254)">
+      <rect width="832" height="162" rx="10" fill="#ffffff" stroke="#e4e4e7" />
+      <rect width="832" height="34" fill="#7B1E3A" />
+      <text x="16" y="22" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">No</text>
+      <text x="70" y="22" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Site</text>
+      <text x="220" y="22" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Solde Théorique</text>
+      <text x="380" y="22" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Solde Physique</text>
+      <text x="530" y="22" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Ecart</text>
+      <text x="640" y="22" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Conclusion</text>
+
+      <text x="16" y="64" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">1</text>
+      <text x="70" y="64" font-family="DM Sans, sans-serif" font-size="12" fill="#18181b">Agence Plateau</text>
+      <text x="220" y="64" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">12 500 000</text>
+      <text x="380" y="64" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">12 450 000</text>
+      <rect x="520" y="44" width="90" height="28" rx="4" fill="#fee2e2" />
+      <text x="530" y="64" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#991b1b">-50 000</text>
+      <rect x="630" y="44" width="180" height="28" rx="4" fill="#fee2e2" />
+      <text x="640" y="64" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#991b1b">Non satisfaisant</text>
+
+      <path d="M 0 86 L 832 86" stroke="#e4e4e7" />
+      <text x="16" y="116" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">2</text>
+      <text x="70" y="116" font-family="DM Sans, sans-serif" font-size="12" fill="#18181b">Agence Marcory</text>
+      <text x="220" y="116" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">8 200 000</text>
+      <text x="380" y="116" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">8 200 000</text>
+      <text x="530" y="116" font-family="JetBrains Mono, monospace" font-size="12" fill="#166534">0</text>
+      <rect x="630" y="96" width="180" height="28" rx="4" fill="#dcfce7" />
+      <text x="640" y="116" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#166534">Satisfaisant</text>
+    </g>
+  </g>
+
+  <!-- BLOC 2 : FRAP 6 TABLES SEQUENTIELLES (TYPE 3) -->
+  <g id="layer-block-frap" transform="translate(976, 108)">
+    <rect width="880" height="440" rx="18" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" filter="url(#shadow-05)" />
+    <text x="24" y="36" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" fill="#18181b">E-audit pro · 09. FRAP (6 tables séquentielles Type 3)</text>
+    <rect x="748" y="14" width="108" height="28" rx="6" fill="#7B1E3A" fill-opacity="0.1" />
+    <text x="802" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#7B1E3A">Frap-001</text>
+
+    <g transform="translate(24, 58)" font-family="DM Sans, sans-serif" font-size="12">
+      <rect x="0" y="0" width="832" height="54" rx="8" fill="#ffffff" stroke="#e4e4e7" />
+      <rect x="0" y="0" width="150" height="54" rx="8" fill="#7B1E3A" />
+      <text x="16" y="32" font-weight="700" fill="#ffffff">1/6 Rubrique</text>
+      <text x="170" y="32" fill="#18181b">Frap · Norme 14.3 Évaluation des constats</text>
+
+      <rect x="0" y="64" width="832" height="54" rx="8" fill="#ffffff" stroke="#e4e4e7" />
+      <rect x="0" y="64" width="150" height="54" rx="8" fill="#7B1E3A" />
+      <text x="16" y="96" font-weight="700" fill="#ffffff">2/6 Intitulé</text>
+      <text x="170" y="96" font-weight="600" fill="#18181b">Absence de visa du DAF sur les rapprochements bancaires</text>
+
+      <rect x="0" y="128" width="832" height="54" rx="8" fill="#ffffff" stroke="#e4e4e7" />
+      <rect x="0" y="128" width="150" height="54" rx="8" fill="#7B1E3A" />
+      <text x="16" y="160" font-weight="700" fill="#ffffff">3/6 Observation</text>
+      <text x="170" y="160" fill="#52525b">Revue de 7 mois : aucune signature de supervision hiérarchique.</text>
+
+      <rect x="0" y="192" width="832" height="54" rx="8" fill="#ffffff" stroke="#e4e4e7" />
+      <rect x="0" y="192" width="150" height="54" rx="8" fill="#7B1E3A" />
+      <text x="16" y="224" font-weight="700" fill="#ffffff">4/6 Constat</text>
+      <text x="170" y="224" fill="#18181b">Inexistence de rapprochements bancaires signés de juin à décembre 2025.</text>
+
+      <rect x="0" y="256" width="832" height="54" rx="8" fill="#ffffff" stroke="#e4e4e7" />
+      <rect x="0" y="256" width="150" height="54" rx="8" fill="#991b1b" />
+      <text x="16" y="288" font-weight="700" fill="#ffffff">5/6 Risque</text>
+      <text x="170" y="288" fill="#991b1b">Non-détection de détournements ou d'écritures fictives en trésorerie.</text>
+
+      <rect x="0" y="320" width="832" height="54" rx="8" fill="#ffffff" stroke="#e4e4e7" />
+      <rect x="0" y="320" width="150" height="54" rx="8" fill="#166534" />
+      <text x="16" y="352" font-weight="700" fill="#ffffff">6/6 Recommandation</text>
+      <text x="170" y="352" fill="#166534">Instaurer un visa daté mensuel obligatoire du DAF avant le 10 M+1.</text>
+    </g>
+  </g>
+
+  <!-- BLOC 3 : E-CARTOGRAPHIE HEATMAP FUSIONNEE (TYPE 4) -->
+  <g id="layer-block-heatmap" transform="translate(64, 574)">
+    <rect width="880" height="456" rx="18" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" filter="url(#shadow-05)" />
+    <text x="24" y="36" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" fill="#18181b">E-cartographie · Heatmap HTML Fusionnée (Type 4)</text>
+    <rect x="708" y="14" width="148" height="28" rx="6" fill="#7B1E3A" fill-opacity="0.1" />
+    <text x="782" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#7B1E3A">Matrice 5x5</text>
+
+    <g transform="translate(24, 62)" font-family="DM Sans, sans-serif" font-size="12" font-weight="700">
+      <rect x="0" y="0" width="832" height="38" fill="#7B1E3A" />
+      <text x="20" y="24" fill="#ffffff">Probabilité \ Impact</text>
+      <text x="230" y="24" fill="#ffffff">1 · Mineur</text>
+      <text x="360" y="24" fill="#ffffff">2 · Modéré</text>
+      <text x="490" y="24" fill="#ffffff">3 · Significatif</text>
+      <text x="630" y="24" fill="#ffffff">4 · Majeur</text>
+      <text x="750" y="24" fill="#ffffff">5 · Critique</text>
+
+      <!-- Ligne 5 -->
+      <rect x="0" y="42" width="180" height="60" fill="#f4f4f5" stroke="#e4e4e7" />
+      <text x="16" y="76" fill="#18181b">5 · Quasi-certain</text>
+      <rect x="180" y="42" width="130" height="60" fill="#fef3c7" stroke="#ffffff" /><text x="245" y="76" text-anchor="middle" fill="#92400e">5</text>
+      <rect x="310" y="42" width="130" height="60" fill="#fef3c7" stroke="#ffffff" /><text x="375" y="76" text-anchor="middle" fill="#92400e">10</text>
+      <rect x="440" y="42" width="130" height="60" fill="#fee2e2" stroke="#ffffff" /><text x="505" y="76" text-anchor="middle" fill="#991b1b">15</text>
+      <rect x="570" y="42" width="130" height="60" fill="#fee2e2" stroke="#ffffff" /><text x="635" y="76" text-anchor="middle" fill="#991b1b">20</text>
+      <rect x="700" y="42" width="132" height="60" fill="#991b1b" stroke="#ffffff" /><text x="766" y="76" text-anchor="middle" fill="#ffffff">25 (R1)</text>
+
+      <!-- Ligne 4 -->
+      <rect x="0" y="102" width="180" height="60" fill="#f4f4f5" stroke="#e4e4e7" />
+      <text x="16" y="136" fill="#18181b">4 · Probable</text>
+      <rect x="180" y="102" width="130" height="60" fill="#dcfce7" stroke="#ffffff" /><text x="245" y="136" text-anchor="middle" fill="#166534">4</text>
+      <rect x="310" y="102" width="130" height="60" fill="#fef3c7" stroke="#ffffff" /><text x="375" y="136" text-anchor="middle" fill="#92400e">8</text>
+      <rect x="440" y="102" width="130" height="60" fill="#fef3c7" stroke="#ffffff" /><text x="505" y="136" text-anchor="middle" fill="#92400e">12</text>
+      <rect x="570" y="102" width="130" height="60" fill="#fee2e2" stroke="#ffffff" /><text x="635" y="136" text-anchor="middle" fill="#991b1b">16 (R2)</text>
+      <rect x="700" y="102" width="132" height="60" fill="#fee2e2" stroke="#ffffff" /><text x="766" y="136" text-anchor="middle" fill="#991b1b">20 (R3)</text>
+
+      <!-- Ligne 3 -->
+      <rect x="0" y="162" width="180" height="60" fill="#f4f4f5" stroke="#e4e4e7" />
+      <text x="16" y="196" fill="#18181b">3 · Possible</text>
+      <rect x="180" y="162" width="130" height="60" fill="#dcfce7" stroke="#ffffff" /><text x="245" y="196" text-anchor="middle" fill="#166534">3</text>
+      <rect x="310" y="162" width="130" height="60" fill="#dcfce7" stroke="#ffffff" /><text x="375" y="196" text-anchor="middle" fill="#166534">6</text>
+      <rect x="440" y="162" width="130" height="60" fill="#fef3c7" stroke="#ffffff" /><text x="505" y="196" text-anchor="middle" fill="#92400e">9</text>
+      <rect x="570" y="162" width="130" height="60" fill="#fef3c7" stroke="#ffffff" /><text x="635" y="196" text-anchor="middle" fill="#92400e">12</text>
+      <rect x="700" y="162" width="132" height="60" fill="#fee2e2" stroke="#ffffff" /><text x="766" y="196" text-anchor="middle" fill="#991b1b">15</text>
+
+      <!-- Ligne 2 & 1 résumées -->
+      <rect x="0" y="222" width="180" height="60" fill="#f4f4f5" stroke="#e4e4e7" />
+      <text x="16" y="256" fill="#18181b">1–2 · Rare / Faible</text>
+      <rect x="180" y="222" width="390" height="60" fill="#dcfce7" stroke="#ffffff" /><text x="375" y="256" text-anchor="middle" fill="#166534">Zone Faible (1 – 6) · Risques maîtrisés</text>
+      <rect x="570" y="222" width="262" height="60" fill="#fef3c7" stroke="#ffffff" /><text x="701" y="256" text-anchor="middle" fill="#92400e">Zone Modérée (8 – 10)</text>
+    </g>
+  </g>
+
+  <!-- BLOC 4 : E-REVISION + E-CONTROLE + E-AUDIT PLAN -->
+  <g id="layer-block-other-suites" transform="translate(976, 574)">
+    <rect width="880" height="456" rx="18" fill="#ffffff" stroke="#e4e4e7" stroke-width="1.5" filter="url(#shadow-05)" />
+    <text x="24" y="36" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" fill="#18181b">E-REVISION · E-contrôle · E-audit plan (Blocs Tables)</text>
+
+    <!-- LeadSheet SYSCOHADA -->
+    <g transform="translate(24, 62)">
+      <text x="0" y="16" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#7B1E3A">E-REVISION · Leadsheet Trésorerie (Classe 5 SYSCOHADA)</text>
+      <rect x="0" y="26" width="832" height="148" rx="10" fill="#ffffff" stroke="#e4e4e7" />
+      <rect x="0" y="26" width="832" height="34" fill="#7B1E3A" />
+      <text x="16" y="48" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Compte</text>
+      <text x="110" y="48" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Libellé</text>
+      <text x="380" y="48" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Solde N</text>
+      <text x="520" y="48" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Solde N-1</text>
+      <text x="660" y="48" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Variation %</text>
+      <text x="16" y="88" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">521100</text>
+      <text x="110" y="88" font-family="DM Sans, sans-serif" font-size="12" fill="#18181b">Banque BIAO Plateau</text>
+      <text x="380" y="88" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">148 500 000</text>
+      <text x="520" y="88" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">112 000 000</text>
+      <text x="660" y="88" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#166534">+32.6%</text>
+      <path d="M 0 106 L 832 106" stroke="#e4e4e7" />
+      <text x="16" y="136" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">571100</text>
+      <text x="110" y="136" font-family="DM Sans, sans-serif" font-size="12" fill="#18181b">Caisse principale Plateau</text>
+      <text x="380" y="136" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">12 450 000</text>
+      <text x="520" y="136" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">12 500 000</text>
+      <text x="660" y="136" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#991b1b">-0.4% (Écart)</text>
+    </g>
+
+    <!-- Plan d'audit + Contrôle permanent -->
+    <g transform="translate(24, 260)">
+      <text x="0" y="16" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#7B1E3A">E-audit plan &amp; E-contrôle · Hiérarchisation Pluriannuelle</text>
+      <rect x="0" y="26" width="832" height="140" rx="10" fill="#ffffff" stroke="#e4e4e7" />
+      <rect x="0" y="26" width="832" height="34" fill="#7B1E3A" />
+      <text x="16" y="48" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Entité / Processus</text>
+      <text x="290" y="48" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Score Risque</text>
+      <text x="440" y="48" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Fréquence</text>
+      <text x="620" y="48" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Jours-Hommes</text>
+      <text x="16" y="88" font-family="DM Sans, sans-serif" font-size="12" fill="#18181b">Gestion des Caisses &amp; Coffres</text>
+      <text x="290" y="88" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#991b1b">22 / 25 (Critique)</text>
+      <text x="440" y="88" font-family="DM Sans, sans-serif" font-size="12" fill="#18181b">Annuel (T1)</text>
+      <text x="620" y="88" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">18 JH</text>
+      <path d="M 0 106 L 832 106" stroke="#e4e4e7" />
+      <text x="16" y="136" font-family="DM Sans, sans-serif" font-size="12" fill="#18181b">Octroi &amp; Recouvrement Crédits</text>
+      <text x="290" y="136" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#92400e">15 / 25 (Élevé)</text>
+      <text x="440" y="136" font-family="DM Sans, sans-serif" font-size="12" fill="#18181b">Biennal (T3)</text>
+      <text x="620" y="136" font-family="JetBrains Mono, monospace" font-size="12" fill="#18181b">24 JH</text>
+    </g>
+  </g>
+</svg>
