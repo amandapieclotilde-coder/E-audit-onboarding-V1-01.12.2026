@@ -2,6 +2,7 @@ import { RotateCcw } from 'lucide-react';
 import { ONBOARDING_SCENARIO, PhaseId } from '../data/onboardingScenario';
 import { ThemeId } from '../data/themes';
 import { BrandMark } from './BrandMark';
+import { ScreenModeSwitch } from './ScreenModeSwitch';
 import { ThemePicker } from './ThemePicker';
 
 interface HeaderProps {
@@ -9,7 +10,9 @@ interface HeaderProps {
   currentPhase: PhaseId | null;
   isComplete: boolean;
   themeId: ThemeId;
+  isFullscreen: boolean;
   onSelectTheme: (id: ThemeId) => void;
+  onToggleFullscreen: () => void;
   onGoHome: () => void;
   onStartOrReset: () => void;
 }
@@ -19,7 +22,9 @@ export function Header({
   currentPhase,
   isComplete,
   themeId,
+  isFullscreen,
   onSelectTheme,
+  onToggleFullscreen,
   onGoHome,
   onStartOrReset,
 }: HeaderProps) {
@@ -32,7 +37,13 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-20 border-b border-[var(--ea-border)] bg-[var(--ea-bg)]/95 backdrop-blur-sm text-[var(--ea-fg)]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
+      <div
+        className={`mx-auto flex items-center justify-between gap-6 transition-all ${
+          isFullscreen
+            ? 'max-w-full px-3 py-2.5 sm:px-5'
+            : 'max-w-6xl px-4 py-3.5 sm:px-6'
+        }`}
+      >
         {/* Zone 1: Single-line Brand wordmark */}
         <button
           type="button"
@@ -79,8 +90,8 @@ export function Header({
           })}
         </nav>
 
-        {/* Zone 3: Theme picker + primary action */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Theme picker + primary action + fullscreen icon */}
+        <div className="flex items-center gap-2.5 shrink-0">
           <ThemePicker themeId={themeId} onSelectTheme={onSelectTheme} />
 
           <button
@@ -97,6 +108,11 @@ export function Header({
               <span>Démarrer</span>
             )}
           </button>
+
+          <ScreenModeSwitch
+            isFullscreen={isFullscreen}
+            onToggle={onToggleFullscreen}
+          />
         </div>
       </div>
 

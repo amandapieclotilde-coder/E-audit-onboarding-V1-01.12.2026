@@ -44,7 +44,6 @@ import {
   getThemeById,
   loadInitialThemeId,
 } from './data/themes';
-import { ScreenModeSwitch } from './components/ScreenModeSwitch';
 import { setScreenMode } from './utils/screenManager';
 
 const FULLSCREEN_STORAGE_KEY = 'e_audit_fullscreen_v1';
@@ -66,13 +65,7 @@ export default function App() {
   const currentTheme = getThemeById(themeId);
   const isDark = currentTheme.isDark;
 
-  const [isFullscreen, setIsFullscreen] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem(FULLSCREEN_STORAGE_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
 
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('onboarding');
   const [currentIndex, setCurrentIndex] = useState<number>(-1);
@@ -102,11 +95,14 @@ export default function App() {
   }>({ status: 'idle' });
   const startPromiseRef = useRef<Promise<void> | null>(null);
 
+  const wasNativeFullscreenRef = useRef<boolean>(false);
+
   useEffect(() => {
     applyThemeToDocument(currentTheme);
   }, [currentTheme]);
 
-  const handleToggleFullscreen = (next: boolean) => {
+  const handleToggleFullscreen = () => {
+    const next = !isFullscreen;
     setIsFullscreen(next);
     setScreenMode(next ? 'wide' : 'normal');
     try {
@@ -114,7 +110,50 @@ export default function App() {
     } catch {
       // Ignore
     }
+
+    if (typeof document !== 'undefined') {
+      if (next) {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement
+            .requestFullscreen()
+            .then(() => {
+              wasNativeFullscreenRef.current = true;
+            })
+            .catch(() => {
+              wasNativeFullscreenRef.current = false;
+            });
+        }
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {
+          // Ignore
+        });
+        wasNativeFullscreenRef.current = false;
+      }
+    }
   };
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      const nativeActive = Boolean(document.fullscreenElement);
+      if (nativeActive) {
+        wasNativeFullscreenRef.current = true;
+        setIsFullscreen(true);
+        setScreenMode('wide');
+      } else if (wasNativeFullscreenRef.current) {
+        wasNativeFullscreenRef.current = false;
+        setIsFullscreen(false);
+        setScreenMode('normal');
+        try {
+          localStorage.setItem(FULLSCREEN_STORAGE_KEY, 'false');
+        } catch {
+          // Ignore
+        }
+      }
+    };
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    return () =>
+      document.removeEventListener('fullscreenchange', onFullscreenChange);
+  }, []);
 
   useEffect(() => {
     if (!isFullscreen) return;
@@ -126,6 +165,11 @@ export default function App() {
           localStorage.setItem(FULLSCREEN_STORAGE_KEY, 'false');
         } catch {
           // Ignore
+        }
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {
+            // Ignore
+          });
         }
       }
     };
@@ -568,13 +612,19 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--ea-bg)] text-[var(--ea-fg)] transition-colors">
+    <div
+      className={`flex flex-col bg-[var(--ea-bg)] text-[var(--ea-fg)] transition-colors ${
+        isFullscreen ? 'fixed inset-0 z-40 overflow-y-auto' : 'min-h-screen'
+      }`}
+    >
       <Header
         inFlow={headerInFlow}
         currentPhase={headerPhase}
         isComplete={headerComplete}
         themeId={themeId}
+        isFullscreen={isFullscreen}
         onSelectTheme={setThemeId}
+        onToggleFullscreen={handleToggleFullscreen}
         onGoHome={() => {
           setActiveTab('onboarding');
           handleReset();
@@ -583,16 +633,16 @@ export default function App() {
       />
 
       <main
-        className={`mx-auto w-full flex-1 transition-all ${
+        className={`mx-auto w-full flex-1 flex flex-col transition-all ${
           isFullscreen
-            ? 'max-w-full px-3 py-3 sm:px-5'
+            ? 'max-w-full px-3 py-3 sm:px-5 min-h-0'
             : activeTab === 'execution'
               ? 'max-w-[1440px] px-4 py-6 sm:px-6 lg:py-8'
               : 'max-w-6xl px-4 py-6 sm:px-6 lg:py-8'
         }`}
       >
         {/* Workspace Navigation Switch */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--ea-border)] pb-3.5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--ea-border)] pb-3.5 shrink-0">
           <div className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[var(--ea-surface-muted)] p-1">
             <button
               type="button"
@@ -642,28 +692,21 @@ export default function App() {
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <ScreenModeSwitch
-              isFullscreen={isFullscreen}
-              onChange={handleToggleFullscreen}
-            />
-            <div className="hidden sm:block text-xs text-[var(--ea-fg-muted)]">
-              <span>Scénario E-Audit v{ONBOARDING_SCENARIO.version}</span>
-              <span aria-hidden="true" className="mx-2">·</span>
-              <span className="font-mono">
-                {n8nConfig.baseUrl.replace(/^https?:\/\//, '')}
-              </span>
-            </div>
+          <div className="hidden sm:block text-xs text-[var(--ea-fg-muted)]">
+            <span>Scénario E-Audit v{ONBOARDING_SCENARIO.version}</span>
+            <span aria-hidden="true" className="mx-2">·</span>
+            <span className="font-mono">
+              {n8nConfig.baseUrl.replace(/^https?:\/\//, '')}
+            </span>
           </div>
         </div>
 
-        <div className={activeTab === 'execution' ? '' : 'hidden'}>
+        <div className={activeTab === 'execution' ? 'flex-1 flex flex-col min-h-0' : 'hidden'}>
           <CommandExecutionView
             commands={effectiveCommands}
             n8nBaseUrl={n8nConfig.baseUrl}
             isDark={isDark}
             isFullscreen={isFullscreen}
-            onToggleFullscreen={handleToggleFullscreen}
             onBackToCommands={() => setActiveTab('onboarding')}
           />
         </div>

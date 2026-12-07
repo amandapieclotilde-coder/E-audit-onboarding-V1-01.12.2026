@@ -14,7 +14,6 @@ import { initializeScreenMode } from '../utils/screenManager';
 import { BrandMark } from './BrandMark';
 import DemarrerMenu from './DemarrerMenu';
 import { MarkdownMessage } from './MarkdownMessage';
-import { ScreenModeSwitch } from './ScreenModeSwitch';
 import ScreenSelector from './ScreenSelector';
 
 export interface ExecutionChatMessage {
@@ -35,7 +34,6 @@ interface CommandExecutionViewProps {
   n8nBaseUrl: string;
   isDark: boolean;
   isFullscreen?: boolean;
-  onToggleFullscreen?: (fullscreen: boolean) => void;
   onBackToCommands: () => void;
 }
 
@@ -55,7 +53,6 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
   n8nBaseUrl,
   isDark,
   isFullscreen = false,
-  onToggleFullscreen,
   onBackToCommands,
 }) => {
   const [messages, setMessages] = useState<ExecutionChatMessage[]>([]);
@@ -168,7 +165,7 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
     <div
       className={`flex flex-col gap-4 lg:flex-row ${
         isFullscreen
-          ? 'lg:h-[calc(100vh-145px)] lg:min-h-[680px]'
+          ? 'flex-1 min-h-0 lg:h-full'
           : 'lg:h-[calc(100vh-190px)] lg:min-h-[620px]'
       }`}
     >
@@ -256,13 +253,6 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {onToggleFullscreen && (
-                <ScreenModeSwitch
-                  isFullscreen={isFullscreen}
-                  onChange={onToggleFullscreen}
-                  compact
-                />
-              )}
               <ScreenSelector showLabel={false} />
               {messages.length > 0 && (
                 <button
