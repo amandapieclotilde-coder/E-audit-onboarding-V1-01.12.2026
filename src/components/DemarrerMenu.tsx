@@ -11290,6 +11290,7 @@ const DemarrerMenu: React.FC<DemarrerMenuProps> = ({ onInsertCommand, disabled =
     <div className='relative'>
       <button
         ref={buttonRef}
+        data-demo-id='exec-demarrer-btn'
         onClick={toggleMenu}
         disabled={disabled}
         className={`flex items-center gap-2 px-3 py-2 rounded-full text-sm font-medium transition-all

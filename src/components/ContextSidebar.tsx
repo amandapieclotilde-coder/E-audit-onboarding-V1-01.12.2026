@@ -70,9 +70,9 @@ export function ContextSidebar({
   const recentEvents = syncEvents.slice(-10).reverse();
 
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:items-start">
+    <div data-demo-id="settings-mission-context" className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:items-start">
       {/* Live Mission Context */}
-      <div className="rounded-xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-5">
+      <div data-demo-id="settings-context-card" className="rounded-xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-5">
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--ea-border)]">
           <h2 className="font-display text-sm font-semibold text-[var(--ea-fg)]">
             Contexte de mission
@@ -149,7 +149,7 @@ export function ContextSidebar({
       </div>
 
       {/* n8n Sync Status Panel */}
-      <div className="rounded-xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-5">
+      <div data-demo-id="settings-sync-card" className="rounded-xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-5">
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--ea-border)]">
           <div className="flex items-center gap-2">
             <Workflow className="h-4 w-4 text-[var(--ea-prose-accent)]" />
@@ -232,7 +232,7 @@ export function ContextSidebar({
       </div>
 
       {/* Memory / Injection Rules Panel */}
-      <div className="rounded-xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-5">
+      <div data-demo-id="settings-memory-card" className="rounded-xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-5">
         <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--ea-border)]">
           <div className="flex items-center gap-2">
             <Database className="h-4 w-4 text-[var(--ea-prose-accent)]" />

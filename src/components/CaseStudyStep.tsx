@@ -38,7 +38,7 @@ const SPEAKER_BADGE_STYLES: Record<CaseStudySpeakerRole, string> = {
 
 export function CaseStudyStep({ caseStudy }: CaseStudyStepProps) {
   return (
-    <div className="space-y-4 pt-2">
+    <div data-demo-id="onboarding-case-study" className="space-y-4 pt-2">
       {/* Assistant prompt bubble */}
       <div className="flex items-start gap-3">
         <BrandMark size="sm" className="mt-1" />

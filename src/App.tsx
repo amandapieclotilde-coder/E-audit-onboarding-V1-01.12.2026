@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Play, Settings } from 'lucide-react';
+import { Compass } from 'lucide-react';
 import { CommandExecutionView } from './components/CommandExecutionView';
 import { ContextSidebar } from './components/ContextSidebar';
 import { ConversationFlow } from './components/ConversationFlow';
 import { Header } from './components/Header';
 import { N8nWorkflowView } from './components/N8nWorkflowView';
+import { MainPageId, PageNavigationBar } from './components/PageNavigationBar';
+import { ProductDemoTour } from './components/ProductDemoTour';
 import { WelcomeView } from './components/WelcomeView';
 import {
   ONBOARDING_SCENARIO,
@@ -48,8 +50,6 @@ import { setScreenMode } from './utils/screenManager';
 
 const FULLSCREEN_STORAGE_KEY = 'e_audit_fullscreen_v1';
 
-type WorkspaceTab = 'onboarding' | 'execution' | 'n8n' | 'settings';
-
 function formatClockTime(): string {
   return new Date().toLocaleTimeString('fr-FR', {
     hour: '2-digit',
@@ -66,8 +66,9 @@ export default function App() {
   const isDark = currentTheme.isDark;
 
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [isDemoOpen, setIsDemoOpen] = useState<boolean>(false);
 
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>('onboarding');
+  const [activeTab, setActiveTab] = useState<MainPageId>('welcome');
   const [currentIndex, setCurrentIndex] = useState<number>(-1);
   const [isCaseStudyActive, setIsCaseStudyActive] = useState<boolean>(false);
   const [answers, setAnswers] = useState<AnswersMap>({});
@@ -224,10 +225,15 @@ export default function App() {
       ? llmModeling.commands
       : generateCommandChain(answers).steps;
 
-  const headerInFlow = inFlow || activeTab === 'execution';
+  const headerInFlow =
+    (activeTab === 'onboarding' && inFlow) || activeTab === 'execution';
   const headerPhase: PhaseId | null =
-    activeTab === 'execution' ? 'execution' : currentPhase;
-  const headerComplete = activeTab === 'execution' ? false : isComplete;
+    activeTab === 'execution'
+      ? 'execution'
+      : activeTab === 'onboarding'
+        ? currentPhase
+        : null;
+  const headerComplete = activeTab === 'onboarding' ? isComplete : false;
 
   const runServerGeminiModeling = async (
     sid: string,
@@ -413,6 +419,7 @@ export default function App() {
 
   const handleReset = () => {
     startPromiseRef.current = null;
+    setActiveTab('welcome');
     setIsCaseStudyActive(false);
     setAnswers({});
     setCurrentIndex(-1);
@@ -420,6 +427,18 @@ export default function App() {
     setContextualInsights({});
     setDriveResult(null);
     setLlmModeling({ status: 'idle' });
+  };
+
+  const handleSelectMainPage = (pageId: MainPageId) => {
+    if (pageId === 'onboarding') {
+      if (!inFlow) {
+        void handleStart();
+      } else {
+        setActiveTab('onboarding');
+      }
+      return;
+    }
+    setActiveTab(pageId);
   };
 
   const handleStepSync = async (
@@ -625,11 +644,8 @@ export default function App() {
         isFullscreen={isFullscreen}
         onSelectTheme={setThemeId}
         onToggleFullscreen={handleToggleFullscreen}
-        onGoHome={() => {
-          setActiveTab('onboarding');
-          handleReset();
-        }}
-        onStartOrReset={inFlow ? handleReset : handleStart}
+        onGoHome={handleReset}
+        onStartOrReset={headerInFlow ? handleReset : handleStart}
       />
 
       <main
@@ -643,52 +659,23 @@ export default function App() {
       >
         {/* Workspace Navigation Switch */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--ea-border)] pb-3.5 shrink-0">
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-[var(--ea-surface-muted)] p-1">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <PageNavigationBar
+              activePageId={activeTab}
+              onSelectPage={handleSelectMainPage}
+            />
             <button
               type="button"
-              onClick={() => setActiveTab('onboarding')}
-              className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                activeTab === 'onboarding'
-                  ? 'bg-[var(--ea-surface)] text-[var(--ea-fg)] shadow-xs'
-                  : 'text-[var(--ea-fg-muted)] hover:text-[var(--ea-fg)]'
+              onClick={() => setIsDemoOpen((prev) => !prev)}
+              aria-pressed={isDemoOpen}
+              className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                isDemoOpen
+                  ? 'border-[#7B1E3A] bg-[#7B1E3A] text-white'
+                  : 'border-[var(--ea-border-strong)] bg-[var(--ea-surface)] text-[var(--ea-fg)] hover:bg-[var(--ea-surface-muted)]'
               }`}
             >
-              Parcours Onboarding
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('execution')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                activeTab === 'execution'
-                  ? 'bg-[var(--ea-surface)] text-[var(--ea-fg)] shadow-xs'
-                  : 'text-[var(--ea-fg-muted)] hover:text-[var(--ea-fg)]'
-              }`}
-            >
-              <Play className="h-3.5 w-3.5 text-[var(--ea-prose-accent)]" />
-              <span>Exécution de la commande</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('n8n')}
-              className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                activeTab === 'n8n'
-                  ? 'bg-[var(--ea-surface)] text-[var(--ea-fg)] shadow-xs'
-                  : 'text-[var(--ea-fg-muted)] hover:text-[var(--ea-fg)]'
-              }`}
-            >
-              Workflow n8n & Export HTML
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('settings')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                activeTab === 'settings'
-                  ? 'bg-[var(--ea-surface)] text-[var(--ea-fg)] shadow-xs'
-                  : 'text-[var(--ea-fg-muted)] hover:text-[var(--ea-fg)]'
-              }`}
-            >
-              <Settings className="h-3.5 w-3.5" />
-              <span>Paramètres</span>
+              <Compass className="h-3.5 w-3.5" />
+              <span>Product Demo</span>
             </button>
           </div>
 
@@ -707,7 +694,9 @@ export default function App() {
             n8nBaseUrl={n8nConfig.baseUrl}
             isDark={isDark}
             isFullscreen={isFullscreen}
-            onBackToCommands={() => setActiveTab('onboarding')}
+            onBackToCommands={() =>
+              setActiveTab(inFlow ? 'onboarding' : 'welcome')
+            }
           />
         </div>
 
@@ -717,7 +706,7 @@ export default function App() {
             onUpdateConfig={handleUpdateN8nConfig}
           />
         ) : activeTab === 'settings' ? (
-          <section className="space-y-5">
+          <section data-demo-id="page-settings" className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h1 className="font-display text-lg font-semibold text-[var(--ea-fg)]">
@@ -729,7 +718,7 @@ export default function App() {
               </div>
               <button
                 type="button"
-                onClick={() => setActiveTab('onboarding')}
+                onClick={() => handleSelectMainPage('onboarding')}
                 className="rounded-lg border border-[var(--ea-border-strong)] bg-[var(--ea-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ea-fg)] transition-colors hover:bg-[var(--ea-surface-muted)] cursor-pointer"
               >
                 Retour au parcours
@@ -737,7 +726,7 @@ export default function App() {
             </div>
 
             {/* Sélecteur complet des 10 thèmes */}
-            <div className="rounded-xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-5">
+            <div data-demo-id="settings-themes-grid" className="rounded-xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ea-border)] pb-3">
                 <div>
                   <h2 className="font-display text-sm font-semibold text-[var(--ea-fg)]">
@@ -795,8 +784,8 @@ export default function App() {
             />
           </section>
         ) : (
-          <div className={`mx-auto min-w-0 ${isFullscreen ? 'max-w-full' : 'max-w-3xl'}`}>
-            {!inFlow ? (
+          <div data-demo-id="page-onboarding" className={`mx-auto min-w-0 ${isFullscreen ? 'max-w-full' : 'max-w-3xl'}`}>
+            {activeTab === 'welcome' || !inFlow ? (
               <WelcomeView
                 memory={memory}
                 clientName={n8nConfig.clientName}
@@ -834,6 +823,13 @@ export default function App() {
           </div>
         )}
       </main>
+
+      <ProductDemoTour
+        isOpen={isDemoOpen}
+        activePageId={activeTab}
+        onNavigatePage={handleSelectMainPage}
+        onClose={() => setIsDemoOpen(false)}
+      />
     </div>
   );
 }

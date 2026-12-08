@@ -163,6 +163,7 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
 
   return (
     <div
+      data-demo-id="page-execution"
       className={`flex flex-col gap-4 lg:flex-row ${
         isFullscreen
           ? 'flex-1 min-h-0 lg:h-full'
@@ -171,7 +172,7 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
     >
       {/* PARTIE 1 (1/4 de l'écran) : Commandes générées à copier / coller (masqué en Full screen) */}
       {!isFullscreen && (
-        <aside className="flex w-full shrink-0 flex-col rounded-2xl border border-[var(--ea-border)] bg-[var(--ea-surface)] lg:w-1/4 lg:min-w-[270px] lg:max-w-[360px]">
+        <aside data-demo-id="exec-commands-sidebar" className="flex w-full shrink-0 flex-col rounded-2xl border border-[var(--ea-border)] bg-[var(--ea-surface)] lg:w-1/4 lg:min-w-[270px] lg:max-w-[360px]">
         <div className="flex items-center justify-between gap-2 border-b border-[var(--ea-border)] px-4 py-3">
           <div>
             <h2 className="font-display text-sm font-semibold text-[var(--ea-fg)]">
@@ -183,6 +184,7 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
           </div>
           <button
             type="button"
+            data-demo-id="exec-cmd-back-btn"
             onClick={onBackToCommands}
             className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 px-2.5 py-1 text-[11px] font-medium text-zinc-600 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
           >
@@ -201,7 +203,10 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
                 <span className="truncate text-xs font-semibold text-zinc-800 dark:text-zinc-200">
                   Étape {idx + 1} · {step.title}
                 </span>
-                <div className="flex shrink-0 items-center gap-1">
+                <div
+                  data-demo-id={idx === 0 ? 'exec-cmd-copy-paste' : undefined}
+                  className="flex shrink-0 items-center gap-1"
+                >
                   <button
                     type="button"
                     onClick={() => void handleCopyCommand(step.commandText, idx)}
@@ -243,7 +248,7 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
       {/* COLONNE PRINCIPALE (3/4 restants, ou 100% en Full screen) */}
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         {/* PARTIE 3 (2/4 de l'écran) : Fil de discussion & Tables générées (Formatage data Types 1-5) */}
-        <section className="flex min-h-[340px] flex-1 flex-col rounded-2xl border border-[var(--ea-border)] bg-[var(--ea-surface)] overflow-hidden">
+        <section data-demo-id="exec-chat-feed" className="flex min-h-[340px] flex-1 flex-col rounded-2xl border border-[var(--ea-border)] bg-[var(--ea-surface)] overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ea-border)] px-4 py-2.5">
             <div className="flex items-center gap-2">
               <MessageSquare className="h-4 w-4 text-[var(--ea-prose-accent)]" />
@@ -252,7 +257,7 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div data-demo-id="exec-chat-toolbar" className="flex flex-wrap items-center gap-2">
               <ScreenSelector showLabel={false} />
               {messages.length > 0 && (
                 <button
@@ -369,7 +374,7 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
         </section>
 
         {/* PARTIE 2 (1/4 de l'écran) : Zone de saisie du chat + Bouton Menu Démarrer */}
-        <section className="shrink-0 rounded-2xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-3.5 shadow-xs">
+        <section data-demo-id="exec-input-zone" className="shrink-0 rounded-2xl border border-[var(--ea-border)] bg-[var(--ea-surface)] p-3.5 shadow-xs">
           <textarea
             ref={textareaRef}
             rows={3}
@@ -393,6 +398,7 @@ export const CommandExecutionView: React.FC<CommandExecutionViewProps> = ({
             </div>
             <button
               type="button"
+              data-demo-id="exec-send-btn"
               disabled={!input.trim() || sending}
               onClick={() => void handleSend()}
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#7B1E3A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#64162e] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"

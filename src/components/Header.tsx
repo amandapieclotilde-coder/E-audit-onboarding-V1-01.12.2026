@@ -36,7 +36,7 @@ export function Header({
       : -1;
 
   return (
-    <header className="sticky top-0 z-20 border-b border-[var(--ea-border)] bg-[var(--ea-bg)]/95 backdrop-blur-sm text-[var(--ea-fg)]">
+    <header data-demo-id="header-bar" className="sticky top-0 z-20 border-b border-[var(--ea-border)] bg-[var(--ea-bg)]/95 backdrop-blur-sm text-[var(--ea-fg)]">
       <div
         className={`mx-auto flex items-center justify-between gap-6 transition-all ${
           isFullscreen
@@ -56,6 +56,7 @@ export function Header({
 
         {/* Zone 2: Clean typographic phase progression */}
         <nav
+          data-demo-id="header-phases"
           aria-label="Phases de configuration"
           className="hidden md:flex items-center gap-3.5 lg:gap-5 text-[13px] lg:text-sm"
         >
@@ -92,10 +93,13 @@ export function Header({
 
         {/* Zone 3: Theme picker + primary action + fullscreen icon */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <ThemePicker themeId={themeId} onSelectTheme={onSelectTheme} />
+          <div data-demo-id="theme-picker">
+            <ThemePicker themeId={themeId} onSelectTheme={onSelectTheme} />
+          </div>
 
           <button
             type="button"
+            data-demo-id="btn-start-reset"
             onClick={onStartOrReset}
             className="inline-flex items-center gap-2 rounded-full bg-[#7B1E3A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#64162e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7B1E3A] whitespace-nowrap shrink-0 cursor-pointer"
           >
@@ -109,10 +113,12 @@ export function Header({
             )}
           </button>
 
-          <ScreenModeSwitch
-            isFullscreen={isFullscreen}
-            onToggle={onToggleFullscreen}
-          />
+          <div data-demo-id="btn-fullscreen">
+            <ScreenModeSwitch
+              isFullscreen={isFullscreen}
+              onToggle={onToggleFullscreen}
+            />
+          </div>
         </div>
       </div>
 

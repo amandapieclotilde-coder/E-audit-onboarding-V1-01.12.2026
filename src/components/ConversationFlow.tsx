@@ -301,7 +301,7 @@ export function ConversationFlow({
   return (
     <div className="flex flex-col">
       {/* Message thread */}
-      <div className="space-y-4 pb-6">
+      <div data-demo-id="onboarding-thread" className="space-y-4 pb-6">
         {questions.slice(0, currentIndex).map((q, qIdx) => {
           const ans = answers[q.id];
           const display = formatAnswerDisplay(ans);
@@ -692,7 +692,7 @@ export function ConversationFlow({
       </div>
 
       {/* Bottom Action Bar */}
-      <div className="sticky bottom-0 flex items-center justify-between gap-4 border-t border-zinc-200 bg-[#fafafa]/95 py-3.5 backdrop-blur-sm dark:border-zinc-800 dark:bg-[#141416]/95">
+      <div data-demo-id="onboarding-action-bar" className="sticky bottom-0 flex items-center justify-between gap-4 border-t border-zinc-200 bg-[#fafafa]/95 py-3.5 backdrop-blur-sm dark:border-zinc-800 dark:bg-[#141416]/95">
         <button
           type="button"
           onClick={onBack}

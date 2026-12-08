@@ -175,9 +175,9 @@ export function N8nWorkflowView({ config, onUpdateConfig }: N8nWorkflowViewProps
   };
 
   return (
-    <div className="space-y-6">
+    <div data-demo-id="page-n8n" className="space-y-6">
       {/* Header & Webhook Settings */}
-      <section className="rounded-xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900">
+      <section data-demo-id="n8n-webhook-config" className="rounded-xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 pb-4 dark:border-zinc-800">
           <div>
             <h1 className="font-display text-lg font-semibold text-zinc-900 dark:text-zinc-100">
@@ -190,6 +190,7 @@ export function N8nWorkflowView({ config, onUpdateConfig }: N8nWorkflowViewProps
 
           <button
             type="button"
+            data-demo-id="n8n-test-btn"
             onClick={handleTestWebhook}
             disabled={testState.status === 'loading'}
             className="inline-flex items-center gap-2 rounded-lg bg-[#7B1E3A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#64162e] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
@@ -203,7 +204,7 @@ export function N8nWorkflowView({ config, onUpdateConfig }: N8nWorkflowViewProps
           </button>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div data-demo-id="n8n-env-fields" className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label
               htmlFor="n8n-base-url"
@@ -402,7 +403,7 @@ export function N8nWorkflowView({ config, onUpdateConfig }: N8nWorkflowViewProps
       </section>
 
       {/* Artifacts & Code Section */}
-      <section className="rounded-xl border border-zinc-200 bg-white overflow-hidden dark:border-zinc-800 dark:bg-zinc-900">
+      <section data-demo-id="n8n-artifacts-tabs" className="rounded-xl border border-zinc-200 bg-white overflow-hidden dark:border-zinc-800 dark:bg-zinc-900">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 px-5 py-3.5 dark:border-zinc-800">
           <div className="flex items-center gap-1 rounded-lg bg-zinc-100 p-1 dark:bg-zinc-800">
             <button
@@ -446,7 +447,7 @@ export function N8nWorkflowView({ config, onUpdateConfig }: N8nWorkflowViewProps
           </div>
 
           {activeTab !== 'guide' && (
-            <div className="flex items-center gap-2">
+            <div data-demo-id="n8n-export-actions" className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() =>

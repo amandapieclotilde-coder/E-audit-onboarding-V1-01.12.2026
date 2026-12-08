@@ -24,7 +24,7 @@ export function WelcomeView({
   const savedKeysCount = Object.keys(memory).length;
 
   return (
-    <section className="mx-auto max-w-2xl py-6 sm:py-8">
+    <section data-demo-id="page-welcome" className="mx-auto max-w-2xl py-6 sm:py-8">
       <div className="mb-8">
         <div className="mb-4 inline-flex items-center gap-3">
           <BrandMark size="lg" />
@@ -38,7 +38,7 @@ export function WelcomeView({
         </h1>
       </div>
 
-      <div className="divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+      <div data-demo-id="welcome-value-points" className="divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
         {accueil.points.map((point, idx) => (
           <div
             key={point.titre}
@@ -60,7 +60,7 @@ export function WelcomeView({
       </div>
 
       {/* Optional client identification for n8n & Google Sheets session row */}
-      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div data-demo-id="welcome-client-form" className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
           <label
             htmlFor="welcome-client-name"
@@ -98,6 +98,7 @@ export function WelcomeView({
       <div className="mt-7 flex flex-wrap items-center gap-4">
         <button
           type="button"
+          data-demo-id="welcome-btn-start"
           onClick={onStart}
           className="inline-flex items-center gap-2.5 rounded-full bg-[#ff8fa8] px-7 py-3 text-sm font-semibold text-[#1a1a1a] transition-colors hover:bg-[#ff7a98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7B1E3A] whitespace-nowrap cursor-pointer"
         >
