@@ -3,12 +3,17 @@ import {
   ArrowLeft,
   ArrowRight,
   ChevronDown,
+  ChevronRight,
   Crosshair,
   GitBranch,
   Layers,
+  Maximize2,
   MousePointerClick,
+  MoveHorizontal,
+  PanelLeftClose,
   RotateCcw,
   Search,
+  SlidersHorizontal,
   Sparkles,
   Table2,
   X,
@@ -49,10 +54,37 @@ type ResizeEdge = 'n' | 's' | 'e' | 'w' | 'nw' | 'ne' | 'sw' | 'se';
 
 const MIN_PANEL_W = 420;
 const MIN_PANEL_H = 300;
+const FULL_DEMO_DEFAULT_W_PCT = 50;
+const FULL_DEMO_DEFAULT_H_PCT = 80;
+const FULL_DEMO_STORAGE_KEY = 'e_audit_full_demo_pct_v1';
+
+interface FullDemoPctConfig {
+  widthPct: number;
+  heightPct: number;
+}
 
 function clamp(val: number, min: number, max: number): number {
   if (max < min) return min;
   return Math.max(min, Math.min(max, val));
+}
+
+function loadFullDemoPctConfig(): FullDemoPctConfig {
+  if (typeof window === 'undefined') {
+    return { widthPct: FULL_DEMO_DEFAULT_W_PCT, heightPct: FULL_DEMO_DEFAULT_H_PCT };
+  }
+  try {
+    const raw = window.localStorage.getItem(FULL_DEMO_STORAGE_KEY);
+    if (!raw) {
+      return { widthPct: FULL_DEMO_DEFAULT_W_PCT, heightPct: FULL_DEMO_DEFAULT_H_PCT };
+    }
+    const parsed = JSON.parse(raw) as Partial<FullDemoPctConfig>;
+    return {
+      widthPct: clamp(Math.round(Number(parsed.widthPct) || FULL_DEMO_DEFAULT_W_PCT), 25, 95),
+      heightPct: clamp(Math.round(Number(parsed.heightPct) || FULL_DEMO_DEFAULT_H_PCT), 30, 95),
+    };
+  } catch {
+    return { widthPct: FULL_DEMO_DEFAULT_W_PCT, heightPct: FULL_DEMO_DEFAULT_H_PCT };
+  }
 }
 
 function measureSelectorRect(selector?: string): SpotlightRect | null {
@@ -266,6 +298,66 @@ function computeUnifiedDemoLayout(
   };
 }
 
+/**
+ * Mode Full Demo : applique systématiquement les % largeur/hauteur (50% × 80% par défaut)
+ * en partant de la position optimale calculée en mode standard.
+ */
+function computeFullDemoLayoutFromStandard(
+  standardBox: UnifiedLayoutBox,
+  item: DemoTourItem,
+  vw: number,
+  vh: number,
+  widthPct: number,
+  heightPct: number,
+): UnifiedLayoutBox {
+  const margin = 12;
+  const availW = Math.max(280, vw - 2 * margin);
+  const availH = Math.max(240, vh - 2 * margin);
+  const w = clamp(Math.round((vw * widthPct) / 100), Math.min(MIN_PANEL_W, availW), availW);
+  const h = clamp(Math.round((vh * heightPct) / 100), Math.min(MIN_PANEL_H, availH), availH);
+
+  const stdCenterX = standardBox.left + standardBox.width / 2;
+  const stdCenterY = standardBox.top + standardBox.height / 2;
+  const stdRight = standardBox.left + standardBox.width;
+  const stdBottom = standardBox.top + standardBox.height;
+
+  let left: number;
+  let top: number;
+
+  if (item.kind === 'page') {
+    left = clamp(vw - w - 20, margin, vw - w - margin);
+    top = clamp(Math.round((vh - h) / 2), margin, vh - h - margin);
+  } else if (standardBox.placement === 'right') {
+    left = clamp(standardBox.left, margin, vw - w - margin);
+    top = clamp(Math.round(stdCenterY - h / 2), margin, vh - h - margin);
+  } else if (standardBox.placement === 'left') {
+    left = clamp(stdRight - w, margin, vw - w - margin);
+    top = clamp(Math.round(stdCenterY - h / 2), margin, vh - h - margin);
+  } else if (standardBox.placement === 'top') {
+    top = clamp(stdBottom - h, margin, vh - h - margin);
+    left =
+      stdCenterX > vw / 2
+        ? clamp(stdRight - w, margin, vw - w - margin)
+        : clamp(standardBox.left, margin, vw - w - margin);
+  } else if (standardBox.placement === 'bottom') {
+    top = clamp(standardBox.top, margin, vh - h - margin);
+    left = clamp(Math.round(stdCenterX - w / 2), margin, vw - w - margin);
+  } else {
+    const preferRight = stdCenterX >= vw / 2;
+    const preferBottom = stdCenterY >= vh / 2;
+    left = preferRight ? clamp(vw - w - 16, margin, vw - w - margin) : 16;
+    top = preferBottom ? clamp(vh - h - 16, margin, vh - h - margin) : 16;
+  }
+
+  return {
+    width: w,
+    height: h,
+    left,
+    top,
+    placement: standardBox.placement,
+  };
+}
+
 export function ProductDemoTour({
   isOpen,
   activePageId,
@@ -295,6 +387,13 @@ export function ProductDemoTour({
   );
 
   const [manualBox, setManualBox] = useState<UnifiedLayoutBox | null>(null);
+  const [sidebarWidth, setSidebarWidth] = useState<number | null>(null);
+  const [isSommaireCollapsed, setIsSommaireCollapsed] = useState<boolean>(false);
+  const [fullDemoMode, setFullDemoMode] = useState<boolean>(false);
+  const [fullDemoPct, setFullDemoPct] = useState<FullDemoPctConfig>(() =>
+    loadFullDemoPctConfig(),
+  );
+  const [isFullDemoSettingsOpen, setIsFullDemoSettingsOpen] = useState<boolean>(false);
   const [isInteracting, setIsInteracting] = useState<boolean>(false);
 
   const resizeRef = useRef<{
@@ -308,6 +407,11 @@ export function ProductDemoTour({
     startX: number;
     startY: number;
     startBox: UnifiedLayoutBox;
+  } | null>(null);
+
+  const sidebarResizeRef = useRef<{
+    startX: number;
+    startW: number;
   } | null>(null);
 
   const wasOpenRef = useRef<boolean>(false);
@@ -518,7 +622,9 @@ export function ProductDemoTour({
         return;
       }
       if (e.key === 'Escape') {
-        if (pickMode) {
+        if (isFullDemoSettingsOpen) {
+          setIsFullDemoSettingsOpen(false);
+        } else if (pickMode) {
           setPickMode(false);
           setHoveredDemoId(null);
           setHoveredRect(null);
@@ -535,7 +641,7 @@ export function ProductDemoTour({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, pickMode, activeIndex, filteredItems, selectItem, onClose]);
+  }, [isOpen, isFullDemoSettingsOpen, pickMode, activeIndex, filteredItems, selectItem, onClose]);
 
   // Interactive click-to-explain picker mode over real DOM components
   useEffect(() => {
@@ -604,9 +710,46 @@ export function ProductDemoTour({
     };
   }, [isOpen, pickMode, selectItem]);
 
-  const autoLayoutBox = useMemo(
+  const updateFullDemoPct = useCallback((next: FullDemoPctConfig) => {
+    const normalized: FullDemoPctConfig = {
+      widthPct: clamp(Math.round(next.widthPct), 25, 95),
+      heightPct: clamp(Math.round(next.heightPct), 30, 95),
+    };
+    setFullDemoPct(normalized);
+    setManualBox(null);
+    try {
+      window.localStorage.setItem(FULL_DEMO_STORAGE_KEY, JSON.stringify(normalized));
+    } catch {
+      // Ignore storage error
+    }
+  }, []);
+
+  const standardAutoBox = useMemo(
     () => computeUnifiedDemoLayout(spotlightRect, activeItem, viewport.w, viewport.h),
     [spotlightRect, activeItem, viewport.w, viewport.h],
+  );
+
+  const autoLayoutBox = useMemo(
+    () =>
+      fullDemoMode
+        ? computeFullDemoLayoutFromStandard(
+            standardAutoBox,
+            activeItem,
+            viewport.w,
+            viewport.h,
+            fullDemoPct.widthPct,
+            fullDemoPct.heightPct,
+          )
+        : standardAutoBox,
+    [
+      fullDemoMode,
+      standardAutoBox,
+      activeItem,
+      viewport.w,
+      viewport.h,
+      fullDemoPct.widthPct,
+      fullDemoPct.heightPct,
+    ],
   );
 
   const layoutBox = manualBox ?? autoLayoutBox;
@@ -663,13 +806,19 @@ export function ProductDemoTour({
           left: Math.round(left),
           top: Math.round(top),
         });
+      } else if (sidebarResizeRef.current) {
+        const { startX, startW } = sidebarResizeRef.current;
+        const dx = e.clientX - startX;
+        const maxSidebarW = Math.max(200, layoutBox.width - 250);
+        setSidebarWidth(Math.round(clamp(startW + dx, 170, maxSidebarW)));
       }
     };
 
     const onPointerUp = () => {
-      if (resizeRef.current || dragRef.current) {
+      if (resizeRef.current || dragRef.current || sidebarResizeRef.current) {
         resizeRef.current = null;
         dragRef.current = null;
+        sidebarResizeRef.current = null;
         setIsInteracting(false);
       }
     };
@@ -680,7 +829,7 @@ export function ProductDemoTour({
       window.removeEventListener('mousemove', onPointerMove);
       window.removeEventListener('mouseup', onPointerUp);
     };
-  }, [isOpen, viewport.w, viewport.h]);
+  }, [isOpen, viewport.w, viewport.h, layoutBox.width]);
 
   const startResize = (edge: ResizeEdge, e: React.MouseEvent) => {
     e.preventDefault();
@@ -695,12 +844,27 @@ export function ProductDemoTour({
   };
 
   const startDrag = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest('button')) return;
+    if ((e.target as HTMLElement).closest('button, input, label')) return;
     e.preventDefault();
     dragRef.current = {
       startX: e.clientX,
       startY: e.clientY,
       startBox: layoutBox,
+    };
+    setIsInteracting(true);
+  };
+
+  const defaultSidebarW =
+    layoutBox.width >= 760 ? 275 : layoutBox.width >= 580 ? 225 : 175;
+  const maxSidebarW = Math.max(200, layoutBox.width - 250);
+  const effectiveSidebarW = clamp(sidebarWidth ?? defaultSidebarW, 170, maxSidebarW);
+
+  const startSidebarResize = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    sidebarResizeRef.current = {
+      startX: e.clientX,
+      startW: effectiveSidebarW,
     };
     setIsInteracting(true);
   };
@@ -738,26 +902,21 @@ export function ProductDemoTour({
         ))?.title ?? hoveredDemoId
     : null;
 
-  const sidebarWidthClass =
-    layoutBox.width >= 760
-      ? 'w-[260px]'
-      : layoutBox.width >= 580
-        ? 'w-[215px]'
-        : 'w-[170px]';
-
   const placementLabel = manualBox
     ? 'Manuel'
-    : activeItem.kind === 'page'
-      ? 'Page · 50%×75%'
-      : layoutBox.placement === 'right'
-        ? 'Auto · Droite'
-        : layoutBox.placement === 'left'
-          ? 'Auto · Gauche'
-          : layoutBox.placement === 'bottom'
-            ? 'Auto · Bas'
-            : layoutBox.placement === 'top'
-              ? 'Auto · Haut'
-              : 'Auto · 60%×50%';
+    : fullDemoMode
+      ? `Full Demo · ${fullDemoPct.widthPct}%×${fullDemoPct.heightPct}%`
+      : activeItem.kind === 'page'
+        ? 'Page · 50%×75%'
+        : layoutBox.placement === 'right'
+          ? 'Auto · Droite'
+          : layoutBox.placement === 'left'
+            ? 'Auto · Gauche'
+            : layoutBox.placement === 'bottom'
+              ? 'Auto · Bas'
+              : layoutBox.placement === 'top'
+                ? 'Auto · Haut'
+                : 'Auto · 60%×50%';
 
   return (
     <>
@@ -932,6 +1091,143 @@ export function ProductDemoTour({
               </button>
             )}
 
+            {/* Bouton Mode Full Demo + réglages % par défaut */}
+            <div className="relative flex items-center">
+              <div className="inline-flex items-center overflow-hidden rounded-lg border border-white/20 bg-white/10">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFullDemoMode((prev) => !prev);
+                    setManualBox(null);
+                  }}
+                  aria-pressed={fullDemoMode}
+                  title={`Mode Full Demo (${fullDemoPct.widthPct}% largeur × ${fullDemoPct.heightPct}% hauteur depuis la position optimale)`}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                    fullDemoMode
+                      ? 'bg-white text-[#7B1E3A] font-semibold'
+                      : 'text-white hover:bg-white/15'
+                  }`}
+                >
+                  <Maximize2 className="h-3 w-3" />
+                  <span className="hidden sm:inline">Full Demo</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsFullDemoSettingsOpen((prev) => !prev)}
+                  aria-expanded={isFullDemoSettingsOpen}
+                  aria-label="Régler les pourcentages par défaut du mode Full Demo"
+                  title="Régler les % par défaut (Largeur et Hauteur)"
+                  className={`inline-flex items-center justify-center border-l border-white/20 px-1.5 py-1 text-white transition-colors cursor-pointer ${
+                    isFullDemoSettingsOpen ? 'bg-white/25' : 'hover:bg-white/15'
+                  }`}
+                >
+                  <SlidersHorizontal className="h-3 w-3" />
+                </button>
+              </div>
+
+              {isFullDemoSettingsOpen && (
+                <div
+                  onMouseDown={(e) => e.stopPropagation()}
+                  className="absolute right-0 top-9 z-40 w-64 rounded-xl border border-[var(--ea-border-strong)] bg-[var(--ea-surface)] p-3 text-[var(--ea-fg)] shadow-2xl"
+                >
+                  <div className="flex items-center justify-between gap-2 border-b border-[var(--ea-border)] pb-2">
+                    <span className="text-[11px] font-semibold text-[var(--ea-fg)]">
+                      Dimensions Full Demo (%)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setIsFullDemoSettingsOpen(false)}
+                      aria-label="Fermer les réglages Full Demo"
+                      className="inline-flex h-5 w-5 items-center justify-center rounded text-[var(--ea-fg-muted)] hover:bg-[var(--ea-surface-muted)] hover:text-[var(--ea-fg)] cursor-pointer"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+
+                  <div className="mt-2.5 space-y-2.5">
+                    <div>
+                      <div className="flex items-center justify-between text-[11px]">
+                        <label htmlFor="full-demo-w-pct" className="text-[var(--ea-fg-muted)]">
+                          Largeur par défaut
+                        </label>
+                        <span className="font-mono font-semibold text-[var(--ea-prose-accent)] tabular-nums">
+                          {fullDemoPct.widthPct}%
+                        </span>
+                      </div>
+                      <input
+                        id="full-demo-w-pct"
+                        type="range"
+                        min={25}
+                        max={95}
+                        step={5}
+                        value={fullDemoPct.widthPct}
+                        onChange={(e) =>
+                          updateFullDemoPct({
+                            ...fullDemoPct,
+                            widthPct: Number(e.target.value),
+                          })
+                        }
+                        className="mt-1 w-full accent-[#7B1E3A] cursor-pointer"
+                      />
+                    </div>
+
+                    <div>
+                      <div className="flex items-center justify-between text-[11px]">
+                        <label htmlFor="full-demo-h-pct" className="text-[var(--ea-fg-muted)]">
+                          Hauteur par défaut
+                        </label>
+                        <span className="font-mono font-semibold text-[var(--ea-prose-accent)] tabular-nums">
+                          {fullDemoPct.heightPct}%
+                        </span>
+                      </div>
+                      <input
+                        id="full-demo-h-pct"
+                        type="range"
+                        min={30}
+                        max={95}
+                        step={5}
+                        value={fullDemoPct.heightPct}
+                        onChange={(e) =>
+                          updateFullDemoPct({
+                            ...fullDemoPct,
+                            heightPct: Number(e.target.value),
+                          })
+                        }
+                        className="mt-1 w-full accent-[#7B1E3A] cursor-pointer"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-between gap-2 border-t border-[var(--ea-border)] pt-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateFullDemoPct({
+                          widthPct: FULL_DEMO_DEFAULT_W_PCT,
+                          heightPct: FULL_DEMO_DEFAULT_H_PCT,
+                        })
+                      }
+                      className="text-[10.5px] font-medium text-[var(--ea-fg-muted)] hover:text-[var(--ea-fg)] underline underline-offset-2 cursor-pointer"
+                    >
+                      Défaut (50%×80%)
+                    </button>
+                    {!fullDemoMode && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFullDemoMode(true);
+                          setManualBox(null);
+                        }}
+                        className="rounded-md bg-[#7B1E3A] px-2 py-1 text-[10.5px] font-semibold text-white hover:bg-[#64162e] cursor-pointer"
+                      >
+                        Activer
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
             <button
               type="button"
               onClick={() => setPickMode((prev) => !prev)}
@@ -960,29 +1256,78 @@ export function ProductDemoTour({
           </div>
         </div>
 
-        {/* Corps unifié en 2 colonnes : Sommaire à gauche + Rubriques accordéon à droite */}
+        {/* Corps unifié en 2 colonnes : Sommaire à gauche (redimensionnable + rétractable) + Rubriques accordéon à droite */}
         <div className="flex min-h-0 flex-1 overflow-hidden">
-          {/* Colonne gauche : Sommaire hiérarchique */}
-          <aside
-            aria-label="Sommaire du Product Demo"
-            className={`flex shrink-0 flex-col border-r border-[var(--ea-border)] bg-[var(--ea-bg)] ${sidebarWidthClass}`}
-          >
-            <div className="space-y-1.5 border-b border-[var(--ea-border)] p-2 shrink-0">
-              <div className="flex items-center justify-between gap-1 px-0.5">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--ea-fg)]">
-                  <Sparkles className="h-3 w-3 text-[var(--ea-prose-accent)]" />
-                  <span>Sommaire</span>
-                </span>
-                <span className="font-mono text-[10px] text-[var(--ea-fg-muted)] tabular-nums whitespace-nowrap">
-                  {filteredItems.length > 0
-                    ? `${activeIndex + 1}/${filteredItems.length}`
-                    : '0/0'}
-                </span>
-              </div>
+          {isSommaireCollapsed ? (
+            /* Rail vertical rétracté (inspiré de R1 / R2) */
+            <div
+              aria-label="Sommaire rétracté"
+              className="flex w-11 shrink-0 flex-col items-center justify-between border-r border-[var(--ea-border)] bg-[var(--ea-bg)] py-2.5 px-1"
+            >
+              <button
+                type="button"
+                onClick={() => setIsSommaireCollapsed(false)}
+                title="Déployer le sommaire"
+                aria-label="Déployer le sommaire"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--ea-border-strong)] bg-[var(--ea-surface)] text-[var(--ea-fg)] transition-colors hover:bg-[var(--ea-surface-muted)] cursor-pointer"
+              >
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
 
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-[var(--ea-fg-muted)]" />
-                <input
+              <button
+                type="button"
+                onClick={() => setIsSommaireCollapsed(false)}
+                title="Afficher le sommaire"
+                className="flex flex-1 flex-col items-center justify-center gap-2 py-2 text-[var(--ea-fg-muted)] transition-colors hover:text-[var(--ea-fg)] cursor-pointer"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-[var(--ea-prose-accent)] shrink-0" />
+                <span className="[writing-mode:vertical-rl] rotate-180 text-[11px] font-medium tracking-wide select-none">
+                  Sommaire
+                </span>
+              </button>
+
+              <span
+                title="Élément actif"
+                className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#7B1E3A] px-1.5 font-mono text-[9.5px] font-semibold text-white tabular-nums"
+              >
+                {filteredItems.length > 0 ? activeIndex + 1 : 0}
+              </span>
+            </div>
+          ) : (
+            <>
+              {/* Colonne gauche : Sommaire hiérarchique (largeur ajustable vers la droite) */}
+              <aside
+                aria-label="Sommaire du Product Demo"
+                style={{ width: effectiveSidebarW }}
+                className="flex shrink-0 flex-col bg-[var(--ea-bg)]"
+              >
+                <div className="space-y-1.5 border-b border-[var(--ea-border)] p-2 shrink-0">
+                  <div className="flex items-center justify-between gap-1 px-0.5">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--ea-fg)] min-w-0">
+                      <Sparkles className="h-3 w-3 shrink-0 text-[var(--ea-prose-accent)]" />
+                      <span className="truncate">Sommaire</span>
+                    </span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span className="font-mono text-[10px] text-[var(--ea-fg-muted)] tabular-nums whitespace-nowrap">
+                        {filteredItems.length > 0
+                          ? `${activeIndex + 1}/${filteredItems.length}`
+                          : '0/0'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setIsSommaireCollapsed(true)}
+                        title="Rétracter le sommaire"
+                        aria-label="Rétracter le sommaire"
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[var(--ea-border)] bg-[var(--ea-surface)] text-[var(--ea-fg-muted)] transition-colors hover:border-[var(--ea-border-strong)] hover:text-[var(--ea-fg)] cursor-pointer"
+                      >
+                        <PanelLeftClose className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-[var(--ea-fg-muted)]" />
+                    <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -1027,15 +1372,15 @@ export function ProductDemoTour({
                   const renderItemBadge = (item: DemoTourItem, compIdx?: number) => {
                     if (item.hierarchyLevel === 'page') return 'Page';
                     if (item.hierarchyLevel === 'component') {
-                      return typeof compIdx === 'number' ? `C${compIdx + 1}` : 'Comp.';
+                      return typeof compIdx === 'number' ? `C${compIdx + 1}` : 'Bloc';
                     }
                     if (item.kind === 'mission_step' && item.missionTables) {
                       return `${item.missionTables.length}T`;
                     }
                     if (item.kind === 'button') return 'Btn';
-                    if (item.kind === 'workflow') return 'WF';
-                    if (item.kind === 'special') return 'Spé';
-                    return 'Él.';
+                    if (item.kind === 'workflow') return 'Auto';
+                    if (item.kind === 'special') return 'Outil';
+                    return 'Élém.';
                   };
                   return (
                     <div key={group.groupId}>
@@ -1151,6 +1496,23 @@ export function ProductDemoTour({
             </div>
           </aside>
 
+          {/* Séparateur vertical redimensionnable (inspiré de BARRE.png) — glisser vers la droite pour élargir le sommaire */}
+          <div
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Redimensionner la barre latérale du sommaire"
+            title="Glisser vers la droite ou la gauche pour ajuster la largeur du sommaire (double-clic pour réinitialiser)"
+            onMouseDown={startSidebarResize}
+            onDoubleClick={() => setSidebarWidth(null)}
+            className="group relative flex w-1.5 shrink-0 cursor-col-resize items-center justify-center bg-[var(--ea-border)] transition-colors hover:bg-[#7B1E3A]"
+          >
+            <span className="pointer-events-none z-10 flex h-8 w-5 items-center justify-center rounded-md border border-[var(--ea-border-strong)] bg-[var(--ea-surface)] text-[var(--ea-fg-muted)] shadow-md transition-colors group-hover:border-[#7B1E3A] group-hover:text-[var(--ea-fg)]">
+              <MoveHorizontal className="h-3 w-3" />
+            </span>
+          </div>
+            </>
+          )}
+
           {/* Colonne droite : Rubriques accordéon & navigation par flèches */}
           <div className="flex min-w-0 flex-1 flex-col bg-[var(--ea-surface)]">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--ea-border)] bg-[var(--ea-surface-muted)] px-3 py-1.5 text-[11px] text-[var(--ea-fg-muted)] shrink-0">
@@ -1159,7 +1521,7 @@ export function ProductDemoTour({
                   ? 'Page complète (sans flou arrière)'
                   : spotlightRect
                     ? 'Élément mis en lumière à l’écran · Étirez les bords pour redimensionner'
-                    : 'Composant de la section active'}
+                    : 'Élément de la page active'}
               </span>
               <div className="flex items-center gap-2 shrink-0">
                 {activeItem.pageId !== activePageId && (
